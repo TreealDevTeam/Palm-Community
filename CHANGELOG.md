@@ -2,6 +2,8 @@
 
 ## Alterações ainda sem versão
 
+- Catraca e Estacionamento em React Native — removida a dependência de uma chave de depuração dentro do projeto. O Gradle usa a configuração padrão do ambiente.
+
 - Catraca, Estacionamento e SUS — as pontes Android passam a solicitar o cancelamento explícito antes de fechar o leitor quando há uma operação pendente.
 
 - [Flutter](code-samples/flutter/README.md) e [React Native](code-samples/react-native/README.md) — Configurações permite ler o conteúdo de um QR Code sem cadastrar uma palma. No React Native, a tela de informações passa a consultar o módulo e a versão do SDK.

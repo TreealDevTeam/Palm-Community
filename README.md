@@ -33,6 +33,8 @@ Para integrar uma função, abra o README da plataforma na lista acima. Veja tam
 
 ## Jornadas
 
+Os projetos React Native usam a assinatura de depuração padrão do ambiente para homologação. Os pacotes de fontes não incluem chaves de assinatura.
+
 As cinco implementações abaixo solicitam ao SDK a interrupção da operação pendente antes de fechar o leitor. A leitura avulsa de QR dos exemplos é independente dos fluxos de cadastro.
 
 | Aplicação | Flutter | React Native |

@@ -88,14 +88,6 @@ android {
         buildConfigField "String", "TREEAL_API_KEY", '"' + (System.getenv("TREEAL_API_KEY") ?: "") + '"'
         buildConfigField "String", "TREEAL_API_SECRET", '"' + (System.getenv("TREEAL_API_SECRET") ?: "") + '"'
     }
-    signingConfigs {
-        debug {
-            storeFile file('debug.keystore')
-            storePassword 'android'
-            keyAlias 'androiddebugkey'
-            keyPassword 'android'
-        }
-    }
     buildTypes {
         debug {
             signingConfig signingConfigs.debug

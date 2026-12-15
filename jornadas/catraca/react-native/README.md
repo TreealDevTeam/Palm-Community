@@ -113,6 +113,8 @@ Para interromper a captura, chame `await NativeModules.PalmSdk.cancel()` na aç�
 
 ## Build e verificação
 
+O Android Gradle Plugin usa a chave de depuração padrão do ambiente. Nenhum arquivo de assinatura acompanha os fontes. Uma instalação anterior assinada por outra chave pode impedir a atualização no terminal.
+
 ```powershell
 npm run lint
 npm test -- --runInBand
