@@ -23,7 +23,7 @@ class PalmSdkModule(private val app: ReactApplicationContext) : ReactContextBase
   @ReactMethod fun removeListeners(count: Int) {}
 
   @ReactMethod fun execute(method: String, input: ReadableMap, promise: Promise) {
-    if (method !in setOf("readPalm", "enrollByTerminal", "enrollByQrCode", "getModuleInfo")) {
+    if (method !in setOf("readPalm", "enrollByTerminal", "enrollByQrCode", "readQrCode", "getModuleInfo")) {
       promise.reject("UNSUPPORTED_OPERATION", "Unsupported palm operation"); return
     }
     if (active) { promise.reject("OPERATION_IN_PROGRESS", "A palm operation is already running"); return }
@@ -61,6 +61,10 @@ class PalmSdkModule(private val app: ReactApplicationContext) : ReactContextBase
           override fun onEnrollmentComplete(value: PalmEnrollment) = identity(value.userId, null, "enrolled")
           override fun onError(error: TreealPalmError) = fail(error)
         })
+        "readQrCode" -> instance.readQrCode(object : QrCodeCallback {
+          override fun onQrCode(value: String) = finish(Arguments.createMap().apply { putString("scanCode", value) })
+          override fun onError(error: TreealPalmError) = fail(error)
+        })
         "getModuleInfo" -> instance.getModuleInfo(object : TreealModuleInfoCallback {
           override fun onModuleInfo(value: TreealModuleInfo) = finish(Arguments.createMap().apply { putString("serialNumber", value.serialNumber); putString("moduleAppVersion", value.moduleAppVersion); putString("deviceRomVersion", value.deviceRomVersion); putString("sdkVersion", TreealPalmSdk.getVersion()) })
           override fun onError(error: TreealPalmError) = fail(error)
@@ -78,9 +82,13 @@ class PalmSdkModule(private val app: ReactApplicationContext) : ReactContextBase
   }
 
   @ReactMethod fun cancel(promise: Promise) {
+    val running = active
     generation++; active = false
     pendingPromise?.reject("CANCELLED", "Operation cancelled")
     pendingPromise = null
+    if (running) {
+      try { sdk?.cancelCurrentOperation() } catch (_: Exception) {} catch (_: LinkageError) {}
+    }
     try { sdk?.close() } catch (_: Exception) {} catch (_: LinkageError) {}
     sdk = null; promise.resolve(null)
   }

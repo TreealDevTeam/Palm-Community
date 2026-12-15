@@ -2,6 +2,11 @@
 
 ## Alterações ainda sem versão
 
+- [Flutter](code-samples/flutter/README.md) e [React Native](code-samples/react-native/README.md) — Configurações permite ler o conteúdo de um QR Code sem cadastrar uma palma. No React Native, a tela de informações passa a consultar o módulo e a versão do SDK.
+- Kotlin, Flutter e React Native — nos exemplos, o cancelamento de uma captura ativa solicita a interrupção ao SDK antes de fechar a instância. Cada exemplo mantém sua proteção contra retornos atrasados.
+
+- [Exemplo Kotlin](code-samples/kotlin/README.md) — Configurações oferece leitura avulsa de QR Code e consulta número de série, versão do aplicativo do módulo, ROM e versão do SDK. O cadastro por QR continua em Novo registro.
+
 - [Exemplo React Native](code-samples/react-native/README.md) — uma resposta tardia de palma sem cadastro de uma leitura cancelada deixou de encerrar a leitura seguinte. Eventos de progresso antigos também são descartados.
 - [Estacionamento React Native](jornadas/estacionamento/react-native/README.md) — o cadastro ignora eventos de palma e QR de operações anteriores. O vínculo entre usuário e placa permanece inalterado.
 

@@ -25,9 +25,9 @@ Esta matriz descreve o código dos exemplos com o SDK 1.1.0. “Ponte” indica 
 | Identificar palma | Sim | Sim | Sim | Sim |
 | Cadastrar no terminal | Sim | Sim | Sim | Sim |
 | Cadastrar por QR | Sim | Sim | Sim | Sim |
-| Ler QR avulso | Método com botão oculto | Ausente | Ponte, sem ação na tela | Ausente |
-| Consultar módulo e versão | Sim | Ausente | Sim | Ponte |
-| Cancelar | Interrompe a operação | Fecha o SDK | Fecha o SDK | Fecha o SDK |
+| Ler QR avulso | Método com botão oculto | Configurações | Configurações | Configurações |
+| Consultar módulo e versão | Sim | Configurações | Configurações | Configurações |
+| Cancelar | Interrompe a operação | Interrompe e fecha | Interrompe e fecha | Interrompe e fecha |
 
 Para integrar uma função, abra o README da plataforma na lista acima. Veja também o [histórico dos aplicativos](CHANGELOG.md). As jornadas usam apenas as operações necessárias ao fluxo de cada aplicação.
 

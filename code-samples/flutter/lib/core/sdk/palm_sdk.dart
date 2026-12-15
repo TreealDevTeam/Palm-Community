@@ -88,6 +88,13 @@ class PalmSdk {
     }
   }
 
+  Future<String> readQrCode() async {
+    final result = await run('readQrCode');
+    final text = result['scanCode'];
+    if (text is! String) throw const FormatException('Missing QR content');
+    return text;
+  }
+
   Future<Map<String, dynamic>> run(
     String method, {
     RegistrationInput? input,

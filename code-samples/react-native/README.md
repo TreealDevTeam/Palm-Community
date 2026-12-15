@@ -84,7 +84,8 @@ Use `npm start` para iniciar o Metro separadamente, se necessário. Sem credenci
 | `execute('enrollByTerminal', input)` | Recebe `name`, `email` e `phone`. Retorna `enrolled` ou `alreadyEnrolled`. |
 | `execute('enrollByQrCode', {})` | Retorna `enrolled` ou `alreadyEnrolled`. O nome pode estar ausente. |
 | `execute('getModuleInfo', {})` | Retorna `serialNumber`, `moduleAppVersion`, `deviceRomVersion` e `sdkVersion`. |
-| `cancel()` | Fecha a instância do SDK e encerra a operação pendente. |
+| `execute('readQrCode', {})` | Retorna o texto do QR em `scanCode`, sem identificação biométrica. |
+| `cancel()` | Invalida a operação pendente, solicita a interrupção ao SDK e fecha a instância. |
 
 A ponte envia `PalmPhase` com `phase` igual a `palm` ou `qr` durante o cadastro. A interface remove a assinatura do evento no descarte. As promessas são rejeitadas com o código da falha, incluindo `NOT_CONFIGURED`, `OPERATION_IN_PROGRESS`, `UNSUPPORTED_OPERATION` ou códigos do AAR. Erros do SDK podem carregar `errorCode`, `vendorCode` e `httpStatusCode`.
 
@@ -101,7 +102,20 @@ async function identificar() {
 }
 ```
 
-Para interromper a captura, chame `await NativeModules.PalmSdk.cancel()` na ação de saída. A operação interrompida recebe `CANCELLED`. A ponte ignora respostas de leitura e eventos de progresso de operações anteriores. O cadastro por QR usa `enrollByQrCode`. A ponte não oferece leitura avulsa de QR.
+Para interromper a captura, chame `await NativeModules.PalmSdk.cancel()` na ação de saída. A operação interrompida recebe `CANCELLED`. A ponte ignora respostas de leitura e eventos de progresso de operações anteriores.
+
+### QR avulso e consulta do terminal
+
+Em **Configurações → Ler QR Code**, apresente um QR de teste. A tela mostra o texto sem abrir links. Em **Informações do sistema**, compare o número de série, a versão do aplicativo do módulo, a ROM e a versão do SDK com o terminal. A [tela de detalhes](App.tsx) cancela a operação pendente ao sair. Para cadastrar uma palma, use Novo registro e a operação `enrollByQrCode`.
+
+```typescript
+import {NativeModules} from 'react-native';
+
+async function lerCodigo(): Promise<string> {
+  const {scanCode} = await NativeModules.PalmSdk.execute('readQrCode', {});
+  return scanCode;
+}
+```
 
 **Teste no POS.** Cancele a leitura A, inicie B e confirme que um retorno tardio de palma sem cadastro de A não encerra B.
 

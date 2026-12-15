@@ -97,9 +97,17 @@ Instale com o terminal em **AP USB**, depuração USB ativada e autorizada. Apó
 
 ## Contrato e erros
 
-O [contrato Dart](lib/core/sdk/palm_contract.dart) distingue identificação, cadastro pelo terminal e cadastro por QR. A ponte Android também tem `readQrCode`, mas a interface não oferece leitura avulsa. Ao cancelar, o canal fecha a instância do SDK e invalida retornos pendentes.
+O [contrato Dart](lib/core/sdk/palm_contract.dart) distingue identificação, cadastro pelo terminal e cadastro por QR. A leitura avulsa é uma ação separada em **Configurações → Ler QR Code**. O [diálogo](lib/features/settings/presentation/settings_page.dart) exibe o texto sem abrir links. Ao sair com uma leitura pendente, a ponte invalida retornos antigos, solicita a interrupção e fecha a instância.
 
-**Teste no POS.** No POS, cancele uma identificação e inicie outra. Confira se apenas a segunda leitura muda a tela.
+```dart
+import 'package:palm_treeal_sdk/core/sdk/palm_sdk.dart';
+
+Future<String> lerCodigo(PalmSdk sdk) => sdk.readQrCode();
+```
+
+O método espera o campo `scanCode` como texto e lança `FormatException` se o resultado for inválido. O código `NOT_CONFIGURED` indica que faltam credenciais.
+
+**Teste no POS.** Leia um QR de teste. Depois, saia de outra leitura antes de apresentar o código e inicie uma identificação. Confira se apenas a identificação muda a tela.
 
 | Contrato | Uso |
 | --- | --- |

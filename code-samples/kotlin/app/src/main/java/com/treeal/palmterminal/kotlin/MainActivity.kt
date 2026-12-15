@@ -29,7 +29,7 @@ import android.widget.ScrollView
 import android.widget.TextView
 
 class MainActivity : Activity() {
-    private enum class Screen { START, OPTIONS, SCAN, QR, LOADING, FORM, SUCCESS, DONE, NOT_ENROLLED, ERROR, ENROLLMENT_ERROR, SETTINGS, SYSTEM }
+    private enum class Screen { START, OPTIONS, SCAN, QR, LOADING, FORM, SUCCESS, DONE, NOT_ENROLLED, ERROR, ENROLLMENT_ERROR, SETTINGS, SYSTEM, READ_QR }
     private val dark = Color.rgb(14, 32, 16)
     private val green = Color.rgb(32, 50, 36)
     private val ink = Color.rgb(82, 78, 105)
@@ -49,6 +49,8 @@ class MainActivity : Activity() {
     private var english = false
     private var phase = "starting"
     private var identity: Identity? = null
+    private var detail: PalmResult? = null
+    private var detailError: String? = null
     private var name = ""
     private var email = ""
     private var phone = ""
@@ -103,7 +105,12 @@ class MainActivity : Activity() {
         when (screen) {
             Screen.START -> finish()
             Screen.FORM -> show(Screen.OPTIONS)
-            Screen.SYSTEM -> show(Screen.SETTINGS)
+            Screen.SYSTEM, Screen.READ_QR -> {
+                reader.cancel()
+                detail = null
+                detailError = null
+                show(Screen.SETTINGS)
+            }
             Screen.SCAN, Screen.LOADING, Screen.QR -> cancel()
             else -> show(Screen.START)
         }
@@ -207,7 +214,7 @@ class MainActivity : Activity() {
             Screen.START, Screen.OPTIONS, Screen.SCAN, Screen.QR, Screen.LOADING -> renderKiosk(enter)
             Screen.FORM, Screen.SUCCESS, Screen.DONE -> renderIdentity()
             Screen.NOT_ENROLLED, Screen.ERROR, Screen.ENROLLMENT_ERROR -> renderFailure()
-            Screen.SETTINGS, Screen.SYSTEM -> renderSettings()
+            Screen.SETTINGS, Screen.SYSTEM, Screen.READ_QR -> renderSettings()
         }
     }
 
@@ -474,19 +481,38 @@ class MainActivity : Activity() {
     private fun renderSettings() {
         val settings = screen == Screen.SETTINGS
         val page = column()
-        page.add(label(if (settings) t("Configurações", "Settings") else t("Informações do sistema", "System information"), 48, green, displayFont))
+        val title = when (screen) {
+            Screen.READ_QR -> t("Ler QR Code", "Read QR code")
+            Screen.SYSTEM -> t("Informações do sistema", "System information")
+            else -> t("Configurações", "Settings")
+        }
+        page.add(label(title, 48, green, displayFont))
         if (settings) {
             page.add(label(t("Preferências do aplicativo", "App preferences"), 30, ink), gap = 44)
             page.add(label(t("Idioma", "Language"), 28, ink, semibold), gap = 24)
             page.add(button("Português", if (english) white else green, if (english) green else white) { english = false; render() }, height = 72, gap = 24)
             page.add(button("English", if (english) green else white, if (english) white else green) { english = true; render() }, height = 72, gap = 16)
-            page.add(button(t("Informações do sistema", "System information"), white, green, green) { show(Screen.SYSTEM) }, height = 72, gap = 32)
+            page.add(button(t("Informações do sistema", "System information"), white, green, green) { operate(PalmOperation.MODULE_INFO) }, height = 72, gap = 32)
+            page.add(button(t("Ler QR Code", "Read QR code"), white, green, green) { operate(PalmOperation.READ_QR) }, height = 72, gap = 16)
         } else {
-            page.add(label("SDK Treeal · 1.1.0", 30, ink), gap = 40)
-            page.add(label(t("Plataforma · Android POS", "Platform · Android POS"), 30, ink), gap = 24)
-            page.add(label(t("Estado do leitor · Consulte no terminal", "Reader status · Check on terminal"), 30, ink), gap = 24)
+            if (screen == Screen.SYSTEM) page.add(label("SDK Treeal · ${reader.version()}", 30, ink), gap = 40)
+            when (val value = detail) {
+                is ModuleInfo -> {
+                    page.add(label(t("Número de série", "Serial number") + " · " + value.serial, 28, ink), gap = 24)
+                    page.add(label(t("Aplicativo do módulo", "Module app") + " · " + value.app, 28, ink), gap = 24)
+                    page.add(label("ROM · " + value.rom, 28, ink), gap = 24)
+                }
+                is QrContent -> page.add(ScrollView(this).apply {
+                    addView(label(value.text, 28, ink).apply { textDirection = View.TEXT_DIRECTION_FIRST_STRONG })
+                }, height = 400, gap = 32)
+                else -> {
+                    val prompt = if (screen == Screen.READ_QR) t("Apresente o QR Code ao leitor", "Show the QR code to the reader")
+                        else t("Consultando o módulo…", "Loading module information…")
+                    page.add(label(detailError ?: prompt, 28, ink), gap = 32)
+                }
+            }
         }
-        page.add(button(t("Voltar", "Back"), white, green, green) { show(if (settings) Screen.START else Screen.SETTINGS) }, height = 72, gap = 32)
+        page.add(button(t("Voltar", "Back"), white, green, green) { navigateBack() }, height = 72, gap = 32)
         root.place(page, 640, -2, Gravity.TOP or Gravity.CENTER_HORIZONTAL, 78)
     }
 
@@ -504,16 +530,28 @@ class MainActivity : Activity() {
             getSystemService(android.view.inputmethod.InputMethodManager::class.java).hideSoftInputFromWindow(view.windowToken, 0)
         }
         phase = "starting"
+        detail = null
+        detailError = null
         show(when (operation) {
+            PalmOperation.READ_QR -> Screen.READ_QR
+            PalmOperation.MODULE_INFO -> Screen.SYSTEM
             PalmOperation.READ -> Screen.SCAN
             PalmOperation.TERMINAL -> Screen.LOADING
             PalmOperation.QR -> Screen.QR
         })
         reader.start(operation, input, { phase = it; render() }, { result ->
-            identity = result
-            show(if (result.enrolled) Screen.DONE else Screen.SUCCESS)
+            if (result is Identity) {
+                identity = result
+                show(if (result.enrolled) Screen.DONE else Screen.SUCCESS)
+            } else {
+                detail = result
+                render()
+            }
         }, { error ->
-            show(when {
+            if (operation == PalmOperation.READ_QR || operation == PalmOperation.MODULE_INFO) {
+                detailError = t("Falha na operação", "Operation failed") + " · " + error
+                render()
+            } else show(when {
                 operation != PalmOperation.READ -> Screen.ENROLLMENT_ERROR
                 error == "NOT_ENROLLED" -> Screen.NOT_ENROLLED
                 else -> Screen.ERROR

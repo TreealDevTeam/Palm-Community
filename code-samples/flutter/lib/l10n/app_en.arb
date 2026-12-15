@@ -1,6 +1,9 @@
 {
   "@@locale": "en",
   "appTitle": "Palm Terminal",
+  "readQrTitle": "Read QR code",
+  "readQrSubtitle": "View the contents of a code without starting enrollment.",
+  "readQrPrompt": "Show the QR code to the reader.",
   "startWelcome": "Welcome to Palm Terminal",
   "startSubtitle": "To get started, choose one of the options below:",
   "startScanPalm": "Scan palm",

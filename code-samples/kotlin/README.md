@@ -32,14 +32,16 @@ O repositório reúne um único módulo Android, `:app`, e o binário [Treeal Pa
 
 ## Funcionalidades
 
-O [PalmReader](app/src/main/java/com/treeal/palmterminal/kotlin/PalmReader.kt) implementa identificação e cadastro no terminal ou por QR. A leitura avulsa de QR e as consultas de informações do módulo e versão do SDK ainda não estão integradas ao exemplo. Ao cancelar, o leitor invalida os retornos pendentes e fecha a instância. A próxima operação inicializa o SDK novamente.
+O [PalmReader](app/src/main/java/com/treeal/palmterminal/kotlin/PalmReader.kt) coordena as operações com o leitor. Ao cancelar, invalida os retornos pendentes e fecha a instância. A próxima operação inicializa o SDK novamente.
 
 | Fluxo | Comportamento no aplicativo |
 | --- | --- |
 | Escanear palma | Exibe o ID e, quando disponível, o nome do usuário identificado. Uma palma sem cadastro tem uma tela específica. |
 | Novo registro pelo dispositivo | Coleta nome, e-mail e telefone, solicita a palma e apresenta o resultado do cadastro. |
 | Novo registro por QR Code | Atualiza as instruções conforme o SDK solicita a palma ou a etapa de QR Code. A tela orienta o usuário a ler o QR Code no celular e aguardar a conclusão. |
-| Preferências | Alterna a interface entre português e inglês e exibe informações estáticas sobre a versão do SDK e a plataforma. |
+| Configurações → Ler QR Code | Mostra o texto lido, sem abrir links nem cadastrar a palma. Voltar encerra a operação e limpa o conteúdo da tela. |
+| Configurações → Informações do sistema | Exibe a versão do SDK e consulta número de série, versão do aplicativo do módulo e ROM. |
+| Idioma | Alterna a interface entre português e inglês. |
 | Cancelamento | Permite sair das telas de operação ativa, fecha a instância do SDK e retorna ao início. |
 
 ## Branches
@@ -308,6 +310,19 @@ fun cadastrarPorQrCode(
 }
 ```
 
+### Leitura avulsa e informações do módulo
+
+Em [MainActivity](app/src/main/java/com/treeal/palmterminal/kotlin/MainActivity.kt), cada botão inicia uma operação independente. A consulta da versão usa o método estático do SDK. Os demais dados chegam pelo callback do módulo.
+
+```kotlin
+// Ações de botões distintos em MainActivity
+val lerCodigo = { operate(PalmOperation.READ_QR) }
+val consultarModulo = { operate(PalmOperation.MODULE_INFO) }
+val versao = reader.version()
+```
+
+O callback de sucesso entrega `QrContent` ou `ModuleInfo` nessas operações. Os fluxos de identificação e cadastro continuam entregando `Identity`. Em caso de falha, confira o código exibido, volte às configurações e tente novamente.
+
 ## Fluxo de funcionamento
 
 ```mermaid
@@ -327,12 +342,19 @@ sequenceDiagram
             R->>S: enrollByTerminal(request, callback)
         else Cadastro por QR Code
             R->>S: enrollByQrCode(callback)
+        else QR avulso
+            R->>S: readQrCode(callback)
+        else Informações do módulo
+            R->>S: getModuleInfo(callback)
         end
         S-->>R: Eventos de espera e resultado ou erro
         R-->>UI: Atualiza a tela na thread principal
     end
     opt Cancelamento ou destruição da Activity
         UI->>R: cancel()
+        opt Operação em andamento
+            R->>S: cancelCurrentOperation()
+        end
         R->>S: close()
     end
 ```
@@ -356,10 +378,10 @@ As assinaturas abaixo foram verificadas em `classes.jar` dentro do AAR. A fachad
 | `enrollByTerminal(PalmEnrollmentRequest, PalmEnrollmentCallback)` | Solicita cadastro com os dados informados no terminal. | Sim |
 | `enrollByQrCode(PalmQrEnrollmentCallback)` | Solicita cadastro mediado por QR Code. | Sim |
 | `close()` | Libera a instância e os recursos associados. | Sim |
-| `cancelCurrentOperation()` | Solicita cancelamento da operação atual. | Não |
-| `readQrCode(QrCodeCallback)` | Solicita uma leitura de QR independente do fluxo de cadastro. | Não |
-| `getModuleInfo(TreealModuleInfoCallback)` | Consulta informações do módulo. | Não |
-| `getVersion(): String` | Método estático que retorna a versão do SDK. | Não |
+| `cancelCurrentOperation()` | Solicita cancelamento da operação ativa antes de fechar a instância. | Sim |
+| `readQrCode(QrCodeCallback)` | Solicita uma leitura de QR independente do fluxo de cadastro. | Sim |
+| `getModuleInfo(TreealModuleInfoCallback)` | Consulta informações do módulo. | Sim |
+| `getVersion(): String` | Método estático que retorna a versão do SDK. | Sim |
 | `setBackendClient(TreealBackendClient): TreealPalmSdk` | Configura um cliente de backend próprio. | Não |
 | `createAdvancedMode(): AdvancedTreealPalmSdk` | Método estático que cria a fachada avançada com tipos da integração Tencent. | Não |
 
@@ -438,6 +460,8 @@ adb install -r app/build/outputs/apk/release/app-release.apk
 
 ## Testes
 
+Em Configurações, leia um QR com texto fictício e confira o conteúdo. Volte e inicie outra leitura. Saia antes da captura e abra Informações do sistema. Confirme que o QR anterior não aparece e compare os dados exibidos com os do terminal. Teste também o caminho sem credenciais e a troca de idioma.
+
 O checkout não contém `src/test`, `src/androidTest` nem dependências de teste declaradas. Use `:app:lintDebug` para análise estática e `:app:testDebugUnitTest` para a tarefa de teste unitário da variante. Sem fontes de teste, a tarefa não oferece cobertura automatizada dos fluxos.
 
 ```powershell
@@ -468,7 +492,7 @@ O checkout não contém configuração versionada de pipeline, publicação de A
 - O lint sinaliza `Aligned16KB` para a biblioteca nativa `arm64-v8a/libpalm_manager.so` do AAR 1.1.0. A compatibilidade do leitor com dispositivos que usam páginas de memória de 16 KB precisa ser verificada em hardware.
 - O formulário exige nome não vazio, e-mail aceito por `Patterns.EMAIL_ADDRESS` e telefone com 10 a 11 caracteres no campo numérico. Essa validação pertence à interface do app. As regras aplicadas pelo serviço não estão descritas.
 - O formulário retorna ao início após 40 segundos e as telas de resultado ou falha após 5 segundos. Esses tempos são da interface e não representam timeouts das operações do SDK.
-- A tela de informações do sistema exibe valores estáticos. O app não chama `getModuleInfo()` para consultar o estado do leitor.
+- A versão do SDK é consultada localmente. Os dados do módulo exigem inicialização com credenciais e acesso ao leitor.
 
 ## Troubleshooting
 

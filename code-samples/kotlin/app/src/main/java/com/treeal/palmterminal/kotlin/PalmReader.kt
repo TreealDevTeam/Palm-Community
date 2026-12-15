@@ -6,8 +6,11 @@ import android.os.Looper
 import id.treeal.palm.TreealPalmSdk
 import id.treeal.palm.api.*
 
-internal enum class PalmOperation { READ, TERMINAL, QR }
-internal data class Identity(val id: String, val name: String?, val enrolled: Boolean = false)
+internal enum class PalmOperation { READ, TERMINAL, QR, READ_QR, MODULE_INFO }
+internal sealed interface PalmResult
+internal data class Identity(val id: String, val name: String?, val enrolled: Boolean = false) : PalmResult
+internal data class QrContent(val text: String) : PalmResult
+internal data class ModuleInfo(val serial: String, val app: String, val rom: String) : PalmResult
 internal data class Enrollment(val name: String, val email: String, val phone: String)
 
 internal class PalmReader(private val context: Context) {
@@ -20,7 +23,7 @@ internal class PalmReader(private val context: Context) {
         operation: PalmOperation,
         enrollment: Enrollment?,
         phase: (String) -> Unit,
-        success: (Identity) -> Unit,
+        success: (PalmResult) -> Unit,
         failure: (String) -> Unit
     ) {
         if (busy) { failure("OPERATION_IN_PROGRESS"); return }
@@ -33,9 +36,9 @@ internal class PalmReader(private val context: Context) {
         fun deliver(action: () -> Unit) {
             main.post { if (request == generation && busy) action() }
         }
-        fun finish(identity: Identity) = deliver {
+        fun finish(result: PalmResult) = deliver {
             busy = false
-            success(identity)
+            success(result)
         }
         fun fail(code: String) = deliver {
             busy = false
@@ -44,6 +47,16 @@ internal class PalmReader(private val context: Context) {
         fun begin(instance: TreealPalmSdk) {
             try {
                 when (operation) {
+                    PalmOperation.READ_QR -> instance.readQrCode(object : QrCodeCallback {
+                        override fun onQrCode(value: String) = finish(QrContent(value))
+                        override fun onError(error: TreealPalmError) = fail(error.code.name)
+                    })
+                    PalmOperation.MODULE_INFO -> instance.getModuleInfo(object : TreealModuleInfoCallback {
+                        override fun onModuleInfo(value: TreealModuleInfo) = finish(
+                            ModuleInfo(value.serialNumber, value.moduleAppVersion, value.deviceRomVersion)
+                        )
+                        override fun onError(error: TreealPalmError) = fail(error.code.name)
+                    })
                     PalmOperation.READ -> instance.readPalm(object : PalmReadCallback {
                         override fun onPalm(value: PalmIdentity) = finish(Identity(value.userId, value.userName))
                         override fun onNotEnrolled() = fail("NOT_ENROLLED")
@@ -98,11 +111,21 @@ internal class PalmReader(private val context: Context) {
         }
     }
 
+    fun version(): String = try {
+        TreealPalmSdk.getVersion()
+    } catch (_: LinkageError) {
+        "—"
+    }
+
     fun cancel() {
+        val running = busy
         ++generation
         busy = false
         val previous = sdk
         sdk = null
+        if (running) {
+            try { previous?.cancelCurrentOperation() } catch (_: Exception) { } catch (_: LinkageError) { }
+        }
         try { previous?.close() } catch (_: Exception) { } catch (_: LinkageError) { }
     }
 }

@@ -18,6 +18,20 @@ void main() {
     messenger.setMockMethodCallHandler(channel, null);
   });
 
+  test('standalone QR returns text without creating an identity', () async {
+    messenger.setMockMethodCallHandler(channel, (call) async {
+      expect(call.method, 'readQrCode');
+      return {'scanCode': 'QR-123'};
+    });
+    expect(await sdk.readQrCode(), 'QR-123');
+    expect(sdk.lastIdentification, isNull);
+  });
+
+  test('standalone QR rejects a malformed result', () async {
+    messenger.setMockMethodCallHandler(channel, (_) async => {});
+    await expectLater(sdk.readQrCode(), throwsFormatException);
+  });
+
   test('missing credentials never invoke native SDK', () async {
     var calls = 0;
     messenger.setMockMethodCallHandler(channel, (_) async {

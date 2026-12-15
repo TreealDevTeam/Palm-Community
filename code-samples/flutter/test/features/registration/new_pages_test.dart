@@ -10,6 +10,31 @@ import 'package:palm_treeal_sdk/features/settings/presentation/settings_page.dar
 import '../../support/pump_app.dart';
 
 void main() {
+  testWidgets('settings displays QR text and cancels only pending reads', (
+    tester,
+  ) async {
+    final sdk = FakePalmSdk();
+    await pumpApp(tester, overrides: [palmSdkProvider.overrideWithValue(sdk)]);
+    await tester.tap(find.byTooltip('Settings'));
+    await tester.pumpAndSettle();
+    await tester.ensureVisible(find.text('Read QR code'));
+    await tester.tap(find.text('Read QR code'));
+    await tester.pumpAndSettle();
+    expect(sdk.method, 'readQrCode');
+    sdk.pending!.complete({'scanCode': 'QR-123'});
+    await tester.pumpAndSettle();
+    expect(find.text('QR-123'), findsOneWidget);
+    await tester.tap(find.text('Back'));
+    await tester.pumpAndSettle();
+    expect(sdk.cancellations, 0);
+    await tester.tap(find.text('Read QR code'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Back'));
+    await tester.pumpAndSettle();
+    expect(sdk.cancellations, 1);
+    expect(find.byType(SettingsPage), findsOneWidget);
+  });
+
   testWidgets('QR instruction decodes and displays the exported photo', (
     tester,
   ) async {

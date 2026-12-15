@@ -1,6 +1,7 @@
 import React, {useEffect, useRef, useState} from 'react';
 import {
   AccessibilityInfo,
+  BackHandler,
   Animated,
   Easing,
   Image,
@@ -205,8 +206,28 @@ export default function App() {
       </View>
     );
   }
-  else if (screen === 'settings') content = <>{header(t('Configurações', 'Settings'))}<Text style={styles.intro}>{t('Preferências do aplicativo', 'App preferences')}</Text><View style={styles.card}><Text style={styles.label}>{t('Idioma', 'Language')}</Text><View style={styles.row}>{button('Português', () => setLocale('pt'), locale !== 'pt')}{button('English', () => setLocale('en'), locale !== 'en')}</View></View>{button(t('Informações do sistema', 'System information'), () => setScreen('system'), true)}</>;
-  else if (screen === 'system') content = <>{header(t('Informações do sistema', 'System information'), () => setScreen('settings'))}<View style={styles.card}>{[[t('SDK Treeal', 'Treeal SDK'), '1.1.0'], [t('Plataforma', 'Platform'), 'Android POS'], [t('Estado do leitor', 'Reader status'), t('Consulte no terminal', 'Check on terminal')]].map(([a,b]) => <View key={a} style={styles.info}><Text style={styles.label}>{a}</Text><Text style={styles.intro}>{b}</Text></View>)}</View></>;
+  else if (screen === 'settings') content = <>
+    {header(t('Configurações', 'Settings'))}
+    <Text style={styles.intro}>{t('Preferências do aplicativo', 'App preferences')}</Text>
+    <View style={styles.card}>
+      <Text style={styles.label}>{t('Idioma', 'Language')}</Text>
+      <View style={styles.row}>
+        {button('Português', () => setLocale('pt'), locale !== 'pt')}
+        {button('English', () => setLocale('en'), locale !== 'en')}
+      </View>
+    </View>
+    {button(t('Informações do sistema', 'System information'), () => setScreen('system'), true)}
+    {button(t('Ler QR Code', 'Read QR code'), () => setScreen('readQr'), true)}
+  </>;
+  else if (screen === 'system' || screen === 'readQr') {
+    const qr = screen === 'readQr';
+    const back = () => setScreen('settings');
+    content = <>
+      {header(qr ? t('Ler QR Code', 'Read QR code') : t('Informações do sistema', 'System information'), back)}
+      <ReaderDetails qr={qr} pt={pt} back={back} />
+      {button(t('Voltar', 'Back'), back, true)}
+    </>;
+  }
   else if (failure) {
     const enrollment = screen === 'enrollmentError';
     const unregistered = enrollment || screen === 'notEnrolled';
@@ -238,6 +259,54 @@ export default function App() {
       )}
     </SafeAreaView>
   );
+}
+
+function ReaderDetails({qr, pt, back}: {qr: boolean; pt: boolean; back: () => void}) {
+  const [data, setData] = useState<Record<string, string>>();
+  const [error, setError] = useState<string>();
+  const t = (a: string, b: string) => pt ? a : b;
+  const onBack = useRef(back);
+  onBack.current = back;
+  useEffect(() => {
+    let mounted = true;
+    let pending = false;
+    const sub = BackHandler.addEventListener('hardwareBackPress', () => {
+      onBack.current();
+      return true;
+    });
+    async function load() {
+      if (!palm) { setError('DEVICE_NOT_READY'); return; }
+      pending = true;
+      try {
+        const value = await palm.execute(qr ? 'readQrCode' : 'getModuleInfo', {});
+        if (mounted) setData(value);
+      } catch (e: any) {
+        if (mounted) setError(e?.code || 'DEVICE_NOT_READY');
+      } finally {
+        pending = false;
+      }
+    }
+    load();
+    return () => {
+      mounted = false;
+      sub.remove();
+      if (pending) palm.cancel().catch(() => {});
+    };
+  }, [qr]);
+  const fields = qr ? [[t('Conteúdo', 'Content'), 'scanCode']] : [
+    ['SDK Treeal', 'sdkVersion'],
+    [t('Número de série', 'Serial number'), 'serialNumber'],
+    [t('Aplicativo do módulo', 'Module app'), 'moduleAppVersion'],
+    ['ROM', 'deviceRomVersion'],
+  ];
+  return <View style={styles.card}>
+    {data ? fields.map(([title, key]) => <View key={key} style={styles.info}>
+      <Text style={styles.label}>{title}</Text>
+      <Text style={styles.intro}>{data[key] ?? '—'}</Text>
+    </View>) : <Text style={styles.intro}>{error ||
+      (qr ? t('Apresente o QR Code ao leitor', 'Show the QR code to the reader')
+        : t('Consultando o módulo…', 'Loading module information…'))}</Text>}
+  </View>;
 }
 
 function FailureScreen({scale, title, heading, description, warning, finishLabel, finish}: {

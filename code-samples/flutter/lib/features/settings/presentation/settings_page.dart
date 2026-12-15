@@ -1,3 +1,6 @@
+import 'dart:async';
+
+import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:palm_treeal_sdk/app/theme/app_colors.dart';
@@ -55,6 +58,14 @@ class SettingsPage extends ConsumerWidget {
         ),
         const SizedBox(height: 20),
         _option(l.systemInformation, l.systemInformationSubtitle, onSystem),
+        const SizedBox(height: 20),
+        _option(l.readQrTitle, l.readQrSubtitle, () {
+          final sdk = ref.read(palmSdkProvider);
+          showDialog<void>(
+            context: context,
+            builder: (_) => _QrDialog(sdk: sdk),
+          );
+        }),
         const SizedBox(height: 36),
         SettingsNotice(text: l.settingsHint, color: const Color(0xFF287CC5)),
       ],
@@ -92,6 +103,59 @@ class SettingsPage extends ConsumerWidget {
       ),
     ),
   );
+}
+
+class _QrDialog extends StatefulWidget {
+  const _QrDialog({required this.sdk});
+  final PalmSdk sdk;
+
+  @override
+  State<_QrDialog> createState() => _QrDialogState();
+}
+
+class _QrDialogState extends State<_QrDialog> {
+  bool pending = true;
+  late final Future<String> result;
+
+  @override
+  void initState() {
+    super.initState();
+    result = widget.sdk.readQrCode().whenComplete(() {
+      pending = false;
+    });
+  }
+
+  @override
+  void dispose() {
+    if (pending) unawaited(widget.sdk.cancel());
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
+    return AlertDialog(
+      title: Text(l.readQrTitle),
+      scrollable: true,
+      content: FutureBuilder<String>(
+        future: result,
+        builder: (context, snapshot) {
+          final error = snapshot.error;
+          if (error is PlatformException && error.code == 'NOT_CONFIGURED') {
+            return Text(l.sdkNotConfigured);
+          }
+          if (snapshot.hasError) return Text(l.sdkUnavailable);
+          return Text(snapshot.data ?? l.readQrPrompt);
+        },
+      ),
+      actions: [
+        TextButton(
+          onPressed: () => Navigator.of(context).pop(),
+          child: Text(l.commonBack),
+        ),
+      ],
+    );
+  }
 }
 
 class SystemInformationPage extends ConsumerWidget {
