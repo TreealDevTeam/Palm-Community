@@ -33,6 +33,8 @@ Para integrar uma função, abra o README da plataforma na lista acima. Veja tam
 
 ## Jornadas
 
+As cinco implementações abaixo solicitam ao SDK a interrupção da operação pendente antes de fechar o leitor. A leitura avulsa de QR dos exemplos é independente dos fluxos de cadastro.
+
 | Aplicação | Flutter | React Native |
 | --- | --- | --- |
 | Estacionamento | [Projeto](jornadas/estacionamento/) | [Projeto](jornadas/estacionamento/react-native/) |

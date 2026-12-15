@@ -2,6 +2,8 @@
 
 ## Alterações ainda sem versão
 
+- Catraca, Estacionamento e SUS — as pontes Android passam a solicitar o cancelamento explícito antes de fechar o leitor quando há uma operação pendente.
+
 - [Flutter](code-samples/flutter/README.md) e [React Native](code-samples/react-native/README.md) — Configurações permite ler o conteúdo de um QR Code sem cadastrar uma palma. No React Native, a tela de informações passa a consultar o módulo e a versão do SDK.
 - Kotlin, Flutter e React Native — nos exemplos, o cancelamento de uma captura ativa solicita a interrupção ao SDK antes de fechar a instância. Cada exemplo mantém sua proteção contra retornos atrasados.
 

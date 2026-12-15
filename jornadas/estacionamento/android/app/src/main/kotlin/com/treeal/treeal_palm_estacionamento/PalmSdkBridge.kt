@@ -148,6 +148,9 @@ class PalmSdkBridge(private val context: Context, private val channel: MethodCha
         ++generation
         val result = pending
         pending = null
+        if (result != null) {
+            try { sdk?.cancelCurrentOperation() } catch (_: Exception) {} catch (_: LinkageError) {}
+        }
         release()
         result?.error("CANCELLED", null, null)
     }

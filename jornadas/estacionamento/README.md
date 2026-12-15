@@ -57,6 +57,8 @@ Use `await leitor.cancel()` ao abandonar a captura. Depois de cancelar, inicie u
 
 ## Validação
 
+Ao cancelar uma operação ativa, a ponte Android invalida os retornos pendentes, solicita `cancelCurrentOperation()` e fecha a instância. No POS, interrompa a leitura e reinicie o fluxo. Confirme que a identificação anterior não interfere na nova tentativa.
+
 ```powershell
 flutter analyze
 flutter test

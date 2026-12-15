@@ -97,6 +97,8 @@ Instale com o terminal em **AP USB**, depuração USB ativada e autorizada. Apó
 
 ## Contrato e erros
 
+Ao cancelar uma operação ativa, a ponte Android invalida os retornos pendentes, solicita `cancelCurrentOperation()` e fecha a instância. No POS, interrompa a leitura e reinicie o fluxo. Confirme que a identificação anterior não interfere na nova tentativa.
+
 O [contrato Dart](lib/core/sdk/palm_contract.dart) distingue identificação, cadastro pelo terminal e cadastro por QR. A ponte Android também tem `readQrCode`, mas a interface não oferece leitura avulsa. Ao cancelar, o canal fecha a instância do SDK e invalida retornos pendentes.
 
 **Teste no POS.** No fluxo de atendimento do SUS, use dados fictícios. Cancele uma leitura e confira se o próximo atendimento começa sem a identificação anterior.

@@ -78,6 +78,8 @@ Use `npm start` para iniciar o Metro separadamente, se necessário. Sem credenci
 
 ## Contrato e erros
 
+Ao cancelar uma operação ativa, a ponte Android invalida os retornos pendentes, solicita `cancelCurrentOperation()` e fecha a instância. No POS, interrompa a leitura e reinicie o fluxo. Confirme que a identificação anterior não interfere na nova tentativa.
+
 | Chamada da ponte | Entrada e resultado |
 | --- | --- |
 | `execute('readPalm', {})` | Retorna `status: 'identified'`, `userId` e `userName` quando disponível. `NOT_ENROLLED` indica palma sem cadastro. |

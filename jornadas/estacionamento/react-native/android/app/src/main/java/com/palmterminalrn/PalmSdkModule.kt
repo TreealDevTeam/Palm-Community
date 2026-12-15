@@ -96,9 +96,13 @@ class PalmSdkModule(private val app: ReactApplicationContext) : ReactContextBase
   }
 
   @ReactMethod fun cancel(promise: Promise) {
+    val running = active
     generation++; active = false
     pendingPromise?.reject("CANCELLED", "Operation cancelled")
     pendingPromise = null
+    if (running) {
+      try { sdk?.cancelCurrentOperation() } catch (_: Exception) {} catch (_: LinkageError) {}
+    }
     try { sdk?.close() } catch (_: Exception) {} catch (_: LinkageError) {}
     sdk = null; promise.resolve(null)
   }
