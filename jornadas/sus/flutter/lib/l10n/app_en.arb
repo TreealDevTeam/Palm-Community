@@ -1,0 +1,101 @@
+{
+  "@@locale": "en",
+  "appTitle": "Palm Terminal",
+  "startWelcome": "Welcome to Palm Terminal",
+  "startSubtitle": "To get started, choose one of the options below:",
+  "startScanPalm": "Scan palm",
+  "startNewRecord": "New record",
+  "startSettings": "Settings",
+  "scanTitle": "Position your hand",
+  "scanSubtitle": "Center your palm over the biometric reader at the top of the device (green circle).",
+  "successTitle": "Biometrics successfully validated!",
+  "successIdentification": "Identification",
+  "successName": "Name",
+  "successDocument": "Document",
+  "successId": "ID",
+  "successFinish": "Finish ({seconds}s)",
+  "@successFinish": {
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "errorNotFound": "Not found.",
+  "errorValidation": "Invalid data.",
+  "errorUnknown": "Something went wrong. Please try again.",
+  "commonCancel": "Cancel",
+  "commonBack": "Back",
+  "registrationTitle": "New record",
+  "registrationSubtitle": "Here you link a biometric to the data\nof a new user",
+  "registrationChoose": "Choose one of the registration methods below:",
+  "registrationDevice": "Device",
+  "registrationQrCode": "QR Code",
+  "formTitle": "Identification",
+  "formIntro": "Please provide the information below to link the biometric to a user.",
+  "formName": "Name",
+  "formNameHint": "Enter the full name",
+  "formEmail": "Email",
+  "formEmailHint": "Enter the email",
+  "formPhone": "Phone",
+  "formPhoneHint": "+55 (DDD) 0000-0000",
+  "formConfirm": "Confirm",
+  "formCountdown": "{seconds}s",
+  "loadingTitle": "Registering...",
+  "loadingSubtitle": "Please wait a few seconds while\nwe complete the registration.",
+  "registeredTitle": "Biometrics registered\nsuccessfully!",
+  "registeredCardTitle": "New registration",
+  "@formCountdown": {
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "settingsIntro": "Manage the terminal and view system information.",
+  "generalSettings": "General settings",
+  "generalSettingsSubtitle": "Language, connection and preferences",
+  "systemInformation": "System information",
+  "systemInformationSubtitle": "Versions, serial number and device data",
+  "settingsHint": "Tap an option to view its settings.",
+  "systemIntro": "Device data and installed versions.",
+  "moduleSerial": "Module serial number",
+  "applicationVersion": "Application version",
+  "moduleRomVersion": "Module ROM version",
+  "palmSdkVersion": "Palm SDK version",
+  "demoVersion": "Demo version",
+  "notAvailable": "Unavailable",
+  "systemPending": "Module information will be available after connecting the SDK.",
+  "palmRegistrationTitle": "Palm registration",
+  "palmRegistrationFailed": "Palm not registered",
+  "palmRegistrationFailedBody": "Registration could not be completed. Contact your administrator to enable access and try again.",
+  "palmRegistrationFailedHint": "Check the terminal connection before trying again.",
+  "palmConnected": "Palm connected",
+  "qrScanIntro": "Scan the QR Code to complete registration.",
+  "qrScanHint": "Keep the code inside the scanning area.",
+  "language": "Language",
+  "finishRegistration": "Finish ({seconds}s)",
+  "@finishRegistration": {
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "sdkTreealLibrary": "Treeal library",
+  "sdkTencentLibrary": "Tencent library",
+  "sdkLibraryPresent": "Present in the application",
+  "sdkLibraryMissing": "Not included in the application",
+  "sdkLibraryIncompatible": "Unable to load the library",
+  "sdkChecking": "Checking...",
+  "sdkDiagnosticsHint": "Library presence does not confirm reader functionality. When credentials are configured, this page also queries module information.",
+  "sdkNotConfigured": "The palm reader has not been configured yet.",
+  "sdkNotEnrolled": "This palm is not registered.",
+  "sdkTimeout": "The reading timed out. Please try again.",
+  "sdkCancelled": "The operation was interrupted. Please try again.",
+  "sdkQualityFailed": "We could not capture your palm. Adjust its position and try again.",
+  "sdkApiError": "We could not complete the request. Check the connection and try again.",
+  "sdkUnavailable": "The palm reader is unavailable. Check the terminal and try again.",
+  "sdkRetry": "Try again",
+  "moduleApplicationVersion": "Module application version"
+}

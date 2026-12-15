@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Story 136589242: OTA Suggested Upgrade dialog.
+     Layout mimics OTA's activity_process.xml style:
+     centered card with info icon at top, title, version, changelog, vertical buttons.
+     Countdown is managed by AdviceConfirmDialogFragment. -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#99000000">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center"
+        android:layout_marginStart="@dimen/dialog_margin_horizontal"
+        android:layout_marginEnd="@dimen/dialog_margin_horizontal"
+        android:background="@drawable/bg_dialog"
+        android:gravity="center_horizontal"
+        android:orientation="vertical"
+        android:paddingTop="48dp"
+        android:paddingBottom="36dp">
+
+        <!-- Info icon (mimics OTA's iv_upgrade_dialog_logo) -->
+        <ImageView
+            android:id="@+id/dialog_advice_icon"
+            android:layout_width="80dp"
+            android:layout_height="80dp"
+            android:alpha="0.6"
+            android:src="@drawable/ic_info"
+            tools:ignore="ContentDescription" />
+
+        <!-- Title: "System Update Available" -->
+        <TextView
+            android:id="@+id/dialog_advice_title"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:gravity="center"
+            android:text="@string/advice_upgrade_title"
+            android:textColor="#FFFFFF"
+            android:textSize="@dimen/text_size_title_lg"
+            android:textStyle="bold" />
+
+        <!-- Version no. -->
+        <TextView
+            android:id="@+id/dialog_advice_version"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/margin_sm"
+            android:gravity="center"
+            android:textColor="#BBBBBB"
+            android:textSize="@dimen/text_size_body_lg"
+            tools:text="Version 1.8.0" />
+
+        <!-- Changelog content -->
+        <TextView
+            android:id="@+id/dialog_advice_changelog"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            android:layout_marginStart="@dimen/margin_page_horizontal"
+            android:layout_marginEnd="@dimen/margin_page_horizontal"
+            android:gravity="center"
+            android:maxLines="5"
+            android:ellipsize="end"
+            android:textColor="#999999"
+            android:textSize="@dimen/text_size_body_sm"
+            tools:text="1. Fixed known issues\n2. Improved stability" />
+
+        <!-- Buttons: vertical, mimics OTA's vertical button layout -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:layout_marginStart="@dimen/margin_page_horizontal"
+            android:layout_marginEnd="@dimen/margin_page_horizontal"
+            android:orientation="vertical">
+
+            <!-- Primary: Update Now (countdown) — green, top -->
+            <TextView
+                android:id="@+id/dialog_advice_btn_approve"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/dialog_btn_height"
+                android:background="@drawable/bg_btn_green"
+                android:gravity="center"
+                android:text="@string/advice_upgrade_approve"
+                android:textColor="#FFFFFF"
+                android:textSize="@dimen/dialog_text_size_btn"
+                android:textStyle="bold" />
+
+            <!-- Secondary: Later — gray, bottom -->
+            <TextView
+                android:id="@+id/dialog_advice_btn_reject"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/dialog_btn_height"
+                android:layout_marginTop="12dp"
+                android:background="@drawable/bg_dialog_cancel_button"
+                android:gravity="center"
+                android:text="@string/advice_upgrade_reject"
+                android:textColor="#DDDDDD"
+                android:textSize="@dimen/dialog_text_size_btn"
+                android:textStyle="bold" />
+        </LinearLayout>
+
+    </LinearLayout>
+
+</FrameLayout>

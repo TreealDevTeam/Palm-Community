@@ -1,0 +1,188 @@
+﻿<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PALM | Acesso ao estacionamento</title>
+<style>
+@font-face{font-family:Clash;src:url(assets/ClashGrotesk-400.ttf)}
+@font-face{font-family:Clash;src:url(assets/ClashGrotesk-600.ttf);font-weight:600}
+@font-face{font-family:Display;src:url(assets/ClashDisplay-Semibold.ttf);font-weight:600}
+:root{--forest:#0d2112;--lime:#dde500;--paper:#fafaf7;--ink:#15291a;--line:#d9dfd5}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px Clash,system-ui,sans-serif}
+.shell{min-height:100svh;display:grid;grid-template-columns:minmax(350px,44%) 1fr}
+.brand{background:var(--forest);color:#fff;padding:clamp(24px,4vw,64px);display:flex;flex-direction:column;justify-content:space-between;gap:32px;overflow:hidden}
+.logo{display:flex;align-items:center;gap:16px;font-weight:600;letter-spacing:.1em}
+.logo img{width:96px;height:auto}.logo span{border-left:1px solid #516755;padding-left:16px}
+.art{width:min(100%,390px);aspect-ratio:1;margin:auto;display:grid;place-items:center;position:relative;border:1px solid #344e37;border-radius:50%;background:radial-gradient(circle,#32512b 0%,transparent 69%)}
+.art::before,.art::after{content:"";position:absolute;inset:9%;border-radius:50%;border:1px dashed #677e50;pointer-events:none}
+.art::after{inset:20%;border-style:solid;border-color:#516846}
+.art img{width:40%;position:relative;z-index:1;filter:brightness(0) saturate(100%) invert(90%) sepia(87%) saturate(548%) hue-rotate(9deg)}
+.scanline{position:absolute;z-index:2;left:14%;right:14%;top:52%;height:1px;background:var(--lime);box-shadow:0 0 16px 2px #dde580;opacity:.75}
+.scanning .scanline{animation:sweep .85s ease-in-out infinite alternate}
+@keyframes sweep{from{top:30%}to{top:70%}}
+.venue{margin:0;color:#c6d2c3;font-size:15px}
+.main{display:grid;align-items:center;padding:clamp(24px,6vw,90px)}
+.workspace{width:100%;max-width:550px;margin:auto}
+.eyebrow{font-size:13px;text-transform:uppercase;letter-spacing:.14em;font-weight:600;margin:0 0 20px;color:#49604b}
+h1{font:600 clamp(36px,5vw,66px)/.99 Display,system-ui,sans-serif;margin:0 0 16px;letter-spacing:-.025em}
+p{line-height:1.46}.intro{color:#4d624f;margin:0 0 30px}
+fieldset{padding:0;border:0;margin:0 0 24px;min-width:0}
+legend,.field-text{font-weight:600;margin-bottom:9px}
+.choices{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.choice{min-height:64px;display:flex;align-items:center;gap:9px;border:1px solid var(--line);padding:12px;border-radius:8px;background:#fff;cursor:pointer}
+.choice:has(:checked){background:#edf2e6;border-color:#6d865d}
+input[type=radio]{accent-color:#284728;flex:none}
+button{font:600 18px Clash,system-ui,sans-serif;cursor:pointer;border-radius:8px;padding:14px 18px;min-height:52px}
+.primary{width:100%;background:var(--lime);color:var(--forest);border:1px solid transparent}
+.primary:hover{background:#cbd300}.primary:disabled{opacity:.65;cursor:wait}
+.secondary{background:transparent;border:1px solid var(--line);color:var(--ink);width:100%;margin-top:10px}
+.secondary:hover{background:#edf2e6}
+:focus-visible{outline:3px solid #52764b;outline-offset:3px}
+input[type=text]{display:block;width:100%;margin:6px 0 15px;border:1px solid #80937f;border-radius:8px;padding:13px;font:inherit;background:white;color:var(--ink)}
+.hint{font-size:14px;color:#4d624f;margin:10px 0 0}
+.ticket{margin:0 0 24px;padding:0 17px;background:#edf2e6;border:1px solid var(--line);border-radius:8px}
+.ticket div{display:flex;justify-content:space-between;gap:12px;padding:13px 0}.ticket div+div{border-top:1px solid var(--line)}
+dt{color:#4d624f}dd{margin:0;font-weight:600;overflow-wrap:anywhere;text-align:right}
+.success{width:47px;height:47px;display:grid;place-items:center;background:var(--lime);border-radius:50%;font-size:28px;margin-bottom:18px}
+[hidden]{display:none!important}
+@media(max-width:730px){.shell{grid-template-columns:1fr}.brand{padding:20px 24px;gap:15px}.art{width:128px}.logo img{width:78px}.venue{font-size:13px}.main{align-items:start}}
+@media(max-width:355px){.choices{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.scanning .scanline{animation:none}}
+</style>
+</head>
+<body>
+<div class="shell">
+  <header class="brand">
+    <div class="logo"><img src="assets/logo_treeal_white.png" alt="Treeal"><span>PALM</span></div>
+    <div class="art" id="art" aria-hidden="true"><img src="assets/hand_print.svg" alt=""><div class="scanline"></div></div>
+    <p class="venue">Centro de Inovação da Microsoft</p>
+  </header>
+  <main class="main">
+    <div class="workspace">
+      <p class="eyebrow">Estacionamento · Demonstração</p>
+      <section id="identify">
+        <h1 tabindex="-1">Identifique-se com a palma</h1>
+        <p class="intro">Selecione um cenário e simule a leitura da palma da mão para acessar o estacionamento.</p>
+        <fieldset>
+          <legend>Cenário da demonstração</legend>
+          <div class="choices">
+            <label class="choice"><input type="radio" name="scenario" value="known" checked>Usuário cadastrado</label>
+            <label class="choice"><input type="radio" name="scenario" value="new">Primeiro acesso</label>
+          </div>
+        </fieldset>
+        <button class="primary" id="scan" type="button">Simular leitura da palma</button>
+        <p class="hint" id="scan-status" role="status"></p>
+      </section>
+      <section id="registration" hidden>
+        <h1 tabindex="-1">Cadastre seu acesso</h1>
+        <p class="intro">Esta palma ainda não está cadastrada. Informe seu nome e a placa do veículo.</p>
+        <form id="form">
+          <label for="name" class="field-text">Nome</label>
+          <input id="name" type="text" autocomplete="off" maxlength="100" placeholder="Ex.: Marina Costa" required>
+          <label for="plate" class="field-text">Placa do veículo</label>
+          <input id="plate" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Ex.: ABC1D23" aria-describedby="plate-hint" required>
+          <p class="hint" id="plate-hint">Use o formato ABC1D23 ou ABC-1234.</p>
+          <button class="primary" type="submit" style="margin-top:22px">Cadastrar e continuar</button>
+          <button class="secondary restart" type="button">Voltar ao início</button>
+        </form>
+      </section>
+      <section id="review" hidden>
+        <h1 tabindex="-1">Palma identificada</h1>
+        <p class="intro" id="review-text"></p>
+        <dl class="ticket"><div><dt>Nome</dt><dd data-name></dd></div><div><dt>Placa do veículo</dt><dd data-plate></dd></div></dl>
+        <button class="primary" id="grant" type="button">Confirmar acesso</button>
+        <button class="secondary restart" type="button">Voltar ao início</button>
+      </section>
+      <section id="granted" hidden>
+        <div class="success" aria-hidden="true">✓</div>
+        <h1 tabindex="-1">Acesso liberado</h1>
+        <p class="intro">Identificação confirmada. A entrada do veículo foi autorizada na demonstração.</p>
+        <dl class="ticket"><div><dt>Nome</dt><dd data-name></dd></div><div><dt>Placa do veículo</dt><dd data-plate></dd></div></dl>
+        <button class="primary restart" type="button">Nova identificação</button>
+      </section>
+    </div>
+  </main>
+</div>
+<script>
+const sections = document.querySelectorAll('main section');
+const scenarios = document.querySelectorAll('[name="scenario"]');
+const scan = document.getElementById('scan');
+const scanStatus = document.getElementById('scan-status');
+const art = document.getElementById('art');
+const form = document.getElementById('form');
+const nameInput = document.getElementById('name');
+const plateInput = document.getElementById('plate');
+const demoDriver = { name: 'Marina Costa', plate: 'PAL4M26' };
+
+function show(id) {
+  sections.forEach(section => { section.hidden = section.id !== id; });
+  document.querySelector('#' + id + ' h1').focus();
+}
+
+function review(driver, message) {
+  document.querySelectorAll('[data-name]').forEach(field => { field.textContent = driver.name; });
+  document.querySelectorAll('[data-plate]').forEach(field => { field.textContent = driver.plate; });
+  document.getElementById('review-text').textContent = message;
+  show('review');
+}
+
+scan.addEventListener('click', () => {
+  const known = scenarios[0].checked;
+  scan.disabled = true;
+  scenarios.forEach(option => { option.disabled = true; });
+  scanStatus.textContent = 'Validando a leitura simulada…';
+  art.classList.add('scanning');
+
+  setTimeout(() => {
+    art.classList.remove('scanning');
+    scanStatus.textContent = '';
+    scan.disabled = false;
+    scenarios.forEach(option => { option.disabled = false; });
+    if (known) {
+      review(demoDriver, 'Cadastro localizado. Confira os dados do veículo.');
+    } else {
+      show('registration');
+    }
+  }, 850);
+});
+
+[nameInput, plateInput].forEach(input => {
+  input.addEventListener('input', () => input.setCustomValidity(''));
+});
+
+form.addEventListener('submit', event => {
+  event.preventDefault();
+  const name = nameInput.value.trim();
+  const plate = plateInput.value.trim().toUpperCase();
+  if (!name) {
+    nameInput.setCustomValidity('Informe seu nome.');
+    nameInput.reportValidity();
+    return;
+  }
+  if (!/^[A-Z]{3}(?:-?[0-9]{4}|[0-9][A-Z][0-9]{2})$/.test(plate)) {
+    plateInput.setCustomValidity('Informe uma placa no formato ABC1D23 ou ABC-1234.');
+    plateInput.reportValidity();
+    return;
+  }
+  const formattedPlate = /^[A-Z]{3}[0-9]{4}$/.test(plate)
+    ? plate.slice(0, 3) + '-' + plate.slice(3)
+    : plate;
+  review({ name, plate: formattedPlate }, 'Cadastro concluído. Confira os dados do veículo.');
+});
+
+document.getElementById('grant').addEventListener('click', () => show('granted'));
+document.querySelectorAll('.restart').forEach(button => {
+  button.addEventListener('click', () => {
+    form.reset();
+    nameInput.setCustomValidity('');
+    plateInput.setCustomValidity('');
+    scenarios[0].checked = true;
+    document.querySelectorAll('.ticket dd').forEach(field => { field.textContent = ''; });
+    show('identify');
+  });
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,28 @@
+plugins {
+    id 'com.android.application' version '9.2.1'
+}
+
+android {
+    namespace 'com.treeal.palmterminal.kotlin'
+    compileSdk 36
+
+    defaultConfig {
+        applicationId 'com.treeal.palmterminal.kotlin'
+        minSdk 26
+        targetSdk 36
+        versionCode 1
+        versionName '1.0'
+        ['TREEAL_API_KEY', 'TREEAL_API_SECRET'].each { name ->
+            buildConfigField 'String', name, groovy.json.JsonOutput.toJson(System.getenv(name) ?: '')
+        }
+    }
+    buildFeatures { buildConfig true }
+
+    buildTypes {
+        release { signingConfig signingConfigs.debug }
+    }
+}
+
+dependencies {
+    implementation files('libs/treeal-palm-pos-sdk-1.1.0.aar')
+}

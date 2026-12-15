@@ -1,0 +1,10 @@
+**/treeal.properties
+**/local.properties
+**/*.keystore
+**/*.jks
+**/treeal-credentials*.json
+**/.env
+**/build/
+**/node_modules/
+**/.dart_tool/
+**/.gradle/

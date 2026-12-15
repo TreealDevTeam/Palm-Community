@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Secondary button filled with the page background color (#242424) instead of being
+     transparent; keeps the outline so the button stays distinguishable. -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <solid android:color="#FF242424" />
+    <stroke
+        android:width="1.5dp"
+        android:color="#666666" />
+    <corners android:radius="12dp" />
+</shape>

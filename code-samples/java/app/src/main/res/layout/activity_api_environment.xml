@@ -1,0 +1,140 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#242424">
+
+    <!-- Dev config page main content -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical"
+        android:paddingTop="@dimen/margin_top_small">
+
+        <!-- Back + Dev Config title bar -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingRight="@dimen/margin_page_horizontal">
+
+            <ImageView
+                android:id="@+id/btn_dev_config_back"
+                android:layout_width="@dimen/devconfig_titlebar_back_width"
+                android:layout_height="@dimen/icon_size_lg"
+                android:paddingStart="@dimen/margin_page_horizontal"
+                android:paddingTop="@dimen/margin_md2"
+                android:paddingEnd="@dimen/margin_page_horizontal"
+                android:scaleType="fitStart"
+                android:src="@drawable/icon_back" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="4dp"
+                android:text="API Environment"
+                android:textColor="#FFFFFF"
+                android:textSize="@dimen/info_title_text_size"
+                android:textStyle="bold" />
+        </LinearLayout>
+
+        <!-- Environment config card -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginLeft="@dimen/margin_lg"
+            android:layout_marginTop="@dimen/margin_lg2"
+            android:layout_marginRight="@dimen/margin_lg"
+            android:background="@drawable/bg_settings_card"
+            android:orientation="vertical"
+            android:paddingLeft="@dimen/margin_lg"
+            android:paddingTop="@dimen/margin_md2"
+            android:paddingRight="@dimen/margin_lg"
+            android:paddingBottom="@dimen/margin_md2">
+
+            <!-- Current environment display -->
+            <TextView
+                android:id="@+id/tv_current_env"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Current: "
+                android:textColor="#FFFFFF"
+                android:textSize="@dimen/text_size_title_xs"
+                android:textStyle="bold" />
+
+            <!-- Environment options dynamic container -->
+            <LinearLayout
+                android:id="@+id/env_options_container"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:orientation="vertical" />
+
+            <!-- Custom host input area -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/margin_lg2"
+                android:text="Custom URL"
+                android:textColor="#FFFFFF"
+                android:textSize="@dimen/text_size_body_md"
+                android:textStyle="bold" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/margin_sm2"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <EditText
+                    android:id="@+id/et_custom_url"
+                    android:layout_width="0dp"
+                    android:layout_height="@dimen/devconfig_edittext_height"
+                    android:layout_weight="1"
+                    android:background="@drawable/bg_input_field"
+                    android:hint="https://your-domain.com"
+                    android:inputType="textUri"
+                    android:paddingLeft="@dimen/margin_md2"
+                    android:paddingRight="@dimen/margin_md2"
+                    android:singleLine="true"
+                    android:textColor="#FFFFFF"
+                    android:textColorHint="#666666"
+                    android:textSize="@dimen/devconfig_edittext_text_size" />
+
+                <TextView
+                    android:id="@+id/btn_add_custom_url"
+                    android:layout_width="wrap_content"
+                    android:layout_height="@dimen/devconfig_edittext_height"
+                    android:layout_marginStart="@dimen/margin_sm"
+                    android:background="@drawable/bg_btn_green"
+                    android:gravity="center"
+                    android:paddingLeft="@dimen/margin_lg"
+                    android:paddingRight="@dimen/margin_lg"
+                    android:text="Add"
+                    android:textColor="#FFFFFF"
+                    android:textSize="@dimen/text_size_body_md"
+                    android:textStyle="bold" />
+            </LinearLayout>
+
+            <!-- Save button -->
+            <TextView
+                android:id="@+id/btn_save_config"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/devconfig_save_btn_height"
+                android:layout_marginTop="@dimen/margin_xl"
+                android:background="@drawable/bg_btn_green"
+                android:gravity="center"
+                android:text="Save"
+                android:textColor="#FFFFFF"
+                android:textSize="@dimen/text_size_body_lg"
+                android:textStyle="bold" />
+
+        </LinearLayout>
+
+    </LinearLayout>
+
+
+</FrameLayout>

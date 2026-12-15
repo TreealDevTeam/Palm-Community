@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <!-- Top green gradient background image (shown only in PalmCloser state) -->
+    <ImageView
+        android:id="@+id/wake_top_bg"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_alignParentTop="true"
+        android:scaleType="fitStart"
+        android:src="@drawable/bg_wait_for_palm_top"
+        android:visibility="gone" />
+
+    <!-- Top Palm Closer hint (shown only in PalmCloser state) -->
+    <LinearLayout
+        android:id="@+id/wake_palm_closer_area"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_alignParentTop="true"
+        android:layout_marginTop="@dimen/margin_top_large"
+        android:gravity="center_horizontal"
+        android:orientation="vertical"
+        android:visibility="gone">
+
+        <ImageView
+            android:layout_width="@dimen/icon_size_md"
+            android:layout_height="@dimen/icon_size_md"
+            android:scaleType="fitCenter"
+            android:src="@drawable/icon_wait_for_palm_top" />
+
+        <TextView
+            android:id="@+id/wake_palm_closer_title"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/margin_sm2"
+            android:fontFamily="sans-serif-black"
+            android:gravity="center_horizontal"
+            android:text="Palm Closer"
+            android:textColor="#FFFFFF"
+            android:textSize="@dimen/home_wakeup_text_size"
+            android:textStyle="bold" />
+    </LinearLayout>
+
+    <!-- Default (no onPalmTip) state content: settings button + title area -->
+    <ImageView
+        android:id="@+id/wake_btn_settings"
+        android:layout_width="@dimen/icon_size_lg"
+        android:layout_height="@dimen/icon_size_lg"
+        android:layout_marginStart="@dimen/margin_md"
+        android:layout_marginTop="@dimen/margin_top_small"
+        android:padding="@dimen/margin_sm"
+        android:scaleType="fitCenter"
+        android:src="@drawable/icon_setting" />
+
+    <LinearLayout
+        android:id="@+id/wake_idle_title_area"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_below="@id/wake_btn_settings"
+        android:gravity="center_horizontal"
+        android:orientation="vertical"
+        android:paddingLeft="@dimen/margin_page_horizontal"
+        android:paddingRight="@dimen/margin_page_horizontal">
+
+        <TextView
+            android:id="@+id/tv_home_title"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Treeal ID Palm Demo"
+            android:textColor="#AAAAAA"
+            android:textSize="@dimen/text_size_title_xs" />
+
+        <TextView
+            android:id="@+id/wake_idle_title"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:fontFamily="sans-serif-black"
+            android:text="Palm Terminal"
+            android:textColor="#FFFFFF"
+            android:textSize="@dimen/text_size_title_xxxl"
+            android:textStyle="bold" />
+    </LinearLayout>
+
+    <!-- Center palm guide image (shown in both states) -->
+    <ImageView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/margin_top_image"
+        android:scaleType="fitCenter"
+        android:src="@drawable/icon_wait_for_palm" />
+
+    <!-- Default state bottom hint text -->
+    <TextView
+        android:id="@+id/wake_idle_bottom_tip"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_alignParentBottom="true"
+        android:layout_marginBottom="@dimen/margin_top_large"
+        android:fontFamily="sans-serif-medium"
+        android:gravity="center_horizontal"
+        android:lineSpacingExtra="4dp"
+        android:text="Scan your palm\non the green circle"
+        android:textColor="#FFFFFF"
+        android:textSize="@dimen/text_size_title_lg" />
+
+    <!-- Cancel button for re-register state (same style as WaitPalm, hidden by default) -->
+    <TextView
+        android:id="@+id/wake_btn_cancel_palm"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/btn_height_primary"
+        android:layout_alignParentBottom="true"
+        android:layout_marginLeft="@dimen/margin_page_horizontal"
+        android:layout_marginRight="@dimen/margin_page_horizontal"
+        android:layout_marginBottom="@dimen/margin_page_bottom"
+        android:background="@drawable/bg_btn_outline"
+        android:gravity="center"
+        android:text="Cancel"
+        android:textColor="#FFFFFF"
+        android:textSize="@dimen/btn_text_size_primary"
+        android:textStyle="bold"
+        android:visibility="gone" />
+
+</RelativeLayout>

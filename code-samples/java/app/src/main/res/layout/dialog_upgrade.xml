@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?><!-- Upgrade dialog layout - global overlay mode -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#99000000">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center"
+        android:background="@drawable/bg_dialog"
+        android:gravity="center_horizontal"
+        android:orientation="vertical"
+        android:layout_marginStart="@dimen/dialog_margin_horizontal"
+        android:layout_marginEnd="@dimen/dialog_margin_horizontal">
+
+        <id.treeal.pos.demo.widget.LoadingSuccessView
+            android:id="@+id/dialog_upgrade_loading_view"
+            android:layout_marginTop="36dp"
+            android:layout_width="@dimen/dialog_icon_size"
+            android:layout_height="@dimen/dialog_icon_size" />
+
+        <TextView
+            android:id="@+id/dialog_upgrade_title"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:text="Upgrading"
+            android:textColor="#FFFFFF"
+            android:textSize="@dimen/text_size_title_xxl"
+            android:layout_marginTop="@dimen/margin_sm"
+            android:layout_marginStart="@dimen/margin_page_horizontal"
+            android:layout_marginEnd="@dimen/margin_page_horizontal"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/dialog_upgrade_subtitle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:layout_marginTop="@dimen/margin_sm"
+            android:layout_marginStart="@dimen/margin_page_horizontal"
+            android:layout_marginEnd="@dimen/margin_page_horizontal"
+            android:text="A new version is available.The module is upgrading,please wait a moment."
+            android:textColor="#999999"
+            android:textSize="@dimen/dialog_text_size_subtitle" />
+
+        <TextView
+            android:id="@+id/dialog_upgrade_btn_got_it"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/dialog_btn_height"
+            android:layout_marginTop="@dimen/margin_lg2"
+            android:layout_marginLeft="@dimen/margin_page_horizontal"
+            android:layout_marginRight="@dimen/margin_page_horizontal"
+            android:layout_marginBottom="36dp"
+            android:background="@drawable/bg_btn_green"
+            android:gravity="center"
+            android:text="Got it"
+            android:textColor="#FFFFFF"
+            android:textSize="@dimen/dialog_text_size_btn"
+            android:textStyle="bold" />
+
+    </LinearLayout>
+
+</FrameLayout>

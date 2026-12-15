@@ -1,0 +1,107 @@
+{
+  "@@locale": "pt",
+  "appTitle": "Treeal Catraca",
+  "startWelcome": "Bem-vindo ao Palm Terminal",
+  "startSubtitle": "Para iniciar, escolha uma das opções abaixo:",
+  "startScanPalm": "Escanear palma",
+  "startNewRecord": "Novo registro",
+  "startSettings": "Configurações",
+  "scanTitle": "Posicione sua mão",
+  "scanSubtitle": "Centralize sua palma de acordo com o leitor biométrico no topo do dispositivo (círculo verde).",
+  "successTitle": "Biometria validada com sucesso!",
+  "successIdentification": "Identificação",
+  "successName": "Nome",
+  "successDocument": "Documento",
+  "successId": "ID",
+  "successFinish": "Finalizar ({seconds}s)",
+  "@successFinish": {
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "errorNotFound": "Não encontrado.",
+  "errorValidation": "Dados inválidos.",
+  "errorUnknown": "Algo deu errado. Tente novamente.",
+  "commonCancel": "Cancelar",
+  "commonBack": "Voltar",
+  "registrationTitle": "Novo registro",
+  "registrationSubtitle": "Aqui você associa uma biometria aos dados\nde um novo usuário",
+  "registrationChoose": "Escolha uma das vias de cadastro abaixo:",
+  "registrationDevice": "Dispositivo",
+  "registrationQrCode": "Qr Code",
+  "formTitle": "Identificação",
+  "formIntro": "Por favor, forneça as informações abaixo para vincular a biometria a um usuário.",
+  "formName": "Nome",
+  "formNameHint": "Informe o nome completo",
+  "formEmail": "Email",
+  "formEmailHint": "Insira o email",
+  "formPhone": "Telefone",
+  "formPhoneHint": "+55 (DDD) 0000-0000",
+  "formConfirm": "Confirmar",
+  "formCountdown": "{seconds}s",
+  "loadingTitle": "Cadastrando...",
+  "loadingSubtitle": "Por favor, aguarde alguns segundos enquanto\nefetuamos o registro.",
+  "registeredTitle": "Biometria registrada\ncom sucesso!",
+  "registeredCardTitle": "Novo cadastro",
+  "@formCountdown": {
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "settingsIntro": "Gerencie o terminal e consulte as informações do sistema.",
+  "generalSettings": "Configurações gerais",
+  "generalSettingsSubtitle": "Idioma, conexão e preferências",
+  "systemInformation": "Informações do sistema",
+  "systemInformationSubtitle": "Versões, série e dados do dispositivo",
+  "settingsHint": "Toque em uma opção para acessar os detalhes de configuração.",
+  "systemIntro": "Dados do dispositivo e versões instaladas.",
+  "moduleSerial": "N° de série do módulo",
+  "applicationVersion": "Versão do aplicativo",
+  "moduleRomVersion": "Versão da ROM do módulo",
+  "palmSdkVersion": "Versão do SDK Palm",
+  "demoVersion": "Versão de demonstração",
+  "notAvailable": "Indisponível",
+  "systemPending": "Informações do módulo disponíveis após conexão com o SDK.",
+  "palmRegistrationTitle": "Cadastro da palma",
+  "palmRegistrationFailed": "Palma não cadastrada",
+  "palmRegistrationFailedBody": "Não foi possível concluir o cadastro. Entre em contato com o administrador para liberar o acesso e tente novamente.",
+  "palmRegistrationFailedHint": "Verifique a conexão do terminal antes de realizar uma nova tentativa.",
+  "palmConnected": "Palma conectada",
+  "qrScanIntro": "Escaneie o QR Code para concluir o cadastro.",
+  "qrScanHint": "Mantenha o código dentro da área de leitura.",
+  "language": "Idioma",
+  "finishRegistration": "Concluir ({seconds}s)",
+  "@finishRegistration": {
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "sdkTreealLibrary": "Biblioteca Treeal",
+  "sdkTencentLibrary": "Biblioteca Tencent",
+  "sdkLibraryPresent": "Presente no aplicativo",
+  "sdkLibraryMissing": "Não incluída no aplicativo",
+  "sdkLibraryIncompatible": "Não foi possível carregar a biblioteca",
+  "sdkChecking": "Verificando...",
+  "sdkDiagnosticsHint": "A presença das bibliotecas não comprova o funcionamento do leitor. Com as credenciais configuradas, esta tela também consulta as informações do módulo.",
+  "sdkNotConfigured": "O leitor de palma ainda não foi configurado.",
+  "sdkNotEnrolled": "Esta palma não está cadastrada.",
+  "sdkTimeout": "O tempo de leitura esgotou. Tente novamente.",
+  "sdkCancelled": "A operação foi interrompida. Tente novamente.",
+  "sdkQualityFailed": "Não foi possível capturar a palma. Ajuste a posição e tente novamente.",
+  "sdkApiError": "Não foi possível concluir a solicitação. Verifique a conexão e tente novamente.",
+  "sdkUnavailable": "O leitor de palma está indisponível. Verifique o terminal e tente novamente.",
+  "sdkRetry": "Tentar novamente",
+  "moduleApplicationVersion": "Versão do aplicativo do módulo",
+  "accessRegistrationHint": "Para um novo cadastro, clique abaixo:",
+  "accessGrantedTitle": "Entre...",
+  "accessGrantedBody": "O acesso foi liberado com sucesso!",
+  "accessDeniedTitle": "Acesso não permitido!",
+  "accessDeniedBody": "Confira se sua biometria está ativa ou se precisa efetuar um novo cadastro biométrico.",
+  "accessClose": "Fechar"
+}

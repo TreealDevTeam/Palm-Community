@@ -1,0 +1,33 @@
+name: treeal_palm_estacionamento
+description: 'PoC de acesso ao estacionamento com identificação pela palma.'
+publish_to: none
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.13.4
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_svg: ^2.3.2
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/hand_print.svg
+    - assets/logo_treeal_white.png
+  fonts:
+    - family: Clash
+      fonts:
+        - asset: assets/ClashGrotesk-400.ttf
+        - asset: assets/ClashGrotesk-600.ttf
+          weight: 600
+    - family: Clash Display
+      fonts:
+        - asset: assets/ClashDisplay-Semibold.ttf
+          weight: 600

@@ -1,0 +1,211 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/treeal_primary_dark">
+
+    <!-- Information page main content -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical"
+        android:paddingTop="@dimen/margin_top_small">
+
+        <!-- Back + Information title bar -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingRight="@dimen/margin_page_horizontal">
+            <ImageView
+                android:id="@+id/img_info_close"
+                android:layout_width="60dp"
+                android:layout_height="@dimen/icon_size_lg"
+                android:paddingStart="@dimen/margin_page_horizontal"
+                android:paddingTop="@dimen/margin_md2"
+                android:paddingEnd="@dimen/margin_page_horizontal"
+                android:scaleType="fitStart"
+                android:src="@drawable/icon_back" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="4dp"
+                android:text="Information"
+                android:textColor="#FFFFFF"
+                android:textSize="@dimen/info_title_text_size"
+                android:textStyle="bold" />
+        </LinearLayout>
+
+        <!-- Info card area -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginLeft="@dimen/margin_page_horizontal"
+            android:layout_marginTop="@dimen/margin_top_medium"
+            android:layout_marginRight="@dimen/margin_page_horizontal"
+            android:background="@drawable/bg_settings_card"
+            android:orientation="vertical"
+            android:paddingTop="8dp"
+            android:paddingBottom="8dp">
+
+            <!-- SN -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:layout_marginStart="@dimen/margin_page_horizontal"
+                android:paddingTop="@dimen/margin_md"
+                android:paddingBottom="@dimen/margin_md">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Module SN"
+                    android:textColor="#FFFFFF"
+                    android:textSize="@dimen/text_size_title_xs" />
+
+                <TextView
+                    android:id="@+id/tv_module_sn"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:text="--"
+                    android:textColor="#999999"
+                    android:textSize="@dimen/text_size_body_md" />
+            </LinearLayout>
+
+            <!-- Divider -->
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:background="#4A4A4A" />
+
+            <!-- APP Version -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:layout_marginStart="@dimen/margin_page_horizontal"
+                android:paddingTop="@dimen/margin_md"
+                android:paddingBottom="@dimen/margin_md">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Module App Version"
+                    android:textColor="#FFFFFF"
+                    android:textSize="@dimen/text_size_title_xs" />
+
+                <TextView
+                    android:id="@+id/tv_module_app_version"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:text="--"
+                    android:textColor="#999999"
+                    android:textSize="@dimen/text_size_body_md" />
+            </LinearLayout>
+
+            <!-- Divider -->
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:background="#4A4A4A" />
+
+            <!-- Rom Version -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:layout_marginStart="@dimen/margin_page_horizontal"
+                android:paddingTop="@dimen/margin_md"
+                android:paddingBottom="@dimen/margin_md">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Module ROM Version"
+                    android:textColor="#FFFFFF"
+                    android:textSize="@dimen/text_size_title_xs" />
+
+                <TextView
+                    android:id="@+id/tv_module_rom_version"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:text="--"
+                    android:textColor="#999999"
+                    android:textSize="@dimen/text_size_body_md" />
+            </LinearLayout>
+
+            <!-- Divider -->
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:background="#4A4A4A" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:layout_marginStart="@dimen/margin_page_horizontal"
+                android:paddingTop="@dimen/margin_md"
+                android:paddingBottom="@dimen/margin_md">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Palm SDK version"
+                    android:textColor="#FFFFFF"
+                    android:textSize="@dimen/text_size_title_xs" />
+
+                <TextView
+                    android:id="@+id/tv_palm_sdk_version"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:text="--"
+                    android:textColor="#999999"
+                    android:textSize="@dimen/text_size_body_md" />
+            </LinearLayout>
+
+            <!-- Divider -->
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:background="#4A4A4A" />
+
+            <!-- Demo Version -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:layout_marginStart="@dimen/margin_page_horizontal"
+                android:paddingTop="@dimen/margin_md"
+                android:paddingBottom="@dimen/margin_md">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Demo Version"
+                    android:textColor="#FFFFFF"
+                    android:textSize="@dimen/text_size_title_xs" />
+
+                <TextView
+                    android:id="@+id/tv_info_demo_version"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:text="--"
+                    android:textColor="#999999"
+                    android:textSize="@dimen/text_size_body_md" />
+            </LinearLayout>
+
+        </LinearLayout>
+
+    </LinearLayout>
+
+</FrameLayout>

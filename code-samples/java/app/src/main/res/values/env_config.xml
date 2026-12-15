@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Treeal demo environment -->
+    <string-array name="env_names">
+        <item>Treeal ID</item>
+    </string-array>
+    <string-array name="env_urls">
+        <item>https://api.treeal.id/v1/palms/session_key</item>
+    </string-array>
+    <string-array name="env_hosts">
+        <item>api.treeal.id</item>
+    </string-array>
+</resources>

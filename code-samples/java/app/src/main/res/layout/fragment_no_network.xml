@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <!-- Center content area -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/status_margin_top"
+        android:gravity="center_horizontal"
+        android:orientation="vertical"
+        android:paddingLeft="@dimen/margin_page_horizontal"
+        android:paddingRight="@dimen/margin_page_horizontal">
+
+        <ImageView
+            android:layout_width="@dimen/status_icon_size"
+            android:layout_height="@dimen/status_icon_size"
+            android:scaleType="fitCenter"
+            android:src="@drawable/icon_fail" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:fontFamily="sans-serif-medium"
+            android:text="Network Error"
+            android:textColor="#FFFFFF"
+            android:textSize="@dimen/nonetwork_text_size_title"
+            android:textStyle="bold" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/margin_sm"
+            android:gravity="center"
+            android:text="Verifique sua conex&#x00E3;o e\natualize a p&#x00E1;gina."
+            android:textColor="#AAAAAA"
+            android:textSize="@dimen/nonetwork_text_size_body" />
+    </LinearLayout>
+
+    <!-- Bottom button area -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_alignParentBottom="true"
+        android:layout_marginLeft="@dimen/margin_page_horizontal"
+        android:layout_marginRight="@dimen/margin_page_horizontal"
+        android:layout_marginBottom="@dimen/margin_page_bottom"
+        android:orientation="horizontal">
+
+        <TextView
+            android:id="@+id/btn_refresh"
+            android:layout_width="0dp"
+            android:layout_height="@dimen/btn_height_primary"
+            android:layout_marginRight="@dimen/margin_xs"
+            android:layout_weight="1"
+            android:background="@drawable/bg_btn_outline"
+            android:gravity="center"
+            android:text="Refresh"
+            android:textColor="#FFFFFF"
+            android:textSize="@dimen/nonetwork_text_size_btn"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/btn_setting"
+            android:layout_width="0dp"
+            android:layout_height="@dimen/btn_height_primary"
+            android:layout_marginLeft="@dimen/margin_xs"
+            android:layout_weight="1"
+            android:background="@drawable/bg_btn_green"
+            android:gravity="center"
+            android:text="Setting"
+            android:textColor="#FFFFFF"
+            android:textSize="@dimen/nonetwork_text_size_btn"
+            android:textStyle="bold" />
+    </LinearLayout>
+
+</RelativeLayout>

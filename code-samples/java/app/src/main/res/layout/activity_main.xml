@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#242424">
+
+    <!-- Module disconnected -->
+    <RelativeLayout
+        android:id="@+id/layout_disconnect"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:visibility="gone">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/status_margin_top"
+            android:gravity="center_horizontal"
+            android:orientation="vertical">
+
+            <ImageView
+                android:layout_width="@dimen/status_icon_size"
+                android:layout_height="@dimen/status_icon_size"
+                android:scaleType="fitCenter"
+                android:src="@drawable/icon_disconnect" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="sans-serif-medium"
+                android:text="Fail do sistema"
+                android:textColor="#FFFFFF"
+                android:textSize="@dimen/nonetwork_text_size_title"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/margin_sm"
+                android:text="Reiniciando..."
+                android:textColor="#AAAAAA"
+                android:textSize="@dimen/text_size_title_xs" />
+        </LinearLayout>
+    </RelativeLayout>
+
+    <!-- Initializing (Splash animation page) -->
+    <RelativeLayout
+        android:id="@+id/layout_initializing"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@android:color/white"
+        android:visibility="gone">
+
+        <ImageView
+            android:id="@+id/tv_splash_logo"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_centerInParent="true"
+            android:layout_marginHorizontal="32dp"
+            android:adjustViewBounds="true"
+            android:contentDescription="@string/app_name"
+            android:src="@drawable/treeal_logo" />
+
+    </RelativeLayout>
+
+</FrameLayout>

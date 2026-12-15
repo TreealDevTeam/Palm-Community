@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="match_parent" android:background="@color/treeal_primary_dark">
+    <FrameLayout android:layout_width="213dp" android:layout_height="213dp" android:layout_gravity="center" android:translationY="-56dp">
+        <ImageView android:layout_width="match_parent" android:layout_height="match_parent" android:alpha="0.3" android:src="@drawable/figma_start_ring_glow"/>
+        <ImageView android:layout_width="213dp" android:layout_height="213dp" android:alpha="0.3" android:src="@drawable/figma_start_circles"/>
+        <ImageView android:layout_width="174dp" android:layout_height="174dp" android:layout_gravity="center" android:alpha="0.3" android:src="@drawable/figma_start_ring_outline"/>
+        <ImageView android:layout_width="105dp" android:layout_height="127dp" android:layout_gravity="center" android:alpha="0.3" android:src="@drawable/figma_start_hand"/>
+    </FrameLayout>
+    <LinearLayout android:layout_width="427dp" android:layout_height="wrap_content" android:layout_gravity="center_horizontal|center_vertical" android:translationY="130dp" android:gravity="center" android:orientation="vertical">
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:fontFamily="@font/clash_display_semibold" android:gravity="center" android:text="Cadastrando..." android:textColor="@android:color/white" android:textSize="32sp"/>
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:fontFamily="@font/clash_grotesk_regular" android:gravity="center" android:text="Por favor, aguarde alguns segundos enquanto&#10;efetuamos o registro." android:textColor="@android:color/white" android:textSize="16sp"/>
+    </LinearLayout>
+</FrameLayout>
