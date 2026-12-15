@@ -41,22 +41,22 @@ class PalmSdkModule(private val app: ReactApplicationContext) : ReactContextBase
       val action: (TreealPalmSdk) -> Unit = { instance -> when (method) {
         "readPalm" -> instance.readPalm(object : PalmReadCallback {
           override fun onPalm(value: PalmIdentity) = identity(value.userId, value.userName, "identified")
-          override fun onNotEnrolled() { if (active) { active = false; pendingPromise = null; promise.reject("NOT_ENROLLED", "Palm is not enrolled") } }
+          override fun onNotEnrolled() { if (token == generation && active) { active = false; pendingPromise = null; promise.reject("NOT_ENROLLED", "Palm is not enrolled") } }
           override fun onError(error: TreealPalmError) = fail(error)
         })
         "enrollByTerminal" -> {
           val personName = input.getString("name")?.trim().orEmpty()
           if (personName.isBlank()) { active = false; pendingPromise = null; promise.reject("INVALID_INPUT", "Name is required") }
           else instance.enrollByTerminal(PalmEnrollmentRequest(personName, input.stringOrNull("email"), input.stringOrNull("phone")), object : PalmEnrollmentCallback {
-            override fun onWaitingForPalm() { emitPhase("palm") }
+            override fun onWaitingForPalm() { emitPhase(token, "palm") }
             override fun onAlreadyEnrolled(value: PalmIdentity) { identity(value.userId, value.userName, "alreadyEnrolled") }
             override fun onEnrollmentComplete(value: PalmEnrollment) { identity(value.userId, personName, "enrolled") }
             override fun onError(error: TreealPalmError) { fail(error) }
           })
         }
         "enrollByQrCode" -> instance.enrollByQrCode(object : PalmQrEnrollmentCallback {
-          override fun onWaitingForPalm() = emitPhase("palm")
-          override fun onWaitingForQrCode() = emitPhase("qr")
+          override fun onWaitingForPalm() = emitPhase(token, "palm")
+          override fun onWaitingForQrCode() = emitPhase(token, "qr")
           override fun onAlreadyEnrolled(value: PalmIdentity) = identity(value.userId, value.userName, "alreadyEnrolled")
           override fun onEnrollmentComplete(value: PalmEnrollment) = identity(value.userId, null, "enrolled")
           override fun onError(error: TreealPalmError) = fail(error)
@@ -84,6 +84,6 @@ class PalmSdkModule(private val app: ReactApplicationContext) : ReactContextBase
     try { sdk?.close() } catch (_: Exception) {} catch (_: LinkageError) {}
     sdk = null; promise.resolve(null)
   }
-  private fun emitPhase(phase: String) { if (active) app.getJSModule(DeviceEventManagerModule.RCTDeviceEventEmitter::class.java).emit("PalmPhase", Arguments.createMap().apply { putString("phase", phase) }) }
+  private fun emitPhase(token: Int, phase: String) { if (token == generation && active) app.getJSModule(DeviceEventManagerModule.RCTDeviceEventEmitter::class.java).emit("PalmPhase", Arguments.createMap().apply { putString("phase", phase) }) }
   private fun ReadableMap.stringOrNull(key: String): String? = if (hasKey(key) && !isNull(key)) getString(key) else null
 }
