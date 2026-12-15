@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Authorization success page (no button, 3s auto-close) -->
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#242424">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/license_authorized_margin_top"
+        android:gravity="center_horizontal"
+        android:orientation="vertical"
+        android:paddingLeft="@dimen/activate_text_padding_h"
+        android:paddingRight="@dimen/activate_text_padding_h">
+
+        <ImageView
+            android:layout_width="@dimen/icon_size_xl"
+            android:layout_height="@dimen/icon_size_xl"
+            android:scaleType="fitCenter"
+            android:src="@drawable/icon_success" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/margin_lg"
+            android:fontFamily="sans-serif-medium"
+            android:gravity="center"
+            android:text="Autoriza&#x00E7;&#x00E3;o\nconclu&#x00ED;da"
+            android:textColor="#FFFFFF"
+            android:textSize="@dimen/activate_title_text_size"
+            android:textStyle="bold" />
+
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/margin_lg"
+            android:gravity="center"
+            android:text="Autoriza&#x00E7;&#x00E3;o do dispositivo ativada. Confira as informa&#x00E7;&#x00F5;es abaixo."
+            android:textColor="#AAAAAA"
+            android:textSize="@dimen/activate_subtitle_text_size" />
+
+        <!-- Info card: APP ID / V&#x00E1;lido at&#x00E9;, label-left + value-right (bold white) -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/license_auth_card_margin_top"
+            android:background="@drawable/bg_success_card"
+            android:orientation="vertical"
+            android:paddingHorizontal="@dimen/activate_text_padding_h"
+            android:paddingVertical="@dimen/activate_text_padding_h">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="APP ID"
+                    android:textColor="#AAAAAA"
+                    android:textStyle="bold"
+                    android:textSize="@dimen/license_auth_body_text" />
+
+                <TextView
+                    android:id="@+id/tv_appid"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="sans-serif-medium"
+                    android:textColor="#FFFFFF"
+                    android:textSize="@dimen/license_auth_body_text"
+                    android:textStyle="bold" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/license_auth_card_row_gap"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="V&#x00E1;lido at&#x00E9;"
+                    android:textColor="#AAAAAA"
+                    android:textStyle="bold"
+                    android:textSize="@dimen/license_auth_body_text" />
+
+                <TextView
+                    android:id="@+id/tv_valid_until"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="sans-serif-medium"
+                    android:textColor="#FFFFFF"
+                    android:textSize="@dimen/license_auth_body_text"
+                    android:textStyle="bold" />
+            </LinearLayout>
+        </LinearLayout>
+    </LinearLayout>
+
+</RelativeLayout>

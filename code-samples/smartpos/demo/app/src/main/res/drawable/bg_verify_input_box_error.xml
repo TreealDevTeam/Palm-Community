@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Background for the verification input box (error state): light-gray background + red 2dp border #FF3B30.
+-->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <solid android:color="#2C2C2E"/>
+    <stroke android:width="2dp" android:color="#FF3B30"/>
+    <corners android:radius="8dp"/>
+</shape>

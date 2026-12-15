@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="treeal_primary">#203224</color>
+    <color name="treeal_primary_dark">#0E2010</color>
+    <color name="treeal_icon_background">#213325</color>
+    <color name="treeal_cloud">#F5F5F5</color>
+    <color name="treeal_surface">#FFFFFF</color>
+    <color name="treeal_surface_muted">#EFEEF2</color>
+    <color name="treeal_text_dark">#524E69</color>
+    <color name="treeal_text_muted">#777488</color>
+    <color name="treeal_border">#DFE2E0</color>
+    <color name="treeal_yellow">#E7DA10</color>
+    <color name="treeal_danger">#BA1A1A</color>
+    <color name="treeal_success">#19752A</color>
+</resources>

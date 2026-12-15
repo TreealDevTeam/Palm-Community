@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical">
+
+    <RelativeLayout
+        android:id="@+id/item_radio_row"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:paddingTop="@dimen/settings_item_padding_v"
+        android:paddingBottom="@dimen/settings_item_padding_v">
+
+        <ImageView
+            android:id="@+id/item_radio_icon"
+            android:layout_width="@dimen/icon_size_sm"
+            android:layout_height="@dimen/icon_size_sm"
+            android:layout_marginStart="@dimen/margin_page_horizontal"
+            android:layout_marginEnd="@dimen/margin_lg"
+            android:layout_centerVertical="true"
+            android:src="@drawable/icon_no_select" />
+
+        <TextView
+            android:id="@+id/item_radio_text"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_centerVertical="true"
+            android:layout_toEndOf="@id/item_radio_icon"
+            android:textColor="#FFFFFF"
+            android:textSize="@dimen/settings_item_text_size" />
+    </RelativeLayout>
+
+    <View
+        android:id="@+id/item_radio_divider"
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:layout_marginStart="@dimen/margin_page_horizontal"
+        android:layout_marginEnd="@dimen/margin_page_horizontal"
+        android:background="#4A4A4A" />
+</LinearLayout>

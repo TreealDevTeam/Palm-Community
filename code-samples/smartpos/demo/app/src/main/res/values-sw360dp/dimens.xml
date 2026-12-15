@@ -1,0 +1,233 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- ===== 页面间距 ===== -->
+    <dimen name="margin_page_horizontal">18dp</dimen>
+    <dimen name="margin_page_bottom">45dp</dimen>
+    <dimen name="margin_page_bottom_alt">112dp</dimen>
+    <dimen name="margin_page_bottom_alt2">180dp</dimen>
+
+    <!-- ===== 顶部间距 ===== -->
+    <dimen name="margin_top_small">22dp</dimen>
+    <dimen name="margin_top_medium">30dp</dimen>
+    <dimen name="margin_top_large">60dp</dimen>
+    <dimen name="margin_top_xlarge">90dp</dimen>
+    <dimen name="margin_top_image">128dp</dimen>
+
+    <!-- ===== 通用间距 ===== -->
+    <dimen name="margin_xxs">2dp</dimen>
+    <dimen name="margin_xs">5dp</dimen>
+    <dimen name="margin_sm">8dp</dimen>
+    <dimen name="margin_sm2">9dp</dimen>
+    <dimen name="margin_md">11dp</dimen>
+    <dimen name="margin_md2">12dp</dimen>
+    <dimen name="margin_lg">15dp</dimen>
+    <dimen name="margin_lg2">18dp</dimen>
+    <dimen name="margin_xl">21dp</dimen>
+    <dimen name="margin_xl2">22dp</dimen>
+    <dimen name="margin_xxl">30dp</dimen>
+    <dimen name="margin_xxl2">83dp</dimen>
+
+    <!-- ===== 按钮 ===== -->
+    <dimen name="btn_height_primary">60dp</dimen>
+    <dimen name="btn_text_size_primary">20sp</dimen>
+    <dimen name="btn_text_size_large">23sp</dimen>
+
+    <!-- ===== 标题 ===== -->
+    <dimen name="text_size_title_xs">15sp</dimen>
+    <dimen name="text_size_title_sm">17sp</dimen>
+    <dimen name="text_size_title_md">20sp</dimen>
+    <dimen name="text_size_title_md2">21sp</dimen>
+    <dimen name="text_size_title_lg">30sp</dimen>
+    <dimen name="text_size_title_xl">35sp</dimen>
+    <dimen name="text_size_title_xxl">38sp</dimen>
+    <dimen name="text_size_title_xxxl">41sp</dimen>
+    <dimen name="text_size_title_huge">42sp</dimen>
+
+    <!-- ===== 副标题/正文 ===== -->
+    <dimen name="text_size_body_sm">10sp</dimen>
+    <dimen name="text_size_body_md">12sp</dimen>
+    <dimen name="text_size_body_lg">14sp</dimen>
+    <dimen name="text_size_body_xl">15sp</dimen>
+    <dimen name="text_size_body_xxl">17sp</dimen>
+    <dimen name="text_size_body_xxxl">18sp</dimen>
+
+    <!-- ===== 金额 ===== -->
+    <dimen name="text_size_amount_xl">45sp</dimen>
+    <dimen name="text_size_amount_xxl">53sp</dimen>
+    <dimen name="text_size_amount_xxxl">60sp</dimen>
+    <dimen name="text_size_pay_amount">41sp</dimen>
+    <dimen name="text_size_pay_title">39sp</dimen>
+
+    <!-- ===== 图标 ===== -->
+    <dimen name="icon_size_sm">21dp</dimen>
+    <dimen name="icon_size_md">30dp</dimen>
+    <dimen name="icon_size_lg">38dp</dimen>
+    <dimen name="icon_size_xl">90dp</dimen>
+    <dimen name="icon_size_xxl">105dp</dimen>
+
+    <!-- ===== 键盘 ===== -->
+    <dimen name="keyboard_text_size">30sp</dimen>
+    <dimen name="keyboard_key_margin">2dp</dimen>
+    <dimen name="keyboard_padding">21dp</dimen>
+    <dimen name="keyboard_amount_margin_bottom">105dp</dimen>
+
+    <!-- ===== Dialog ===== -->
+    <dimen name="dialog_padding">22dp</dimen>
+    <dimen name="dialog_margin_horizontal">18dp</dimen>
+    <dimen name="dialog_icon_size">105dp</dimen>
+    <dimen name="dialog_btn_height">60dp</dimen>
+    <dimen name="dialog_text_size_title">42sp</dimen>
+    <dimen name="dialog_text_size_subtitle">15sp</dimen>
+    <dimen name="dialog_text_size_btn">20sp</dimen>
+
+    <!-- ===== Verify Input 键盘 ===== -->
+    <dimen name="verify_input_margin_top">30dp</dimen>
+    <dimen name="verify_input_padding_h">12dp</dimen>
+    <dimen name="verify_input_padding_v">7dp</dimen>
+    <dimen name="verify_input_card_margin">15dp</dimen>
+    <dimen name="verify_input_icon_size">90dp</dimen>
+    <dimen name="verify_input_key_width">47dp</dimen>
+    <dimen name="verify_input_key_height">54dp</dimen>
+    <dimen name="verify_input_key_margin_end">12dp</dimen>
+    <dimen name="verify_input_key_text">21sp</dimen>
+    <dimen name="verify_input_label_text">14sp</dimen>
+    <dimen name="verify_input_caption">10sp</dimen>
+    <dimen name="verify_input_title_text">30sp</dimen>
+    <dimen name="verify_input_subtitle_text">17sp</dimen>
+    <dimen name="verify_input_btn_height">48dp</dimen>
+
+    <!-- ===== Settings / Item ===== -->
+    <dimen name="settings_item_padding_v">15dp</dimen>
+    <dimen name="settings_item_text_size">17sp</dimen>
+
+    <!-- ===== Information ===== -->
+    <dimen name="info_title_text_size">23sp</dimen>
+
+    <!-- ===== Splash/Activate ===== -->
+    <dimen name="splash_text_size_body">15sp</dimen>
+    <dimen name="splash_text_size_body_sm">12sp</dimen>
+
+    <!-- ===== App Type ===== -->
+    <dimen name="apptype_text_size">17sp</dimen>
+
+    <!-- ===== No Network ===== -->
+    <dimen name="nonetwork_text_size_title">36sp</dimen>
+    <dimen name="nonetwork_text_size_body">15sp</dimen>
+    <dimen name="nonetwork_text_size_btn">20sp</dimen>
+
+    <!-- ===== License Auth Fail ===== -->
+    <dimen name="license_auth_fail_title_text">35sp</dimen>
+    <dimen name="license_auth_fail_body_text">15sp</dimen>
+
+    <!-- ===== License Scan ===== -->
+    <dimen name="license_scan_title_text">30sp</dimen>
+    <dimen name="license_scan_body_text">17sp</dimen>
+    <dimen name="license_scan_btn_text">20sp</dimen>
+
+    <!-- ===== License Authorized ===== -->
+    <dimen name="license_auth_title_text">42sp</dimen>
+    <dimen name="license_auth_body_text">17sp</dimen>
+
+    <!-- ===== Wait Activate (P20: ×0.75) ===== -->
+    <dimen name="activate_text_margin_top">90dp</dimen>
+    <dimen name="activate_text_padding_h">20dp</dimen>
+    <dimen name="activate_title_text_size">40sp</dimen>
+    <dimen name="activate_subtitle_text_size">16sp</dimen>
+
+    <!-- ===== Wait Activate Retry Button (P20: ×0.75) ===== -->
+    <dimen name="activate_btn_margin_bottom">44dp</dimen>
+    <dimen name="activate_btn_height">68dp</dimen>
+    <dimen name="activate_btn_text_size">22sp</dimen>
+
+    <!-- ===== License Authorized (P20: ×0.75) ===== -->
+    <dimen name="license_authorized_margin_top">125dp</dimen>
+    <dimen name="license_auth_card_margin_top">30dp</dimen>
+    <dimen name="license_auth_card_row_gap">15dp</dimen>
+
+    <!-- ===== Palm Settings ===== -->
+    <dimen name="palm_settings_text_size">17sp</dimen>
+    <dimen name="palm_settings_group_header_text_size">12sp</dimen>
+
+    <!-- ===== Home Wake Up ===== -->
+    <dimen name="home_wakeup_text_size">38sp</dimen>
+
+    <!-- ===== Palm Success ===== -->
+    <dimen name="success_icon_size">90dp</dimen>
+    <dimen name="success_title_text_size">39sp</dimen>
+    <dimen name="success_amount_text_size">41sp</dimen>
+    <dimen name="success_margin_top">90dp</dimen>
+    <dimen name="success_card_margin_top">30dp</dimen>
+    <dimen name="success_card_padding_h">18dp</dimen>
+    <dimen name="success_card_padding_v">15dp</dimen>
+    <dimen name="success_info_text_size">18sp</dimen>
+    <dimen name="success_info_margin">12dp</dimen>
+
+    <!-- ===== Palm Not Enrolled / Palm Fail 状态页 (P20: ×0.75) ===== -->
+    <dimen name="status_icon_size">72dp</dimen>
+    <dimen name="status_margin_top">110dp</dimen>
+    <dimen name="status_title_text_size">28sp</dimen>
+    <dimen name="status_subtitle_text_size">14sp</dimen>
+    <dimen name="status_button_height">54dp</dimen>
+    <dimen name="status_button_text_size">18sp</dimen>
+    <dimen name="status_info_card_margin_top">18dp</dimen>
+    <dimen name="status_license_scan_margin_top">75dp</dimen>
+    <dimen name="status_activate_text_margin_top">54dp</dimen>
+    <dimen name="status_palm_success_overlay_top">295dp</dimen>
+    <dimen name="status_upload_log_btn_width">150dp</dimen>
+    <dimen name="status_dialog_title_size">27sp</dimen>
+    <dimen name="status_dialog_desc_size">15sp</dimen>
+    <dimen name="status_dialog_btn_text_size">20sp</dimen>
+    <dimen name="status_activate_overlay_padding">42dp</dimen>
+    <dimen name="status_activate_overlay_text_size">30sp</dimen>
+
+    <!-- ===== Select Log Date Dialog (P20: ×0.75) ===== -->
+    <dimen name="log_date_dialog_width">240dp</dimen>
+    <dimen name="log_date_dialog_padding">18dp</dimen>
+    <dimen name="log_date_header_margin_bottom">12dp</dimen>
+    <dimen name="log_date_title_text_size">14sp</dimen>
+    <dimen name="log_date_close_btn_size">21dp</dimen>
+    <dimen name="log_date_btn_margin_top">15dp</dimen>
+    <dimen name="log_date_btn_height">33dp</dimen>
+    <dimen name="log_date_btn_margin_end">9dp</dimen>
+    <dimen name="log_date_btn_text_size">12sp</dimen>
+
+    <!-- ===== DevConfig / API Environment (P20: ×0.75) ===== -->
+    <dimen name="devconfig_titlebar_back_width">45dp</dimen>
+    <dimen name="devconfig_edittext_height">39dp</dimen>
+    <dimen name="devconfig_save_btn_height">42dp</dimen>
+    <dimen name="devconfig_edittext_text_size">11sp</dimen>
+    <dimen name="devconfig_option_height">54dp</dimen>
+    <dimen name="devconfig_option_margin_top">9dp</dimen>
+    <dimen name="devconfig_option_padding_h">15dp</dimen>
+    <dimen name="devconfig_radio_size">18dp</dimen>
+    <dimen name="devconfig_text_margin_left">12dp</dimen>
+    <dimen name="devconfig_name_text_size">13sp</dimen>
+    <dimen name="devconfig_host_text_size">11sp</dimen>
+    <dimen name="devconfig_host_margin_top">3dp</dimen>
+
+    <!-- ===== Register Input (P20: ×0.75) ===== -->
+    <dimen name="register_input_edittext_height">52dp</dimen>
+    <dimen name="register_close_btn_width">50dp</dimen>
+    <dimen name="register_close_btn_height">42dp</dimen>
+    <dimen name="register_close_padding_start">18dp</dimen>
+    <dimen name="register_close_padding_top">9dp</dimen>
+    <dimen name="register_close_padding_end">18dp</dimen>
+    <dimen name="register_title_padding_top">3dp</dimen>
+
+    <!-- ===== Settings Back Button (P20: ×0.75) ===== -->
+    <dimen name="settings_back_btn_width">45dp</dimen>
+    <dimen name="settings_back_btn_height">38dp</dimen>
+    <dimen name="settings_back_padding_start">18dp</dimen>
+    <dimen name="settings_back_padding_top">12dp</dimen>
+    <dimen name="settings_back_padding_end">18dp</dimen>
+
+    <!-- ===== Wait Scan (compact screen; reuses shared status_*/margin_* dims) ===== -->
+    <dimen name="wait_scan_icon_size">68dp</dimen>
+    <!-- Floating error card: compact button height and a message size large enough
+         to stay readable next to it. -->
+    <dimen name="wait_scan_error_btn_height">48dp</dimen>
+    <dimen name="wait_scan_error_text_size">26sp</dimen>
+    <dimen name="wait_scan_error_icon_size">80dp</dimen>
+    <dimen name="wait_scan_error_card_padding_v">28dp</dimen>
+    <dimen name="wait_scan_error_btn_margin_top">20dp</dimen>
+</resources>

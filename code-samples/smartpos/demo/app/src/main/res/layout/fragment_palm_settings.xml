@@ -1,0 +1,397 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginLeft="@dimen/margin_page_horizontal"
+        android:layout_marginTop="@dimen/margin_lg"
+        android:layout_marginRight="@dimen/margin_page_horizontal"
+        android:layout_marginBottom="@dimen/margin_page_horizontal"
+        android:orientation="vertical">
+
+        <!-- ===== Group: WAKE-UP ===== -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingStart="@dimen/margin_page_horizontal"
+            android:paddingEnd="@dimen/margin_page_horizontal"
+            android:paddingTop="@dimen/margin_sm"
+            android:paddingBottom="@dimen/margin_sm"
+            android:letterSpacing="0.08"
+            android:text="WAKE-UP"
+            android:textColor="#80FFFFFF"
+            android:textSize="@dimen/palm_settings_group_header_text_size"
+            android:textStyle="bold" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_settings_card"
+            android:orientation="vertical">
+
+            <!-- Palm Proximity Wake-up -->
+            <RelativeLayout
+                android:id="@+id/menu_palm_wake_up"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical">
+
+                <ImageView
+                    android:id="@+id/ic_palm_wake_up"
+                    android:layout_width="@dimen/icon_size_sm"
+                    android:layout_height="@dimen/icon_size_sm"
+                    android:layout_marginStart="@dimen/margin_page_horizontal"
+                    android:layout_marginTop="@dimen/margin_lg2"
+                    android:layout_marginEnd="@dimen/margin_lg"
+                    android:layout_marginBottom="@dimen/margin_page_horizontal"
+                    android:layout_centerVertical="true"
+                    android:src="@drawable/icon_palm_wake_up" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_centerVertical="true"
+                    android:layout_toEndOf="@id/ic_palm_wake_up"
+                    android:text="Palm Proximity Wake-up"
+                    android:textColor="#FFFFFF"
+                    android:textSize="@dimen/palm_settings_text_size" />
+
+                <ImageView
+                    android:layout_width="@dimen/margin_lg2"
+                    android:layout_height="@dimen/margin_lg2"
+                    android:layout_alignParentEnd="true"
+                    android:layout_centerVertical="true"
+                    android:layout_marginEnd="@dimen/margin_page_horizontal"
+                    android:src="@drawable/ic_arrow_right" />
+            </RelativeLayout>
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:background="#4A4A4A" />
+
+            <!-- Palm Detection Interval -->
+            <RelativeLayout
+                android:id="@+id/menu_palm_detection_interval"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical">
+
+                <ImageView
+                    android:id="@+id/ic_palm_detection_interval"
+                    android:layout_width="@dimen/icon_size_sm"
+                    android:layout_height="@dimen/icon_size_sm"
+                    android:layout_marginStart="@dimen/margin_page_horizontal"
+                    android:layout_marginTop="@dimen/margin_lg2"
+                    android:layout_marginEnd="@dimen/margin_lg"
+                    android:layout_marginBottom="@dimen/margin_page_horizontal"
+                    android:layout_centerVertical="true"
+                    android:src="@drawable/icon_palm_wake_up" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_centerVertical="true"
+                    android:layout_toEndOf="@id/ic_palm_detection_interval"
+                    android:text="Palm Detection Interval"
+                    android:textColor="#FFFFFF"
+                    android:textSize="@dimen/palm_settings_text_size" />
+
+                <ImageView
+                    android:layout_width="@dimen/margin_lg2"
+                    android:layout_height="@dimen/margin_lg2"
+                    android:layout_alignParentEnd="true"
+                    android:layout_centerVertical="true"
+                    android:layout_marginEnd="@dimen/margin_page_horizontal"
+                    android:src="@drawable/ic_arrow_right" />
+            </RelativeLayout>
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:background="#4A4A4A" />
+
+            <!-- Post Mode (mode after wake) -->
+            <RelativeLayout
+                android:id="@+id/menu_post_mode"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical">
+
+                <ImageView
+                    android:id="@+id/ic_post_mode"
+                    android:layout_width="@dimen/icon_size_sm"
+                    android:layout_height="@dimen/icon_size_sm"
+                    android:layout_marginStart="@dimen/margin_page_horizontal"
+                    android:layout_marginTop="@dimen/margin_lg2"
+                    android:layout_marginEnd="@dimen/margin_lg"
+                    android:layout_marginBottom="@dimen/margin_page_horizontal"
+                    android:layout_centerVertical="true"
+                    android:src="@drawable/icon_palm_wake_up" />
+
+                <TextView
+                    android:id="@+id/tv_palm_mode"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_centerVertical="true"
+                    android:layout_toEndOf="@id/ic_post_mode"
+                    android:text="Post - Proximity Mode"
+                    android:textColor="#FFFFFF"
+                    android:textSize="@dimen/palm_settings_text_size" />
+
+                <ImageView
+                    android:layout_width="@dimen/margin_lg2"
+                    android:layout_height="@dimen/margin_lg2"
+                    android:layout_alignParentEnd="true"
+                    android:layout_centerVertical="true"
+                    android:layout_marginEnd="@dimen/margin_page_horizontal"
+                    android:src="@drawable/ic_arrow_right" />
+            </RelativeLayout>
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:background="#4A4A4A" />
+
+            <!-- Result Display Mode -->
+            <RelativeLayout
+                android:id="@+id/menu_result_action_mode"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical">
+
+                <ImageView
+                    android:id="@+id/ic_result_action_mode"
+                    android:layout_width="@dimen/icon_size_sm"
+                    android:layout_height="@dimen/icon_size_sm"
+                    android:layout_marginStart="@dimen/margin_page_horizontal"
+                    android:layout_marginTop="@dimen/margin_lg2"
+                    android:layout_marginEnd="@dimen/margin_lg"
+                    android:layout_marginBottom="@dimen/margin_page_horizontal"
+                    android:layout_centerVertical="true"
+                    android:src="@drawable/icon_palm_wake_up" />
+
+                <TextView
+                    android:id="@+id/tv_result_action_mode"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_centerVertical="true"
+                    android:layout_toEndOf="@id/ic_result_action_mode"
+                    android:text="Result Action Mode"
+                    android:textColor="#FFFFFF"
+                    android:textSize="@dimen/palm_settings_text_size" />
+
+                <ImageView
+                    android:layout_width="@dimen/margin_lg2"
+                    android:layout_height="@dimen/margin_lg2"
+                    android:layout_alignParentEnd="true"
+                    android:layout_centerVertical="true"
+                    android:layout_marginEnd="@dimen/margin_page_horizontal"
+                    android:src="@drawable/ic_arrow_right" />
+            </RelativeLayout>
+        </LinearLayout>
+
+        <!-- ===== Group: ENROLLMENT ===== -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingStart="@dimen/margin_page_horizontal"
+            android:paddingTop="@dimen/margin_lg2"
+            android:paddingEnd="@dimen/margin_page_horizontal"
+            android:paddingBottom="@dimen/margin_sm"
+            android:letterSpacing="0.08"
+            android:text="ENROLLMENT"
+            android:textColor="#80FFFFFF"
+            android:textSize="@dimen/palm_settings_group_header_text_size"
+            android:textStyle="bold" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_settings_card"
+            android:orientation="vertical">
+
+            <!-- Register Input Timeout (bind input / reverse-scan wait window) -->
+            <RelativeLayout
+                android:id="@+id/menu_register_input_timeout"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical">
+
+                <ImageView
+                    android:id="@+id/ic_register_input_timeout"
+                    android:layout_width="@dimen/icon_size_sm"
+                    android:layout_height="@dimen/icon_size_sm"
+                    android:layout_marginStart="@dimen/margin_page_horizontal"
+                    android:layout_marginTop="@dimen/margin_lg2"
+                    android:layout_marginEnd="@dimen/margin_lg"
+                    android:layout_marginBottom="@dimen/margin_page_horizontal"
+                    android:layout_centerVertical="true"
+                    android:src="@drawable/icon_palm_wake_up" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_centerVertical="true"
+                    android:layout_toEndOf="@id/ic_register_input_timeout"
+                    android:text="Register Input Timeout"
+                    android:textColor="#FFFFFF"
+                    android:textSize="@dimen/palm_settings_text_size" />
+
+                <ImageView
+                    android:layout_width="@dimen/margin_lg2"
+                    android:layout_height="@dimen/margin_lg2"
+                    android:layout_alignParentEnd="true"
+                    android:layout_centerVertical="true"
+                    android:layout_marginEnd="@dimen/margin_page_horizontal"
+                    android:src="@drawable/ic_arrow_right" />
+            </RelativeLayout>
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:background="#4A4A4A" />
+
+            <!-- Hybrid Enrollment Method (CPM/HOST); takes effect when the
+                 effective wake mode is HYBRID -->
+            <RelativeLayout
+                android:id="@+id/menu_hybrid_enroll_method"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical">
+
+                <ImageView
+                    android:id="@+id/ic_hybrid_enroll_method"
+                    android:layout_width="@dimen/icon_size_sm"
+                    android:layout_height="@dimen/icon_size_sm"
+                    android:layout_marginStart="@dimen/margin_page_horizontal"
+                    android:layout_marginTop="@dimen/margin_lg2"
+                    android:layout_marginEnd="@dimen/margin_lg"
+                    android:layout_marginBottom="@dimen/margin_page_horizontal"
+                    android:layout_centerVertical="true"
+                    android:src="@drawable/icon_palm_wake_up" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_centerVertical="true"
+                    android:layout_toEndOf="@id/ic_hybrid_enroll_method"
+                    android:text="Hybrid Enrollment Method"
+                    android:textColor="#FFFFFF"
+                    android:textSize="@dimen/palm_settings_text_size" />
+
+                <ImageView
+                    android:layout_width="@dimen/margin_lg2"
+                    android:layout_height="@dimen/margin_lg2"
+                    android:layout_alignParentEnd="true"
+                    android:layout_centerVertical="true"
+                    android:layout_marginEnd="@dimen/margin_page_horizontal"
+                    android:src="@drawable/ic_arrow_right" />
+            </RelativeLayout>
+        </LinearLayout>
+
+        <!-- ===== Group: OTHERS ===== -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingStart="@dimen/margin_page_horizontal"
+            android:paddingTop="@dimen/margin_lg2"
+            android:paddingEnd="@dimen/margin_page_horizontal"
+            android:paddingBottom="@dimen/margin_sm"
+            android:letterSpacing="0.08"
+            android:text="OTHERS"
+            android:textColor="#80FFFFFF"
+            android:textSize="@dimen/palm_settings_group_header_text_size"
+            android:textStyle="bold" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_settings_card"
+            android:orientation="vertical">
+
+            <!-- Qr Code Switch -->
+            <RelativeLayout
+                android:id="@+id/menu_qr_code_switch"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical">
+
+                <ImageView
+                    android:id="@+id/ic_qr_code_switch"
+                    android:layout_width="@dimen/icon_size_sm"
+                    android:layout_height="@dimen/icon_size_sm"
+                    android:layout_marginStart="@dimen/margin_page_horizontal"
+                    android:layout_marginTop="@dimen/margin_lg2"
+                    android:layout_marginEnd="@dimen/margin_lg"
+                    android:layout_marginBottom="@dimen/margin_page_horizontal"
+                    android:layout_centerVertical="true"
+                    android:src="@drawable/icon_palm_wake_up" />
+
+                <TextView
+                    android:id="@+id/tv_qr_code_switch"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_centerVertical="true"
+                    android:layout_toEndOf="@id/ic_qr_code_switch"
+                    android:text="Qr Code Switch"
+                    android:textColor="#FFFFFF"
+                    android:textSize="@dimen/palm_settings_text_size" />
+
+                <ImageView
+                    android:layout_width="@dimen/margin_lg2"
+                    android:layout_height="@dimen/margin_lg2"
+                    android:layout_alignParentEnd="true"
+                    android:layout_centerVertical="true"
+                    android:layout_marginEnd="@dimen/margin_page_horizontal"
+                    android:src="@drawable/ic_arrow_right" />
+            </RelativeLayout>
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:background="#4A4A4A" />
+
+            <!-- Offline Mode -->
+            <RelativeLayout
+                android:id="@+id/menu_offline_mode"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical">
+
+                <ImageView
+                    android:id="@+id/ic_offline_mode"
+                    android:layout_width="@dimen/icon_size_sm"
+                    android:layout_height="@dimen/icon_size_sm"
+                    android:layout_marginStart="@dimen/margin_page_horizontal"
+                    android:layout_marginTop="@dimen/margin_lg2"
+                    android:layout_marginEnd="@dimen/margin_lg"
+                    android:layout_marginBottom="@dimen/margin_page_horizontal"
+                    android:layout_centerVertical="true"
+                    android:src="@drawable/icon_palm_wake_up" />
+
+                <TextView
+                    android:id="@+id/tv_offline_mode"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_centerVertical="true"
+                    android:layout_toEndOf="@id/ic_offline_mode"
+                    android:text="Offline Mode"
+                    android:textColor="#FFFFFF"
+                    android:textSize="@dimen/palm_settings_text_size" />
+
+                <ImageView
+                    android:layout_width="@dimen/margin_lg2"
+                    android:layout_height="@dimen/margin_lg2"
+                    android:layout_alignParentEnd="true"
+                    android:layout_centerVertical="true"
+                    android:layout_marginEnd="@dimen/margin_page_horizontal"
+                    android:src="@drawable/ic_arrow_right" />
+            </RelativeLayout>
+        </LinearLayout>
+
+    </LinearLayout>
+</ScrollView>

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Treeal Palm Demo</string>
+    <string name="brand_name">Treeal</string>
+    <string name="enrollment_title">Pré-cadastro da Palma</string>
+    <string name="full_name_label">Nome completo:</string>
+    <string name="full_name_hint">Informe o nome completo</string>
+    <string name="phone_label">Telefone:</string>
+    <string name="country_label">País</string>
+    <string name="area_code_label">DDD</string>
+    <string name="number_label">Número</string>
+    <string name="start_button">Iniciar</string>
+    <string name="success_title">Pré-cadastro concluído</string>
+    <string name="success_message">Palma pré-cadastrada com sucesso. Dirija-se a um terminal para finalizar o cadastro.</string>
+    <string name="error_title">Ocorreu um erro</string>
+    <string name="error_details">Código: %1$s\n\n%2$s</string>
+    <string name="dismiss_button">Entendi</string>
+    <string name="close_button">Fechar</string>
+    <string name="retry_button">Tentar novamente</string>
+    <string name="camera_permission_denied">A permissão de câmera foi negada. Não é possível iniciar o pré-cadastro.</string>
+</resources>

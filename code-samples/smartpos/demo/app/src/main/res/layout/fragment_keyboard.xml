@@ -1,0 +1,282 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:background="#242424"
+    android:layout_height="match_parent">
+
+    <!-- Settings button -->
+    <ImageView
+        android:id="@+id/btn_settings"
+        android:layout_width="@dimen/icon_size_lg"
+        android:layout_height="@dimen/icon_size_lg"
+        android:layout_marginTop="@dimen/margin_top_small"
+        android:layout_marginStart="@dimen/margin_md"
+        android:padding="@dimen/margin_sm"
+        android:scaleType="fitCenter"
+        android:src="@drawable/icon_setting" />
+
+    <!-- Amount display area: $ + formatted amount (left-aligned) -->
+    <LinearLayout
+        android:id="@+id/keyboard_amount_area"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_above="@+id/keyboard_grid"
+        android:layout_marginStart="@dimen/margin_page_horizontal"
+        android:layout_marginBottom="@dimen/keyboard_amount_margin_bottom"
+        android:gravity="bottom"
+        android:orientation="horizontal">
+
+        <TextView
+            android:id="@+id/keyboard_currency"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="@dimen/margin_xs"
+            android:layout_marginBottom="2dp"
+            android:text="$"
+            android:textColor="#FFFFFF"
+            android:textSize="@dimen/text_size_amount_xl"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/keyboard_input"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:lines="1"
+            android:text="0"
+            android:textColor="#FFFFFF"
+            android:textSize="@dimen/text_size_amount_xxxl"
+            android:textStyle="bold"
+            tools:text="2,048" />
+    </LinearLayout>
+
+    <!-- Keyboard grid: 4 cols x 4 rows; Palm spans 3 rows (rows 2-4) -->
+    <GridLayout
+        android:id="@+id/keyboard_grid"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_alignParentBottom="true"
+        android:layout_marginStart="@dimen/margin_sm"
+        android:layout_marginEnd="@dimen/margin_sm"
+        android:layout_marginBottom="@dimen/margin_page_bottom"
+        android:columnCount="4"
+        android:rowCount="4">
+
+        <!-- Row 1 -->
+        <id.treeal.pos.demo.widget.SquareTextView
+            android:id="@+id/keyboard_num_7"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_column="0"
+            android:layout_columnWeight="1"
+            android:layout_margin="@dimen/keyboard_key_margin"
+            android:layout_row="0"
+            android:background="@drawable/bg_keyboard_key"
+            android:gravity="center"
+            android:text="7"
+            android:textColor="#FFFFFF"
+            android:textSize="@dimen/keyboard_text_size"
+            android:textStyle="bold" />
+
+        <id.treeal.pos.demo.widget.SquareTextView
+            android:id="@+id/keyboard_num_8"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_column="1"
+            android:layout_columnWeight="1"
+            android:layout_margin="@dimen/keyboard_key_margin"
+            android:layout_row="0"
+            android:background="@drawable/bg_keyboard_key"
+            android:gravity="center"
+            android:text="8"
+            android:textColor="#FFFFFF"
+            android:textSize="@dimen/keyboard_text_size"
+            android:textStyle="bold" />
+
+        <id.treeal.pos.demo.widget.SquareTextView
+            android:id="@+id/keyboard_num_9"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_column="2"
+            android:layout_columnWeight="1"
+            android:layout_margin="@dimen/keyboard_key_margin"
+            android:layout_row="0"
+            android:background="@drawable/bg_keyboard_key"
+            android:gravity="center"
+            android:text="9"
+            android:textColor="#FFFFFF"
+            android:textSize="@dimen/keyboard_text_size"
+            android:textStyle="bold" />
+
+        <id.treeal.pos.demo.widget.SquareImageView
+            android:id="@+id/keyboard_delete"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_column="3"
+            android:layout_columnWeight="1"
+            android:layout_margin="@dimen/keyboard_key_margin"
+            android:layout_row="0"
+            android:background="@drawable/bg_keyboard_key"
+            android:padding="@dimen/keyboard_padding"
+            android:scaleType="fitCenter"
+            android:src="@drawable/icon_keyboard_delete" />
+
+        <!-- Row 2 -->
+        <id.treeal.pos.demo.widget.SquareTextView
+            android:id="@+id/keyboard_num_4"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_column="0"
+            android:layout_columnWeight="1"
+            android:layout_margin="@dimen/keyboard_key_margin"
+            android:layout_row="1"
+            android:background="@drawable/bg_keyboard_key"
+            android:gravity="center"
+            android:text="4"
+            android:textColor="#FFFFFF"
+            android:textSize="@dimen/keyboard_text_size"
+            android:textStyle="bold" />
+
+        <id.treeal.pos.demo.widget.SquareTextView
+            android:id="@+id/keyboard_num_5"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_column="1"
+            android:layout_columnWeight="1"
+            android:layout_margin="@dimen/keyboard_key_margin"
+            android:layout_row="1"
+            android:background="@drawable/bg_keyboard_key"
+            android:gravity="center"
+            android:text="5"
+            android:textColor="#FFFFFF"
+            android:textSize="@dimen/keyboard_text_size"
+            android:textStyle="bold" />
+
+        <id.treeal.pos.demo.widget.SquareTextView
+            android:id="@+id/keyboard_num_6"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_column="2"
+            android:layout_columnWeight="1"
+            android:layout_margin="@dimen/keyboard_key_margin"
+            android:layout_row="1"
+            android:background="@drawable/bg_keyboard_key"
+            android:gravity="center"
+            android:text="6"
+            android:textColor="#FFFFFF"
+            android:textSize="@dimen/keyboard_text_size"
+            android:textStyle="bold" />
+
+        <!-- Palm button: right column, spans 3 rows (row 1-3) -->
+        <TextView
+            android:id="@+id/keyboard_confirm"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:layout_column="3"
+            android:layout_columnWeight="1"
+            android:layout_margin="@dimen/keyboard_key_margin"
+            android:layout_row="1"
+            android:layout_rowSpan="3"
+            android:layout_rowWeight="3"
+            android:layout_gravity="fill"
+            android:background="@drawable/bg_keyboard_palm"
+            android:gravity="center"
+            android:text="Palm"
+            android:textColor="#FFFFFF"
+            android:textSize="@dimen/btn_text_size_large"
+            android:textStyle="bold" />
+
+        <!-- Row 3 -->
+        <id.treeal.pos.demo.widget.SquareTextView
+            android:id="@+id/keyboard_num_1"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_column="0"
+            android:layout_columnWeight="1"
+            android:layout_margin="@dimen/keyboard_key_margin"
+            android:layout_row="2"
+            android:background="@drawable/bg_keyboard_key"
+            android:gravity="center"
+            android:text="1"
+            android:textColor="#FFFFFF"
+            android:textSize="@dimen/keyboard_text_size"
+            android:textStyle="bold" />
+
+        <id.treeal.pos.demo.widget.SquareTextView
+            android:id="@+id/keyboard_num_2"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_column="1"
+            android:layout_columnWeight="1"
+            android:layout_margin="@dimen/keyboard_key_margin"
+            android:layout_row="2"
+            android:background="@drawable/bg_keyboard_key"
+            android:gravity="center"
+            android:text="2"
+            android:textColor="#FFFFFF"
+            android:textSize="@dimen/keyboard_text_size"
+            android:textStyle="bold" />
+
+        <id.treeal.pos.demo.widget.SquareTextView
+            android:id="@+id/keyboard_num_3"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_column="2"
+            android:layout_columnWeight="1"
+            android:layout_margin="@dimen/keyboard_key_margin"
+            android:layout_row="2"
+            android:background="@drawable/bg_keyboard_key"
+            android:gravity="center"
+            android:text="3"
+            android:textColor="#FFFFFF"
+            android:textSize="@dimen/keyboard_text_size"
+            android:textStyle="bold" />
+
+        <!-- Row 4 -->
+        <id.treeal.pos.demo.widget.SquareTextView
+            android:id="@+id/keyboard_clear"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_column="0"
+            android:layout_columnWeight="1"
+            android:layout_margin="@dimen/keyboard_key_margin"
+            android:layout_row="3"
+            android:background="@drawable/bg_keyboard_key"
+            android:gravity="center"
+            android:text="AC"
+            android:textColor="#888888"
+            android:textSize="@dimen/keyboard_text_size"/>
+
+        <id.treeal.pos.demo.widget.SquareTextView
+            android:id="@+id/keyboard_num_0"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_column="1"
+            android:layout_columnWeight="1"
+            android:layout_margin="@dimen/keyboard_key_margin"
+            android:layout_row="3"
+            android:background="@drawable/bg_keyboard_key"
+            android:gravity="center"
+            android:text="0"
+            android:textColor="#FFFFFF"
+            android:textSize="@dimen/keyboard_text_size"
+            android:textStyle="bold" />
+
+        <id.treeal.pos.demo.widget.SquareTextView
+            android:id="@+id/keyboard_dot"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_column="2"
+            android:layout_columnWeight="1"
+            android:layout_margin="@dimen/keyboard_key_margin"
+            android:layout_row="3"
+            android:background="@drawable/bg_keyboard_key"
+            android:gravity="center"
+            android:text="."
+            android:textColor="#FFFFFF"
+            android:textSize="@dimen/keyboard_text_size"
+            android:textStyle="bold" />
+
+    </GridLayout>
+
+</RelativeLayout>

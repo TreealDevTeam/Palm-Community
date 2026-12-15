@@ -1,0 +1,74 @@
+<resources>
+    <string name="app_name">Treeal ID Palm Demo</string>
+
+    <!-- ================================================================ -->
+    <!-- Upload Log feature -->
+    <!-- ================================================================ -->
+
+    <!-- Common -->
+    <string name="cancel">Cancel</string>
+    <string name="confirm">Confirm</string>
+    <string name="done">Done</string>
+    <string name="close">Close</string>
+
+    <!-- Entry Cell (in SettingsMenuFragment) -->
+    <string name="upload_log">Upload Log</string>
+    <string name="upload_log_subtitle">Upload device logs for troubleshooting</string>
+
+    <!-- Date select dialog -->
+    <string name="select_log_date">Select Log Date</string>
+    <string name="today_suffix">(Today)</string>
+
+    <!-- Uploading page -->
+    <string name="uploading">Uploading…</string>
+    <string name="uploading_hint">Please keep the device connected to the network.</string>
+
+    <!-- Success page -->
+    <string name="upload_successful">Upload Successful</string>
+    <string name="upload_success_hint">The log has been uploaded successfully.</string>
+
+    <!-- Failed page -->
+    <string name="upload_failed">Upload Failed</string>
+
+    <!-- Countdown button label, e.g. "Done (5s)" -->
+    <string name="done_countdown_format">Done (%1$ds)</string>
+
+    <!-- Error code line, e.g. "Error Code: NO_LOG" -->
+    <string name="error_code_format">Error Code: %1$s</string>
+
+    <!-- ===== License Authorization ===== -->
+    <string name="license_unauthorized_title">Unauthorized</string>
+    <string name="license_unauthorized_hint">Please scan the QR code to authorize\nthe device.</string>
+    <string name="license_unauthorized_scan_btn">Scan the QR code</string>
+    <string name="license_unauthorized_go_to_activate_btn">Go to activate</string>
+
+    <string name="license_expired_title">Expired</string>
+    <string name="license_expired_hint">The license has expired.\nPlease scan the QR code to re-authorize.</string>
+
+    <string name="license_authorizing_title">Authorizing...</string>
+
+    <!-- Shown when the module rejects a start request with LICENSE_CHECKING_IN_PROGRESS(40912) -->
+    <string name="license_checking_in_progress_toast">Authorization check in progress, please wait…</string>
+
+    <string name="license_authorized_title">Authorized</string>
+    <string name="license_authorized_appid_label">APP ID: </string>
+    <string name="license_authorized_valid_until_label">Valid Until: </string>
+
+    <string name="license_auth_fail_title">Authorization Failed</string>
+    <string name="license_auth_fail_error_prefix">error message: </string>
+    <string name="license_auth_fail_cancel">Cancel</string>
+    <string name="license_auth_fail_retry">Retry</string>
+
+    <!-- License override dialog strings removed (override confirmation flow deleted) -->
+
+    <string name="license_debug_auth_status_entry">Authorization Status</string>
+
+    <!-- ADVICE upgrade dialog -->
+    <string name="advice_upgrade_title">System Update Available</string>
+    <string name="advice_upgrade_version_prefix">Version: </string>
+    <string name="advice_upgrade_approve">Update Now</string>
+    <string name="advice_upgrade_approve_countdown_format">Update (%ds)</string>
+    <string name="advice_upgrade_reject">Remind Me Later</string>
+    <string name="advice_upgrade_changelog_empty">No changelog provided</string>
+
+</resources>

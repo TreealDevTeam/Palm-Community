@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/treeal_primary_dark">
+
+    <!-- Fragment container: hosts Fragments for each State -->
+    <FrameLayout
+        android:id="@+id/fragment_container"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent" />
+
+    <!-- Already enrolled palm dialog (semi-transparent overlay + centered dialog) -->
+    <FrameLayout
+        android:id="@+id/layout_palm_exists_dialog"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="#99000000"
+        android:visibility="gone">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:layout_marginStart="@dimen/dialog_margin_horizontal"
+            android:layout_marginEnd="@dimen/dialog_margin_horizontal"
+            android:background="@drawable/bg_dialog"
+            android:gravity="center_horizontal"
+            android:orientation="vertical">
+            <!-- Close button (top-left corner) -->
+            <ImageView
+                android:id="@+id/img_dialog_close"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="start"
+                android:paddingStart="@dimen/dialog_margin_horizontal"
+                android:paddingTop="@dimen/dialog_margin_horizontal"
+                android:paddingEnd="@dimen/dialog_margin_horizontal"
+                android:src="@drawable/icon_close" />
+
+            <!-- Orange info icon -->
+            <ImageView
+                android:layout_width="@dimen/dialog_icon_size"
+                android:layout_height="@dimen/dialog_icon_size"
+                android:scaleType="fitCenter"
+                android:src="@drawable/icon_fail" />
+
+            <!-- Title -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:text="Palm already\nenrolled"
+                android:textColor="#FFFFFF"
+                android:textSize="@dimen/dialog_text_size_title"
+                android:textStyle="bold" />
+
+            <!-- Subtitle -->
+            <TextView
+                android:id="@+id/tv_dialog_subtitle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:text="This user has already enrolled palm.\nDo you want to unbind?"
+                android:textColor="#999999"
+                android:textSize="@dimen/dialog_text_size_subtitle" />
+
+            <!-- Button area -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_margin="@dimen/dialog_margin_horizontal"
+                android:orientation="horizontal">
+
+                <!-- Close button -->
+                <TextView
+                    android:id="@+id/btn_dialog_dismiss"
+                    android:layout_width="0dp"
+                    android:layout_height="@dimen/dialog_btn_height"
+                    android:layout_marginEnd="@dimen/margin_xs"
+                    android:layout_weight="1"
+                    android:background="@drawable/bg_btn_outline"
+                    android:gravity="center"
+                    android:text="Close"
+                    android:textColor="#FFFFFF"
+                    android:textSize="@dimen/dialog_text_size_btn"
+                    android:textStyle="bold" />
+
+                <!-- Unbind button -->
+                <TextView
+                    android:id="@+id/btn_dialog_unbind"
+                    android:layout_width="0dp"
+                    android:layout_height="@dimen/dialog_btn_height"
+                    android:layout_marginStart="@dimen/margin_xs"
+                    android:layout_weight="1"
+                    android:background="@drawable/bg_btn_green"
+                    android:gravity="center"
+                    android:text="Unbind"
+                    android:textColor="#FFFFFF"
+                    android:textSize="@dimen/dialog_text_size_btn"
+                    android:textStyle="bold" />
+            </LinearLayout>
+        </LinearLayout>
+    </FrameLayout>
+
+</FrameLayout>

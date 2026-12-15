@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="match_parent" android:background="@color/treeal_primary_dark">
+    <LinearLayout android:id="@+id/home_header" android:layout_width="271dp" android:layout_height="32dp" android:layout_gravity="top|center_horizontal" android:layout_marginTop="48dp" android:gravity="center_vertical" android:orientation="horizontal">
+        <ImageView android:layout_width="115dp" android:layout_height="22dp" android:src="@drawable/figma_start_logo" android:contentDescription="Treeal"/>
+        <Space android:layout_width="125dp" android:layout_height="1dp"/>
+        <ImageView android:id="@+id/btn_settings" android:layout_width="32dp" android:layout_height="32dp" android:src="@drawable/figma_start_settings" android:contentDescription="Configurações"/>
+    </LinearLayout>
+    <FrameLayout android:id="@+id/home_palm_art" android:layout_width="213dp" android:layout_height="213dp" android:layout_gravity="center" android:translationY="-88dp">
+        <ImageView android:layout_width="match_parent" android:layout_height="match_parent" android:src="@drawable/figma_start_ring_glow"/>
+        <ImageView android:id="@+id/home_palm_ring" android:layout_width="213dp" android:layout_height="213dp" android:src="@drawable/figma_start_circles"/>
+        <ImageView android:layout_width="174dp" android:layout_height="174dp" android:layout_gravity="center" android:src="@drawable/figma_start_ring_outline"/>
+        <ImageView android:layout_width="105dp" android:layout_height="127dp" android:layout_gravity="center" android:src="@drawable/figma_start_hand"/>
+    </FrameLayout>
+    <LinearLayout android:id="@+id/home_actions" android:layout_width="427dp" android:layout_height="wrap_content" android:layout_gravity="bottom|center_horizontal" android:layout_marginBottom="38dp" android:gravity="center_horizontal" android:orientation="vertical">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_horizontal" android:orientation="vertical">
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:fontFamily="@font/clash_display_semibold" android:gravity="center" android:text="Bem-vindo ao Palm Terminal" android:textColor="@android:color/white" android:textSize="24sp"/>
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:fontFamily="@font/clash_grotesk_regular" android:gravity="center" android:text="Para iniciar, escolha uma das opções abaixo:" android:textColor="@android:color/white" android:textSize="16sp"/>
+        </LinearLayout>
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="37dp" android:gravity="center" android:orientation="horizontal">
+            <LinearLayout android:id="@+id/btn_start_palm" android:layout_width="160dp" android:layout_height="107dp" android:background="@drawable/bg_treeal_white" android:gravity="center" android:orientation="vertical">
+                <ImageView android:layout_width="27dp" android:layout_height="27dp" android:src="@drawable/figma_start_scan" android:contentDescription=""/>
+                <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:fontFamily="@font/clash_grotesk_semibold" android:gravity="center" android:text="Escanear palma" android:textColor="@color/treeal_primary" android:textSize="16sp"/>
+            </LinearLayout>
+            <Space android:layout_width="16dp" android:layout_height="1dp"/>
+            <LinearLayout android:id="@+id/btn_register_palm" android:layout_width="160dp" android:layout_height="107dp" android:background="@drawable/bg_treeal_white" android:gravity="center" android:orientation="vertical">
+                <ImageView android:layout_width="27dp" android:layout_height="27dp" android:src="@drawable/figma_start_register" android:contentDescription=""/>
+                <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:fontFamily="@font/clash_grotesk_semibold" android:gravity="center" android:text="Novo registro" android:textColor="@color/treeal_primary" android:textSize="16sp"/>
+            </LinearLayout>
+        </LinearLayout>
+    </LinearLayout>
+    <TextView android:id="@+id/btn_start_palm_scan" android:layout_width="1dp" android:layout_height="1dp" android:visibility="gone"/>
+    <TextView android:id="@+id/btn_start_palm_dis_scan" android:layout_width="1dp" android:layout_height="1dp" android:visibility="gone"/>
+</FrameLayout>

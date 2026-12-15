@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.TreealPalmDemo" parent="Theme.AppCompat.Light.NoActionBar">
+        <item name="android:fontFamily">@font/clash_grotesk_regular</item>
+        <item name="android:colorAccent">@color/treeal_primary</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:statusBarColor">@color/treeal_primary_dark</item>
+        <item name="android:navigationBarColor">@color/treeal_cloud</item>
+    </style>
+
+    <style name="Theme.TreealSplash.Base" parent="Theme.AppCompat.Light.NoActionBar">
+        <item name="android:windowNoTitle">true</item>
+        <item name="android:windowActionModeOverlay">true</item>
+        <item name="android:windowBackground">@color/treeal_surface</item>
+        <item name="android:statusBarColor">@color/treeal_surface</item>
+        <item name="android:navigationBarColor">@color/treeal_surface</item>
+        <item name="android:windowFullscreen">true</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowLightNavigationBar">true</item>
+    </style>
+
+    <style name="Theme.TreealSplash" parent="Theme.TreealSplash.Base" />
+
+    <style name="SectionTitle">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:fontFamily">@font/clash_grotesk_semibold</item>
+        <item name="android:textColor">@color/treeal_primary</item>
+        <item name="android:textSize">18sp</item>
+    </style>
+
+    <style name="FieldLabel">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginTop">15dp</item>
+        <item name="android:textColor">@color/treeal_text_dark</item>
+        <item name="android:textSize">13sp</item>
+    </style>
+
+    <style name="InputField">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">50dp</item>
+        <item name="android:layout_marginTop">5dp</item>
+        <item name="android:background">@drawable/bg_input</item>
+        <item name="android:paddingStart">12dp</item>
+        <item name="android:paddingEnd">12dp</item>
+        <item name="android:textColor">@color/treeal_text_dark</item>
+        <item name="android:textColorHint">@color/treeal_text_muted</item>
+        <item name="android:textSize">14sp</item>
+    </style>
+</resources>

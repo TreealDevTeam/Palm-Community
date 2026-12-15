@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#1A1A1A">
+
+    <!-- Top: icon + Waiting title -->
+    <ImageView
+        android:id="@+id/iv_acknowledge_icon"
+        android:layout_width="@dimen/status_icon_size"
+        android:layout_height="@dimen/status_icon_size"
+        android:layout_centerHorizontal="true"
+        android:layout_marginTop="@dimen/status_margin_top"
+        android:scaleType="fitCenter"
+        android:src="@drawable/icon_palm_wake_up" />
+
+    <TextView
+        android:id="@+id/tv_acknowledge_title"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_below="@+id/iv_acknowledge_icon"
+        android:layout_centerHorizontal="true"
+        android:text="Palm Recognized"
+        android:textColor="#FFFFFF"
+        android:textSize="40sp"
+        android:textStyle="bold" />
+
+    <!-- Bottom card overlay: anchored to bottom, wraps content -->
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_alignParentBottom="true"
+        android:paddingTop="@dimen/status_margin_top">
+
+        <RelativeLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_info_card"
+            android:paddingStart="@dimen/margin_page_horizontal"
+            android:paddingEnd="@dimen/margin_page_horizontal">
+
+            <TextView
+                android:id="@+id/tv_acknowledge_message"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_centerHorizontal="true"
+                android:layout_marginTop="@dimen/margin_page_horizontal"
+                android:text="Simular resultado da opera&#x00E7;&#x00E3;o:"
+                android:textColor="#FFFFFF"
+                android:textSize="@dimen/success_info_text_size"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/tv_acknowledge_countdown"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_below="@+id/tv_acknowledge_message"
+                android:layout_centerHorizontal="true"
+                android:layout_marginTop="@dimen/margin_sm"
+                android:text="Aguardando resultado da opera&#x00E7;&#x00E3;o..."
+                android:textColor="#999999"
+                android:textSize="@dimen/text_size_title_xs" />
+
+            <!-- Action buttons -->
+            <LinearLayout
+                android:id="@+id/ll_acknowledge_buttons"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_below="@+id/tv_acknowledge_countdown"
+                android:layout_marginTop="@dimen/margin_page_horizontal"
+                android:orientation="vertical">
+
+                <TextView
+                    android:id="@+id/btn_acknowledge_success"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/btn_height_primary"
+                    android:layout_marginBottom="@dimen/margin_lg"
+                    android:background="@drawable/bg_btn_green"
+                    android:gravity="center"
+                    android:text="Success"
+                    android:textColor="#FFFFFF"
+                    android:textSize="@dimen/btn_text_size_primary"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/btn_acknowledge_fail"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/btn_height_primary"
+                    android:background="@drawable/bg_btn_red"
+                    android:gravity="center"
+                    android:text="Fail"
+                    android:textColor="#FFFFFF"
+                    android:textSize="@dimen/btn_text_size_primary"
+                    android:textStyle="bold" />
+            </LinearLayout>
+
+        </RelativeLayout>
+    </FrameLayout>
+</RelativeLayout>

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <style name="Theme.NoTitle.FullScreen" parent="Theme.AppCompat.DayNight.NoActionBar">
+        <item name="android:windowNoTitle">true</item>
+        <item name="windowActionBar">false</item>
+        <!-- Show status bar; let app background extend behind it -->
+        <item name="android:windowFullscreen">false</item>
+        <item name="android:windowBackground">@drawable/img_launch</item>
+        <item name="android:windowDrawsSystemBarBackgrounds">true</item>
+        <!-- Transparent status bar so app background shows through -->
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <!-- Status bar icons/text in white (light content = false) -->
+        <item name="android:windowLightStatusBar">false</item>
+    </style>
+
+    <style name="Theme.TreealSplash" parent="Theme.NoTitle.FullScreen">
+        <item name="android:windowBackground">@android:color/white</item>
+        <item name="android:statusBarColor">@android:color/white</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowSplashScreenBackground">@android:color/white</item>
+        <item name="android:windowSplashScreenAnimatedIcon">@drawable/splash_empty_icon</item>
+    </style>
+</resources>

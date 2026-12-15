@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:paddingTop="@dimen/margin_page_bottom"
+    android:background="@color/treeal_primary_dark">
+
+    <!-- Center content area -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_centerHorizontal="true"
+        android:layout_marginTop="@dimen/status_margin_top"
+        android:gravity="center_horizontal"
+        android:orientation="vertical"
+        android:paddingLeft="@dimen/margin_page_horizontal"
+        android:paddingRight="@dimen/margin_page_horizontal">
+
+        <ImageView
+            android:layout_width="@dimen/status_icon_size"
+            android:layout_height="@dimen/status_icon_size"
+            android:scaleType="fitCenter"
+            android:src="@drawable/user_icon" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/margin_lg"
+            android:fontFamily="sans-serif-medium"
+            android:text="Palma não cadastrada"
+            android:textColor="#FFFFFF"
+            android:textSize="@dimen/status_title_text_size"
+            android:textStyle="bold" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/margin_sm"
+            android:gravity="center"
+            android:text="Por favor contacte o administrador para\ncompletar o registro da palma"
+            android:textColor="#AAAAAA"
+            android:textSize="@dimen/status_subtitle_text_size" />
+    </LinearLayout>
+
+    <!-- Bottom Done button (with countdown) -->
+    <TextView
+        android:id="@+id/btn_not_enrolled_done"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/status_button_height"
+        android:layout_alignParentBottom="true"
+        android:layout_marginLeft="@dimen/margin_page_horizontal"
+        android:layout_marginRight="@dimen/margin_page_horizontal"
+        android:layout_marginBottom="@dimen/margin_page_bottom"
+        android:background="@drawable/bg_btn_outline"
+        android:gravity="center"
+        android:text="Done (5s)"
+        android:textColor="#FFFFFF"
+        android:textSize="@dimen/status_button_text_size"
+        android:textStyle="bold" />
+
+</RelativeLayout>

@@ -2,6 +2,8 @@
 
 ## Alterações ainda sem versão
 
+- [Demo SmartPOS 10.0.0 e SDK POS 1.3.0](code-samples/smartpos/) e [demo Palm Mobile 3.0.0 e SDK Mobile 1.0.0](code-samples/mobile/) adicionados como integrações Android independentes. Os SDKs são binários fechados fornecidos pela Treeal. Builds e credenciais foram excluídos dos fontes.
+
 - Catraca e Estacionamento em React Native — removida a dependência de uma chave de depuração dentro do projeto. O Gradle usa a configuração padrão do ambiente.
 
 - Catraca, Estacionamento e SUS — as pontes Android passam a solicitar o cancelamento explícito antes de fechar o leitor quando há uma operação pendente.

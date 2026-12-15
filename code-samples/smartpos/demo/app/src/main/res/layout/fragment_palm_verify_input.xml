@@ -1,0 +1,232 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Verification input Fragment layout.
+
+  Uses plain LinearLayout to avoid ConstraintLayout/GridLayout dependencies.
+-->
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/verify_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#2C2C2E"
+    android:gravity="center_horizontal"
+    android:orientation="vertical">
+
+    <!-- Top bar: capsule close button (with countdown) -->
+    <LinearLayout
+        android:id="@+id/ll_verify_close_capsule"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="start"
+        android:layout_marginTop="@dimen/verify_input_margin_top"
+        android:background="@drawable/bg_verify_close_capsule"
+        android:clickable="true"
+        android:focusable="true"
+        android:orientation="horizontal"
+        android:paddingHorizontal="@dimen/verify_input_padding_h"
+        android:layout_marginStart="@dimen/verify_input_card_margin"
+        android:paddingVertical="@dimen/verify_input_padding_v">
+
+        <!-- Close icon -->
+        <TextView
+            android:id="@+id/btn_verify_close"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:text="&#x2715;"
+            android:textColor="#FFFFFF"
+            android:textSize="@dimen/verify_input_label_text"/>
+
+        <!-- Countdown -->
+        <TextView
+            android:id="@+id/tv_verify_countdown"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/margin_xs"
+            android:gravity="center"
+            android:text="30s"
+            android:textColor="#FFFFFF"
+            android:textSize="@dimen/verify_input_label_text"/>
+    </LinearLayout>
+
+    <!-- Green identity icon -->
+    <ImageView
+        android:id="@+id/iv_verify_icon"
+        android:layout_width="@dimen/verify_input_icon_size"
+        android:layout_height="@dimen/verify_input_icon_size"
+        android:layout_marginTop="@dimen/margin_lg2"
+        android:src="@drawable/icon_verify_user_header"/>
+
+    <!-- Title -->
+    <TextView
+        android:id="@+id/tv_verify_title"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/margin_xl"
+        android:text="Confirmação de telefone"
+        android:textColor="#FFFFFF"
+        android:textSize="@dimen/verify_input_title_text"
+        android:textStyle="bold"/>
+
+    <!-- Subtitle -->
+    <TextView
+        android:id="@+id/tv_verify_subtitle"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/margin_lg"
+        android:gravity="center"
+        android:paddingHorizontal="@dimen/verify_input_padding_h"
+        android:text="Digite os últimos 4 dígitos\ndo seu telefone"
+        android:textColor="#8E8E93"
+        android:textSize="@dimen/verify_input_subtitle_text"/>
+
+    <!-- 4-digit input boxes -->
+    <LinearLayout
+        android:id="@+id/ll_verify_boxes"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/margin_top_small"
+        android:orientation="horizontal">
+
+        <TextView
+            android:id="@+id/tv_verify_box_0"
+            android:layout_width="@dimen/verify_input_key_width"
+            android:layout_height="@dimen/verify_input_key_height"
+            android:layout_marginEnd="@dimen/verify_input_key_margin_end"
+            android:background="@drawable/bg_verify_input_box_empty"
+            android:gravity="center"
+            android:textColor="#FFFFFF"
+            android:textSize="@dimen/verify_input_key_text"
+            android:textStyle="bold"/>
+
+        <TextView
+            android:id="@+id/tv_verify_box_1"
+            android:layout_width="@dimen/verify_input_key_width"
+            android:layout_height="@dimen/verify_input_key_height"
+            android:layout_marginEnd="@dimen/verify_input_key_margin_end"
+            android:background="@drawable/bg_verify_input_box_empty"
+            android:gravity="center"
+            android:textColor="#FFFFFF"
+            android:textSize="@dimen/verify_input_key_text"
+            android:textStyle="bold"/>
+
+        <TextView
+            android:id="@+id/tv_verify_box_2"
+            android:layout_width="@dimen/verify_input_key_width"
+            android:layout_height="@dimen/verify_input_key_height"
+            android:layout_marginEnd="@dimen/verify_input_key_margin_end"
+            android:background="@drawable/bg_verify_input_box_empty"
+            android:gravity="center"
+            android:textColor="#FFFFFF"
+            android:textSize="@dimen/verify_input_key_text"
+            android:textStyle="bold"/>
+
+        <TextView
+            android:id="@+id/tv_verify_box_3"
+            android:layout_width="@dimen/verify_input_key_width"
+            android:layout_height="@dimen/verify_input_key_height"
+            android:background="@drawable/bg_verify_input_box_empty"
+            android:gravity="center"
+            android:textColor="#FFFFFF"
+            android:textSize="@dimen/verify_input_key_text"
+            android:textStyle="bold"/>
+    </LinearLayout>
+
+    <!-- Error hint (GONE by default) -->
+    <TextView
+        android:id="@+id/tv_verify_error"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/margin_sm2"
+        android:gravity="center"
+        android:paddingHorizontal="@dimen/verify_input_padding_h"
+        android:text="Os dígitos não foram confirmados. Tente novamente."
+        android:textColor="#FF3B30"
+        android:textSize="@dimen/verify_input_caption"
+        android:visibility="gone"/>
+
+    <!-- Spacer to push keypad to the bottom -->
+    <View
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:layout_weight="1"/>
+
+    <!-- Custom numeric keypad -->
+    <LinearLayout
+        android:id="@+id/grid_verify_keypad"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="#3A3A3C"
+        android:layout_marginBottom="@dimen/margin_top_small"
+        android:orientation="vertical">
+
+        <!-- Row 1: 1 2 3 -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+            <TextView style="@style/VerifyKeypadKey" android:text="1"/>
+            <View android:layout_width="1dp" android:layout_height="match_parent" android:background="#2C2C2E"/>
+            <TextView style="@style/VerifyKeypadKey" android:text="2"/>
+            <View android:layout_width="1dp" android:layout_height="match_parent" android:background="#2C2C2E"/>
+            <TextView style="@style/VerifyKeypadKey" android:text="3"/>
+        </LinearLayout>
+        <!-- Row divider -->
+        <View android:layout_width="match_parent" android:layout_height="1dp" android:background="#2C2C2E"/>
+        <!-- Row 2: 4 5 6 -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+            <TextView style="@style/VerifyKeypadKey" android:text="4"/>
+            <View android:layout_width="1dp" android:layout_height="match_parent" android:background="#2C2C2E"/>
+            <TextView style="@style/VerifyKeypadKey" android:text="5"/>
+            <View android:layout_width="1dp" android:layout_height="match_parent" android:background="#2C2C2E"/>
+            <TextView style="@style/VerifyKeypadKey" android:text="6"/>
+        </LinearLayout>
+        <!-- Row divider -->
+        <View android:layout_width="match_parent" android:layout_height="1dp" android:background="#2C2C2E"/>
+        <!-- Row 3: 7 8 9 -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+            <TextView style="@style/VerifyKeypadKey" android:text="7"/>
+            <View android:layout_width="1dp" android:layout_height="match_parent" android:background="#2C2C2E"/>
+            <TextView style="@style/VerifyKeypadKey" android:text="8"/>
+            <View android:layout_width="1dp" android:layout_height="match_parent" android:background="#2C2C2E"/>
+            <TextView style="@style/VerifyKeypadKey" android:text="9"/>
+        </LinearLayout>
+        <!-- Row divider -->
+        <View android:layout_width="match_parent" android:layout_height="1dp" android:background="#2C2C2E"/>
+        <!-- Row 4: (empty) 0 ⌫ -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="@dimen/verify_input_btn_height"
+                android:textSize="@dimen/verify_input_key_text"
+                android:gravity="center"
+                android:textColor="#ffffff"
+                android:background="#2C2C2E"
+                android:layout_weight="1"/>
+            <View android:layout_width="1dp" android:layout_height="match_parent" android:background="#2C2C2E"/>
+            <TextView style="@style/VerifyKeypadKey" android:text="0"/>
+            <View android:layout_width="1dp" android:layout_height="match_parent" android:background="#2C2C2E"/>
+            <TextView
+                android:id="@+id/key_backspace"
+                android:layout_width="0dp"
+                android:layout_height="@dimen/verify_input_btn_height"
+                android:layout_weight="1"
+                android:textSize="@dimen/verify_input_key_text"
+                android:gravity="center"
+                android:textColor="#ffffff"
+                android:background="#2C2C2E"
+                android:text="&#x232B;"/>
+        </LinearLayout>
+    </LinearLayout>
+
+</LinearLayout>

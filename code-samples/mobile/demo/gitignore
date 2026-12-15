@@ -1,0 +1,13 @@
+.gradle/
+.gradle-user/
+build/
+app/build/
+dist/
+local.properties
+.env
+treeal.properties
+*.iml
+
+# Arquivos locais de diagnóstico.
+*.log
+signature-debug-*.txt

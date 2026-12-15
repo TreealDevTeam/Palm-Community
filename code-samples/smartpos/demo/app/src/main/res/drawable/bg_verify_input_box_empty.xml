@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Background for the verification input box (empty state): gray semi-transparent background, no border.
+-->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <solid android:color="#4D3A3A3C"/>
+    <stroke android:width="2dp" android:color="#888888"/>
+    <corners android:radius="12dp"/>
+</shape>

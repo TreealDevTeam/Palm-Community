@@ -1,0 +1,4 @@
+# Copy this file to treeal.properties and fill in the credentials supplied by Treeal.
+# Do not commit treeal.properties.
+TREEAL_API_KEY=
+TREEAL_API_SECRET=

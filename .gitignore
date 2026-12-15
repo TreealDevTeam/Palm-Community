@@ -9,3 +9,4 @@
 **/.dart_tool/
 **/.gradle/
 **/.kotlin/
+**/debug.keystore

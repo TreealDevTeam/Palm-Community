@@ -1,0 +1,28 @@
+[versions]
+agp = "8.6.1"
+kotlin = "1.9.22"
+coroutines = "1.7.3"
+protobufPlugin = "0.9.4"
+appcompat = "1.6.1"
+annotation = "1.5.0"
+coreSplashscreen = "1.0.0"
+gson = "2.8.6"
+findbugs = "3.0.2"
+junit = "4.13.2"
+mockitoInline = "4.11.0"
+robolectric = "4.11.1"
+
+[libraries]
+androidx-appcompat = { group = "androidx.appcompat", name = "appcompat", version.ref = "appcompat" }
+androidx-annotation = { group = "androidx.annotation", name = "annotation", version.ref = "annotation" }
+androidx-core-splashscreen = { group = "androidx.core", name = "core-splashscreen", version.ref = "coreSplashscreen" }
+google-gson = { group = "com.google.code.gson", name = "gson", version.ref = "gson" }
+google-findbugs = { group = "com.google.code.findbugs", name = "jsr305", version.ref = "findbugs" }
+junit = { group = "junit", name = "junit", version.ref = "junit" }
+mockito-inline = { group = "org.mockito", name = "mockito-inline", version.ref = "mockitoInline" }
+robolectric = { group = "org.robolectric", name = "robolectric", version.ref = "robolectric" }
+
+[plugins]
+android-application = { id = "com.android.application", version.ref = "agp" }
+android-library = { id = "com.android.library", version.ref = "agp" }
+kotlin-android = { id = "org.jetbrains.kotlin.android", version.ref = "kotlin" }

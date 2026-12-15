@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:padding="24dp">
+    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:fontFamily="@font/clash_display_semibold" android:text="Configurações" android:textColor="@android:color/white" android:textSize="28sp"/>
+    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:text="Gerencie as preferências do terminal" android:textColor="@color/treeal_text_muted" android:textSize="16sp"/>
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="30dp" android:background="@drawable/bg_treeal_card" android:orientation="vertical" android:padding="4dp">
+        <RelativeLayout android:id="@+id/menu_general_settings" android:layout_width="match_parent" android:layout_height="72dp" android:paddingStart="16dp" android:paddingEnd="16dp">
+            <ImageView android:id="@+id/menu_general_settings_icon" android:layout_width="28dp" android:layout_height="28dp" android:layout_centerVertical="true" android:src="@drawable/settings" android:tint="@color/treeal_primary"/>
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_centerVertical="true" android:layout_marginStart="16dp" android:layout_toEndOf="@id/menu_general_settings_icon" android:text="Configurações gerais" android:textColor="@color/treeal_primary" android:textSize="16sp" android:textStyle="bold"/>
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_alignParentEnd="true" android:layout_centerVertical="true" android:text="›" android:textColor="@color/treeal_primary" android:textSize="30sp"/>
+        </RelativeLayout>
+        <View android:layout_width="match_parent" android:layout_height="1dp" android:background="@color/treeal_border"/>
+        <RelativeLayout android:id="@+id/menu_system_information" android:layout_width="match_parent" android:layout_height="72dp" android:paddingStart="16dp" android:paddingEnd="16dp">
+            <ImageView android:id="@+id/menu_system_information_icon" android:layout_width="28dp" android:layout_height="28dp" android:layout_centerVertical="true" android:src="@drawable/concierge"/>
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_centerVertical="true" android:layout_marginStart="16dp" android:layout_toEndOf="@id/menu_system_information_icon" android:text="Informações do sistema" android:textColor="@color/treeal_primary" android:textSize="16sp" android:textStyle="bold"/>
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_alignParentEnd="true" android:layout_centerVertical="true" android:text="›" android:textColor="@color/treeal_primary" android:textSize="30sp"/>
+        </RelativeLayout>
+    </LinearLayout>
+</LinearLayout>

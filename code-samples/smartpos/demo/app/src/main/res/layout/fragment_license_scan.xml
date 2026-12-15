@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Scan authorization page (dual-mode).
+     Layout mirrors the unactivated page (layout_wait_activate in activity_main.xml):
+     top text area (centered title + subtitle) + bottom guidance image. -->
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#242424">
+
+    <!-- Settings button (top-left) -->
+    <ImageView
+        android:id="@+id/btn_settings"
+        android:layout_width="@dimen/icon_size_lg"
+        android:layout_height="@dimen/icon_size_lg"
+        android:layout_marginStart="@dimen/margin_lg"
+        android:layout_marginTop="@dimen/margin_top_medium"
+        android:padding="@dimen/margin_sm"
+        android:scaleType="fitCenter"
+        android:src="@drawable/icon_setting" />
+
+    <!-- Text area: centered title + subtitle -->
+    <LinearLayout
+        android:id="@+id/license_scan_text_area"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_alignParentTop="true"
+        android:layout_marginTop="@dimen/activate_text_margin_top"
+        android:gravity="center_horizontal"
+        android:orientation="vertical"
+        android:paddingLeft="@dimen/activate_text_padding_h"
+        android:paddingRight="@dimen/activate_text_padding_h">
+
+        <TextView
+            android:id="@+id/tv_scan_title"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:fontFamily="sans-serif-black"
+            android:gravity="center"
+            android:text="Autoriza&#x00E7;&#x00E3;o por QR Code"
+            android:textColor="#FFFFFF"
+            android:textSize="@dimen/activate_title_text_size"
+            android:textStyle="bold" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/margin_sm"
+            android:gravity="center"
+            android:text="Use a c&#x00E2;mera deste dispositivo para\nler o QR Code."
+            android:textColor="#AAAAAA"
+            android:textSize="@dimen/activate_subtitle_text_size" />
+    </LinearLayout>
+
+    <!-- Bottom guidance image (mirrors layout_wait_activate) -->
+    <ImageView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_below="@id/license_scan_text_area"
+        android:layout_alignParentBottom="true"
+        android:layout_marginTop="@dimen/margin_md2"
+        android:scaleType="fitCenter"
+        android:src="@drawable/img_wait_for_scan" />
+
+    <!-- Cancel button (only visible in re-auth mode) -->
+    <LinearLayout
+        android:id="@+id/btn_cancel_container"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_alignParentBottom="true"
+        android:layout_marginLeft="@dimen/activate_text_padding_h"
+        android:layout_marginRight="@dimen/activate_text_padding_h"
+        android:layout_marginBottom="@dimen/activate_btn_margin_bottom"
+        android:orientation="vertical"
+        android:visibility="gone">
+
+        <TextView
+            android:id="@+id/btn_cancel"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/activate_btn_height"
+            android:background="@drawable/bg_btn_outline"
+            android:gravity="center"
+            android:text="Cancel"
+            android:textColor="#FFFFFF"
+            android:textSize="@dimen/activate_btn_text_size"
+            android:textStyle="bold" />
+    </LinearLayout>
+
+</RelativeLayout>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.TreealSplash" parent="Theme.TreealSplash.Base">
+        <item name="android:windowSplashScreenBackground">@color/treeal_surface</item>
+        <item name="android:windowSplashScreenAnimatedIcon">@drawable/splash_empty_icon</item>
+    </style>
+</resources>

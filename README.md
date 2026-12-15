@@ -1,46 +1,87 @@
-﻿# Treeal Palm
+# Treeal · Palm
 
-Prévia interna para revisão. Os fontes vêm dos pacotes de distribuição locais e do exemplo Java incluído na documentação. Confirme a versão homologada, a autorização de distribuição e as configurações de cada projeto antes da publicação.
+Exemplos de integração Android com o Treeal Palm POS SDK 1.1.0 para identificar pessoas pela palma, cadastrar biometrias e ler QR Codes em terminais compatíveis.
 
-## SDK
+> **Atenção:** esta coleção inclui o SDK binário AAR. Antes de distribuir os arquivos ou usar em produção, confirme que sua organização tem autorização para compartilhar o SDK e obtenha credenciais de homologação com a Treeal.
 
-Consulte o [guia Android](sdk/1.1.0/treeal-palm-pos-sdk-1.1.0-documentation.md), o [PDF](sdk/1.1.0/treeal-palm-pos-sdk-1.1.0-documentation.pdf), a [lista de erros](sdk/1.1.0/treeal-palm-pos-sdk-1.1.0-error-list.csv) e o [histórico](sdk/CHANGELOG.md). O [AAR 1.1.0](sdk/1.1.0/treeal-palm-pos-sdk-1.1.0.aar) também acompanha cada projeto para permitir compilação independente.
+## Sumário
 
-## Exemplos de integração
+- [Escolha uma integração](#escolha-uma-integração)
+- [SDK e documentação](#sdk-e-documentação)
+- [Funcionalidades dos exemplos](#funcionalidades-dos-exemplos)
+- [Jornadas](#jornadas)
+- [Requisitos e credenciais](#requisitos-e-credenciais)
+- [Validação](#validação)
+- [Versões e licença](#versões-e-licença)
 
-O [exemplo Java](code-samples/java/) é a referência para a integração com o SDK. Implemente e valide as mudanças primeiro em Java. Depois, reproduza o comportamento em Kotlin, Flutter, React Native e nas jornadas afetadas, seguindo os padrões de cada plataforma. Cada projeto deve continuar funcionando de forma independente.
+## Escolha uma integração
 
-Abra o projeto da sua plataforma e consulte o README correspondente. Configure credenciais de teste localmente e valide a leitura em um terminal compatível.
+O exemplo Java é a referência para o uso direto do SDK. Os demais exemplos demonstram como conectar o AAR a cada tecnologia. Cada pasta tem instruções, configuração e limitações próprias.
 
-- [Java](code-samples/java/) — demonstração Android 8.0.0 fornecida com o SDK. Nesta cópia, o Gradle usa a assinatura padrão de depuração. A assinatura de distribuição fica a cargo do integrador.
-- [Kotlin](code-samples/kotlin/) — integração nativa Android.
-- [Flutter](code-samples/flutter/) e [React Native](code-samples/react-native/) — integração com o SDK Android.
+| Integração | Guia e código |
+| --- | --- |
+| Java Android | [Exemplo Java](code-samples/java/) |
+| Kotlin Android | [Exemplo Kotlin](code-samples/kotlin/) |
+| Flutter para Android POS | [Exemplo Flutter](code-samples/flutter/) |
+| React Native para Android POS | [Exemplo React Native](code-samples/react-native/) |
+| SmartPOS Java (POS) | [Demo 10.0.0](code-samples/smartpos/demo/), [SDK POS 1.3.0 e versões anteriores](code-samples/smartpos/sdk/) |
+| Android Mobile | [Demo 3.0.0](code-samples/mobile/demo/), [Mobile SDK 1.0.0](code-samples/mobile/sdk/) |
 
-## Cobertura dos exemplos Android
+## SDKs e documentação
 
-Esta matriz descreve o código dos exemplos com o SDK 1.1.0. “Ponte” indica uma chamada nativa disponível ao aplicativo. A validação de ponta a ponta depende de um POS compatível.
+O Palm POS SDK e o Palm Mobile SDK são produtos distintos. Os AARs são bibliotecas fechadas fornecidas pela Treeal. A coleção inclui os pacotes e suas documentações.
+
+- [Palm POS 1.3.0, guia e erros](code-samples/smartpos/sdk/1.3.0/)
+- [Histórico do Palm POS](code-samples/smartpos/sdk/CHANGELOG.md)
+- [Palm Mobile SDK 1.0.0 e guia](code-samples/mobile/sdk/1.0.0/)
+- [Histórico do Palm Mobile](code-samples/mobile/sdk/CHANGELOG.md)
+- [Palm POS 1.1.0 e guia](sdk/1.1.0/)
+- [Histórico do Palm POS desta coleção](sdk/CHANGELOG.md)
+- [Histórico dos exemplos](CHANGELOG.md)
+
+As integrações SmartPOS e Mobile têm seus próprios SDKs e versões. Consulte os [pacotes SmartPOS](code-samples/smartpos/sdk/) e os [pacotes Mobile](code-samples/mobile/sdk/).
+
+## Funcionalidades dos exemplos
+
+A tabela mostra o que o aplicativo ou sua integração oferece. Uma chamada existente na ponte nativa, sem ação correspondente na tela, não é apresentada como função disponível ao usuário.
 
 | Operação | Java | Kotlin | Flutter | React Native |
 | --- | --- | --- | --- | --- |
-| Identificar palma | Sim | Sim | Sim | Sim |
+| Identificar uma palma | Sim | Sim | Sim | Sim |
 | Cadastrar no terminal | Sim | Sim | Sim | Sim |
-| Cadastrar por QR | Sim | Sim | Sim | Sim |
-| Ler QR avulso | Método com botão oculto | Configurações | Configurações | Configurações |
-| Consultar módulo e versão | Sim | Configurações | Configurações | Configurações |
-| Cancelar | Interrompe a operação | Interrompe e fecha | Interrompe e fecha | Interrompe e fecha |
+| Cadastrar por QR Code | Sim | Sim | Sim | Sim |
+| Ler QR Code sem cadastrar | Método disponível, botão oculto | Configurações | Configurações | Configurações |
+| Consultar informações do módulo | Sim | Configurações | Configurações | Configurações |
+| Consultar versão do SDK | Sim | Configurações | Configurações | Configurações |
+| Pré-cadastro móvel com câmera | — | — | — | — |
+| Cancelar uma operação | Sim | Sim | Sim | Sim |
 
-Para integrar uma função, abra o README da plataforma na lista acima. Veja também o [histórico dos aplicativos](CHANGELOG.md). As jornadas usam apenas as operações necessárias ao fluxo de cada aplicação.
+Consulte os README individuais para ver o fluxo, os dados retornados, os erros e a forma de executar cada projeto.
 
 ## Jornadas
 
-Os projetos React Native usam a assinatura de depuração padrão do ambiente para homologação. Os pacotes de fontes não incluem chaves de assinatura.
+As jornadas são aplicações de demonstração que combinam a integração Palm com um fluxo de produto. Elas não representam, por si só, uma solução pronta para produção.
 
-As cinco implementações abaixo solicitam ao SDK a interrupção da operação pendente antes de fechar o leitor. A leitura avulsa de QR dos exemplos é independente dos fluxos de cadastro.
-
-| Aplicação | Flutter | React Native |
+| Jornada | Flutter | React Native |
 | --- | --- | --- |
 | Estacionamento | [Projeto](jornadas/estacionamento/) | [Projeto](jornadas/estacionamento/react-native/) |
 | Catraca | [Projeto](jornadas/catraca/flutter/) | [Projeto](jornadas/catraca/react-native/) |
-| SUS | [Projeto](jornadas/sus/flutter/) | — |
+| Atendimento SUS | [Projeto](jornadas/sus/flutter/) | — |
 
-Para incluir outra jornada, crie uma pasta em jornadas com os fontes, os pré-requisitos, os passos de execução e um roteiro de teste com dados fictícios.
+As demos SmartPOS e Mobile estão em [Code Samples](#escolha-uma-integração). A demo Mobile inicia o pré-cadastro pela câmera e depende de autenticação preparada por um backend.
+
+## Requisitos e credenciais
+
+Os projetos usam o SDK Android distribuído como AAR e precisam de um terminal POS compatível para validar a leitura biométrica. Cada README informa os requisitos específicos de Android, Java, Flutter ou React Native.
+
+Configure credenciais de homologação pelo mecanismo indicado no README da plataforma. Nunca coloque chaves reais em commits, exemplos ou APKs compartilhados. Credenciais compiladas em um aplicativo podem ser extraídas do pacote.
+
+## Validação
+
+Os testes automatizados de cada projeto verificam partes do aplicativo e de seus adaptadores. A leitura biométrica e os fluxos completos dependem do equipamento, das credenciais e dos serviços disponíveis. Consulte o README individual e valide as operações em um POS de homologação antes de integrar a um produto.
+
+## Versões e licença
+
+Os pacotes POS 1.1.0, 1.2.0 e 1.3.0 e o Mobile 1.0.0 vêm dos diretórios compartilhados das demos. As datas e comparações completas de versões anteriores ainda não foram confirmadas. Consulte os changelogs de cada integração.
+
+Este repositório não inclui um arquivo de licença. Consulte a Treeal sobre os termos de uso e redistribuição do SDK e dos exemplos antes de copiá-los ou incorporá-los a outro produto.

@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <style name="Theme.O4DemoApp" parent="android:Theme.Material.Light.NoActionBar" />
+
+    <style name="Theme.NoTitle.FullScreen" parent="Theme.AppCompat.DayNight.NoActionBar">
+        <item name="android:windowNoTitle">true</item>
+        <item name="windowActionBar">false</item>
+        <!-- Show status bar; let app background extend behind it -->
+        <item name="android:windowFullscreen">false</item>
+        <item name="android:windowBackground">@drawable/img_launch</item>
+        <item name="android:windowDrawsSystemBarBackgrounds">true</item>
+        <!-- Transparent status bar so app background shows through -->
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <!-- Status bar icons/text in white (light content = false) -->
+        <item name="android:windowLightStatusBar">false</item>
+    </style>
+
+    <style name="Theme.TreealSplash" parent="Theme.NoTitle.FullScreen">
+        <item name="android:windowBackground">@android:color/white</item>
+        <item name="android:statusBarColor">@android:color/white</item>
+        <item name="android:windowLightStatusBar">true</item>
+    </style>
+
+    <!-- Custom keypad key style for verification input. -->
+    <style name="VerifyKeypadKey">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">64dp</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:background">@drawable/bg_verify_keypad_key</item>
+        <item name="android:gravity">center</item>
+        <item name="android:textColor">#FFFFFF</item>
+        <item name="android:textSize">28sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:clickable">true</item>
+        <item name="android:focusable">true</item>
+    </style>
+</resources>
