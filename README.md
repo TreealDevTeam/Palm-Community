@@ -24,8 +24,6 @@ O exemplo Java é a referência para o uso direto do SDK. Os demais exemplos dem
 | Kotlin Android | [Exemplo Kotlin](code-samples/kotlin/) |
 | Flutter para Android POS | [Exemplo Flutter](code-samples/flutter/) |
 | React Native para Android POS | [Exemplo React Native](code-samples/react-native/) |
-| SmartPOS Java (POS) | [Demo 10.0.0](code-samples/smartpos/demo/), [SDK POS 1.3.0 e versões anteriores](code-samples/smartpos/sdk/) |
-| Android Mobile | [Demo 3.0.0](code-samples/mobile/demo/), [Mobile SDK 1.0.0](code-samples/mobile/sdk/) |
 
 ## SDKs e documentação
 
@@ -62,13 +60,14 @@ Consulte os README individuais para ver o fluxo, os dados retornados, os erros e
 
 As jornadas são aplicações de demonstração que combinam a integração Palm com um fluxo de produto. Elas não representam, por si só, uma solução pronta para produção.
 
-| Jornada | Flutter | React Native |
-| --- | --- | --- |
-| Estacionamento | [Projeto](jornadas/estacionamento/) | [Projeto](jornadas/estacionamento/react-native/) |
-| Catraca | [Projeto](jornadas/catraca/flutter/) | [Projeto](jornadas/catraca/react-native/) |
-| Atendimento SUS | [Projeto](jornadas/sus/flutter/) | — |
-
-As demos SmartPOS e Mobile estão em [Code Samples](#escolha-uma-integração). A demo Mobile inicia o pré-cadastro pela câmera e depende de autenticação preparada por um backend.
+| Jornada | Flutter | React Native | Android Java |
+| --- | --- | --- | --- |
+| Estacionamento | [Projeto](jornadas/estacionamento/) | [Projeto](jornadas/estacionamento/react-native/) | - |
+| Catraca | [Projeto](jornadas/catraca/flutter/) | [Projeto](jornadas/catraca/react-native/) | - |
+| Atendimento SUS | [Projeto](jornadas/sus/flutter/) | - | - |
+| SmartPOS | - | - | [Jornada](jornadas/smartpos/), [SDK POS](code-samples/smartpos/sdk/) |
+| Mobile | - | - | [Jornada](jornadas/mobile/), [SDK Mobile](code-samples/mobile/sdk/) |
+As jornadas SmartPOS e Mobile são demos Android Java. A jornada Mobile inicia o pré-cadastro pela câmera e depende de autenticação preparada por um backend. Os SDKs binários e seus changelogs ficam em `code-samples`.
 
 ## Requisitos e credenciais
 

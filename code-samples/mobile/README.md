@@ -4,7 +4,7 @@ Integração Android baseada no Treeal Palm Mobile SDK 1.0.0. É independente do
 
 ## Conteúdo
 
-- [Demo Java 3.0.0](demo/README.md)
+- [Jornada Mobile Java 3.0.0](../../jornadas/mobile/android/README.md)
 - [SDK Mobile 1.0.0 e documentação](sdk/1.0.0/)
 - [Histórico do SDK Mobile](sdk/CHANGELOG.md)
 

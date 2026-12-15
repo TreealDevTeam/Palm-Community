@@ -4,7 +4,7 @@ Integração Android Java de referência para terminais SmartPOS com leitor de p
 
 ## Conteúdo
 
-- [Demo Java 10.0.0](demo/README.md)
+- [Jornada SmartPOS Java 10.0.0](../../jornadas/smartpos/android/README.md)
 - [SDK POS 1.3.0, guia e erros](sdk/1.3.0/)
 - [Histórico do SDK POS](sdk/CHANGELOG.md)
 - [Pacotes anteriores](sdk/)
