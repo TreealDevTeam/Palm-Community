@@ -32,6 +32,8 @@ O repositório reúne um único módulo Android, `:app`, e o binário [Treeal Pa
 
 ## Funcionalidades
 
+O [PalmReader](app/src/main/java/com/treeal/palmterminal/kotlin/PalmReader.kt) implementa identificação e cadastro no terminal ou por QR. A leitura avulsa de QR e as consultas de informações do módulo e versão do SDK ainda não estão integradas ao exemplo. Ao cancelar, o leitor invalida os retornos pendentes e fecha a instância. A próxima operação inicializa o SDK novamente.
+
 | Fluxo | Comportamento no aplicativo |
 | --- | --- |
 | Escanear palma | Exibe o ID e, quando disponível, o nome do usuário identificado. Uma palma sem cadastro tem uma tela específica. |

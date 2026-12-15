@@ -40,6 +40,21 @@ O app armazena nome e placa no POS por ID PALM. A liberação de acesso é repre
 
 O app mostra em milissegundos os tempos da leitura, do cadastro e da confirmação. A medição do cadastro começa ao enviar o formulário e inclui a captura biométrica quando necessária.
 
+## Integração com o leitor
+
+O [PalmReader](lib/palm_reader.dart) usa o canal Android `id.treeal.palm/sdk`. O fluxo deste aplicativo Flutter oferece identificação e cadastro pelo terminal. Um resultado nulo indica que a palma ainda não tem cadastro. Outras falhas do canal chegam como `PlatformException`.
+
+```dart
+import 'palm_reader.dart';
+
+Future<bool> temCadastro(PalmReader leitor) async {
+  final pessoa = await leitor.identify();
+  return pessoa != null;
+}
+```
+
+Use `await leitor.cancel()` ao abandonar a captura. Depois de cancelar, inicie uma nova leitura e confira se a placa exibida pertence à identificação atual.
+
 ## Validação
 
 ```powershell

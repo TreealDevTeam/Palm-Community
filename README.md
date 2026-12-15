@@ -16,6 +16,21 @@ Abra o projeto da sua plataforma e consulte o README correspondente. Configure c
 - [Kotlin](code-samples/kotlin/) — integração nativa Android.
 - [Flutter](code-samples/flutter/) e [React Native](code-samples/react-native/) — integração com o SDK Android.
 
+## Cobertura dos exemplos Android
+
+Esta matriz descreve o código dos exemplos com o SDK 1.1.0. “Ponte” indica uma chamada nativa disponível ao aplicativo. A validação de ponta a ponta depende de um POS compatível.
+
+| Operação | Java | Kotlin | Flutter | React Native |
+| --- | --- | --- | --- | --- |
+| Identificar palma | Sim | Sim | Sim | Sim |
+| Cadastrar no terminal | Sim | Sim | Sim | Sim |
+| Cadastrar por QR | Sim | Sim | Sim | Sim |
+| Ler QR avulso | Método com botão oculto | Ausente | Ponte, sem ação na tela | Ausente |
+| Consultar módulo e versão | Sim | Ausente | Sim | Ponte |
+| Cancelar | Interrompe a operação | Fecha o SDK | Fecha o SDK | Fecha o SDK |
+
+Para integrar uma função, abra o README da plataforma na lista acima. Veja também o [histórico dos aplicativos](CHANGELOG.md). As jornadas usam apenas as operações necessárias ao fluxo de cada aplicação.
+
 ## Jornadas
 
 | Aplicação | Flutter | React Native |

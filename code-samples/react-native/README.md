@@ -88,6 +88,23 @@ Use `npm start` para iniciar o Metro separadamente, se necessário. Sem credenci
 
 A ponte envia `PalmPhase` com `phase` igual a `palm` ou `qr` durante o cadastro. A interface remove a assinatura do evento no descarte. As promessas são rejeitadas com o código da falha, incluindo `NOT_CONFIGURED`, `OPERATION_IN_PROGRESS`, `UNSUPPORTED_OPERATION` ou códigos do AAR. Erros do SDK podem carregar `errorCode`, `vendorCode` e `httpStatusCode`.
 
+### Identificação e retomada
+
+O [módulo Android](android/app/src/main/java/com/palmterminalrn/PalmSdkModule.kt) inicializa o SDK sob demanda. No aplicativo, trate a rejeição da promessa no fluxo que coordena a tela. O exemplo abaixo deixa a falha chegar ao chamador.
+
+```typescript
+import {NativeModules} from 'react-native';
+
+async function identificar() {
+  const resultado = await NativeModules.PalmSdk.execute('readPalm', {});
+  return resultado.userId;
+}
+```
+
+Para interromper a captura, chame `await NativeModules.PalmSdk.cancel()` na ação de saída. A operação interrompida recebe `CANCELLED`. A ponte ignora respostas de leitura e eventos de progresso de operações anteriores. O cadastro por QR usa `enrollByQrCode`. A ponte não oferece leitura avulsa de QR.
+
+**Teste no POS.** Cancele a leitura A, inicie B e confirme que um retorno tardio de palma sem cadastro de A não encerra B.
+
 ## Build e verificação
 
 ```powershell

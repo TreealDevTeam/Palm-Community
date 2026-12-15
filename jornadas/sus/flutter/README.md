@@ -1,4 +1,4 @@
-# Treeal · Palm Terminal Flutter
+# Treeal · Atendimento SUS em Flutter
 
 | Categoria | Indicadores |
 | --- | --- |
@@ -7,7 +7,7 @@
 | Compatibilidade | ![Android API 26+](https://img.shields.io/badge/Android-API%2026%2B-3DDC84?logo=android&logoColor=white) ![Treeal Palm POS SDK 1.1.0](https://img.shields.io/badge/Treeal%20Palm%20POS%20SDK-1.1.0-2563EB) |
 | Qualidade | ![Testes flutter test](https://img.shields.io/badge/Testes-flutter%20test-64748B) |
 
-Aplicativo Flutter de referência para identificação palmar e cadastro pelo terminal ou por QR Code em Android POS.
+Demonstração de atendimento pelo SUS em Android POS com identificação palmar e cadastro. O [menu de serviços](lib/features/gov/presentation/gov_services_page.dart) apresenta o fluxo da jornada.
 
 ---
 
@@ -97,6 +97,10 @@ Instale com o terminal em **AP USB**, depuração USB ativada e autorizada. Apó
 
 ## Contrato e erros
 
+O [contrato Dart](lib/core/sdk/palm_contract.dart) distingue identificação, cadastro pelo terminal e cadastro por QR. A ponte Android também tem `readQrCode`, mas a interface não oferece leitura avulsa. Ao cancelar, o canal fecha a instância do SDK e invalida retornos pendentes.
+
+**Teste no POS.** No fluxo de atendimento do SUS, use dados fictícios. Cancele uma leitura e confira se o próximo atendimento começa sem a identificação anterior.
+
 | Contrato | Uso |
 | --- | --- |
 | `PalmSdk.execute(operation, input: ..., onPhase: ...)` | Opera com `PalmOperation.identify`, `enrollByTerminal` ou `enrollByQrCode`. O cadastro pelo terminal recebe `RegistrationInput` válido. |
@@ -141,7 +145,7 @@ O APK fica em `build/app/outputs/flutter-apk/app-debug.apk`. Acrescente `--dart-
 > [!IMPORTANT]
 > As credenciais usadas na compilação podem ser extraídas do APK. Restrinja a distribuição de APKs de homologação e mantenha valores reais fora do Git e dos logs.
 
-A ponte de leitura está no Android. Os arquivos de outras plataformas não fornecem suporte ao leitor. Os pontos Dart `main_dev.dart`, `main_stg.dart` e `main_prod.dart` não configuram flavors Android nem escolhem credenciais ou endpoints. Consulte [`PENDENCIAS.md`](PENDENCIAS.md) para assinatura, provisionamento e homologação pendentes.
+A ponte de leitura está no Android. Os arquivos de outras plataformas não fornecem suporte ao leitor. Os pontos Dart `main_dev.dart`, `main_stg.dart` e `main_prod.dart` não configuram flavors Android nem escolhem credenciais ou endpoints. Antes de distribuir, confira a assinatura, o provisionamento e a [validação no POS](docs/VALIDACAO_POS.md).
 
 ---
 
