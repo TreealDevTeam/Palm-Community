@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101511">
+  <title>Treeal Updater — conceito visual</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #172019;
+      --muted: #79827a;
+      --line: #e7ebe6;
+      --paper: #f4f6f3;
+      --white: #fff;
+      --green: #e7da10;
+      --green-dark: #203224;
+      --deep: #203224;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 32px 18px; background: #f0f2ef; color: var(--ink); font-family: Inter, "Segoe UI", Arial, sans-serif; }
+    .preview { width: min(100%, 430px); margin: auto; }
+    .device { min-height: 850px; overflow: hidden; border: 8px solid #d8ded7; border-radius: 34px; background: var(--paper); box-shadow: 0 20px 50px #18211820; position: relative; }
+    .status { height: 34px; padding: 10px 22px 0; display: flex; justify-content: space-between; color: #fff; background: var(--deep); font-size: 11px; font-weight: 650; }
+    header { background: var(--deep); color: #fff; padding: 12px 22px 24px; }
+    .brand-row { display: flex; align-items: center; gap: 10px; }
+    .brand-logo { display: block; width: 122px; height: 34px; object-fit: contain; object-position: left center; }
+    .brand-caption { margin-top: 3px; color: #f5f5f5; font-size: 9px; letter-spacing: .12em; }
+    .terminal { margin-left: auto; padding: 7px 9px; border: 1px solid #ffffff70; border-radius: 20px; background: #ffffff20; color: #fff; font-size: 10px; }
+    .hero { padding-top: 24px; }
+    .eyebrow { color: #e7da10; font-size: 10px; font-weight: 750; letter-spacing: .13em; text-transform: uppercase; }
+    h1 { margin: 8px 0 6px; font-size: 28px; letter-spacing: -.04em; line-height: 1.08; }
+    .hero p { max-width: 310px; margin: 0; color: #f5f5f5; font-size: 13px; line-height: 1.5; }
+    main { padding: 19px 16px 24px; }
+    .section-head { display: flex; justify-content: space-between; align-items: center; margin: 1px 3px 12px; }
+    .section-head h2 { margin: 0; font-size: 14px; letter-spacing: -.01em; }
+    .section-head span { color: var(--muted); font-size: 10px; }
+    .app-card { padding: 15px; border: 1px solid var(--line); border-radius: 18px; background: var(--white); box-shadow: 0 3px 12px #26332608; }
+    .app-top { display: flex; align-items: flex-start; gap: 12px; }
+    .app-icon { flex: 0 0 44px; height: 44px; display: grid; place-items: center; border-radius: 14px; background: #edf4df; color: #334326; }
+    .app-icon svg { width: 24px; height: 24px; }
+    .app-info { min-width: 0; flex: 1; }
+    .app-info h3 { margin: 2px 0 4px; font-size: 15px; }
+    .app-info p { margin: 0; color: var(--muted); font-size: 11px; }
+    .status-pill { margin-top: 2px; padding: 5px 7px; border-radius: 20px; background: #f0f3ef; color: #657064; font-size: 9px; white-space: nowrap; }
+    .app-desc { margin: 15px 0 14px; color: #626c63; font-size: 12px; line-height: 1.5; }
+    .details { display: flex; gap: 16px; padding: 11px 0 14px; border-top: 1px solid #eff1ee; color: #667066; font-size: 10px; }
+    .details strong { display: block; margin-top: 4px; color: var(--ink); font-size: 11px; font-weight: 650; }
+    .install { width: 100%; min-height: 48px; border: 0; border-radius: 13px; background: var(--green); color: #1c2915; font-size: 13px; font-weight: 750; cursor: pointer; transition: transform .15s, background .15s; }
+    .install:hover { background: #f1e83c; transform: translateY(-1px); }
+    .install.secondary { margin-top: 8px; border: 1px solid var(--line); background: white; }
+    .detail-screen { display: none; }
+    .detail-screen.active { display: block; }
+    .catalog-screen.hidden { display: none; }
+    .back { margin: 0 0 15px; padding: 7px 0; border: 0; background: transparent; color: #52604f; font-size: 12px; cursor: pointer; }
+    .release-notes { margin: 15px 0; padding: 13px; border-radius: 13px; background: #f3f5f1; color: #5f695f; font-size: 11px; line-height: 1.55; }
+    .install:hover { background: #a9e83b; transform: translateY(-1px); }
+    .install:focus-visible, .close:focus-visible, .confirm:focus-visible { outline: 3px solid #658e31; outline-offset: 3px; }
+    .note { margin: 11px 0 0; color: #889188; text-align: center; font-size: 10px; }
+    .coming { display: flex; align-items: center; gap: 11px; margin-top: 13px; padding: 13px 14px; border: 1px dashed #d8ded7; border-radius: 15px; color: #727c72; }
+    .coming-icon { width: 32px; height: 32px; display: grid; place-items: center; border-radius: 10px; background: #e9ede8; font-size: 15px; }
+    .coming strong { display: block; color: #465046; font-size: 11px; }
+    .coming span { display: block; margin-top: 3px; font-size: 10px; }
+    .coming .soon { margin-left: auto; color: #929b91; font-size: 9px; }
+    footer { padding: 13px 16px 18px; color: #929a92; text-align: center; font-size: 9px; }
+    .scrim { position: absolute; inset: 0; z-index: 2; display: none; align-items: center; justify-content: center; padding: 20px; background: #081009a8; }
+    .scrim.open { display: flex; }
+    .dialog { width: 100%; padding: 22px; border-radius: 22px; background: white; box-shadow: 0 18px 65px #0005; }
+    .dialog-symbol { width: 44px; height: 44px; display: grid; place-items: center; border-radius: 14px; background: #eef6df; color: #385121; font-size: 20px; }
+    .dialog h2 { margin: 16px 0 7px; font-size: 19px; letter-spacing: -.03em; }
+    .dialog p { margin: 0; color: #667066; font-size: 12px; line-height: 1.55; }
+    .dialog-app { display: flex; justify-content: space-between; margin: 18px 0; padding: 13px; border-radius: 12px; background: #f4f6f3; font-size: 11px; }
+    .dialog-app span:last-child { color: #778176; }
+    .confirm { width: 100%; height: 46px; border: 0; border-radius: 12px; background: var(--green); color: #1c2915; font-weight: 750; cursor: pointer; }
+    .close { display: block; margin: 11px auto 0; padding: 7px 14px; border: 0; background: transparent; color: #677167; font-size: 11px; cursor: pointer; }
+    .done-mark { display: none; color: #4b7b1d; }
+    @media (max-width: 390px) { body { padding: 12px 8px; } .device { min-height: 840px; border-width: 6px; border-radius: 28px; } header { padding-left: 17px; padding-right: 17px; } main { padding-left: 12px; padding-right: 12px; } h1 { font-size: 25px; } }
+  </style>
+</head>
+<body>
+  <div class="preview">
+    <div class="device" aria-label="Prévia do Treeal Updater em um terminal">
+      <div class="status"><span>09:41</span><span>● ● ● &nbsp; 100%</span></div>
+      <header>
+        <div class="brand-row">
+          <div><img class="brand-logo" src="../../jornadas/estacionamento/assets/logo_treeal_white.png" alt="Treeal"><div class="brand-caption">CENTRAL DE APLICATIVOS</div></div>
+          <div class="terminal">Terminal conectado</div>
+        </div>
+        <div class="hero">
+          <div class="eyebrow">Treeal Updater</div>
+          <h1>Seus aplicativos,<br>sempre à mão.</h1>
+          <p>Instale ou atualize os aplicativos deste terminal em um só lugar.</p>
+        </div>
+      </header>
+      <main>
+        <div class="section-head"><h2>Aplicativos</h2><span>Catálogo da Treeal</span></div>
+        <section class="catalog-screen" id="catalogScreen">
+        <article class="app-card">
+          <div class="app-top">
+            <div class="app-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 19V8l8-4 8 4v11M3 19h18M8 19v-6h8v6M8 9h.01M16 9h.01" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <div class="app-info"><h3>Estacionamento</h3><p>Operação de estacionamento</p></div>
+            <span class="status-pill">Disponível</span>
+          </div>
+          <p class="app-desc">Acesse a jornada de estacionamento direto pelo seu terminal Treeal.</p>
+          <div class="details"><div>VERSÃO<strong>1.0.0</strong></div><div>TAMANHO<strong>58 MB</strong></div><div>ATUALIZADO<strong>Hoje</strong></div></div>
+          <button class="install" id="detailsBtn" type="button">Ver detalhes</button>
+        </article>
+        <div class="coming" aria-label="Outros aplicativos serão adicionados ao catálogo">
+          <div class="coming-icon" aria-hidden="true">＋</div><div><strong>Mais jornadas em breve</strong><span>Novos aplicativos aparecerão aqui.</span></div><span class="soon">EM BREVE</span>
+        </div>
+        </section>
+        <section class="detail-screen" id="detailScreen" aria-labelledby="detailTitle">
+          <button class="back" id="backBtn" type="button">‹ &nbsp; Voltar aos aplicativos</button>
+          <article class="app-card">
+            <div class="app-top">
+              <div class="app-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 19V8l8-4 8 4v11M3 19h18M8 19v-6h8v6M8 9h.01M16 9h.01" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+              <div class="app-info"><h3 id="detailTitle">Estacionamento</h3><p>Jornada Treeal</p></div>
+              <span class="status-pill" id="detailStatus">Pronto para instalar</span>
+            </div>
+            <p class="app-desc">Aplicativo para operar a jornada de estacionamento no terminal. Instale ou mantenha a versão mais recente disponível.</p>
+            <div class="details"><div>VERSÃO DISPONÍVEL<strong>1.0.0</strong></div><div>ARQUIVO<strong>58 MB</strong></div></div>
+            <div class="release-notes"><strong>Sobre esta versão</strong><br>Versão inicial da jornada de estacionamento para terminais Treeal.</div>
+            <button class="install" id="installBtn" type="button">Instalar aplicativo</button>
+            <button class="install secondary" id="updateBtn" type="button" hidden>Atualizar aplicativo</button>
+            <p class="note">Você confirma a instalação na tela do Android.</p>
+          </article>
+        </section>
+      </main>
+      <footer>Treeal Updater &nbsp;·&nbsp; Distribuição privada para terminais Treeal</footer>
+      <div class="scrim" id="scrim" role="presentation">
+        <section class="dialog" role="dialog" aria-modal="true" aria-labelledby="dialogTitle" aria-describedby="dialogText">
+          <div class="dialog-symbol" aria-hidden="true"><span class="install-mark">↓</span><span class="done-mark">✓</span></div>
+          <h2 id="dialogTitle">Confirmar instalação</h2>
+          <p id="dialogText">O Treeal Updater vai abrir o instalador do Android. Você poderá revisar e confirmar antes de instalar.</p>
+          <div class="dialog-app"><span>Estacionamento</span><span>Versão 1.0.0 · 58 MB</span></div>
+          <button class="confirm" id="confirmBtn" type="button">Abrir instalador do Android</button>
+          <button class="close" id="closeBtn" type="button">Agora não</button>
+        </section>
+      </div>
+    </div>
+  </div>
+  <script>
+    const scrim = document.getElementById('scrim');
+    const detailsBtn = document.getElementById('detailsBtn');
+    const installBtn = document.getElementById('installBtn');
+    const updateBtn = document.getElementById('updateBtn');
+    const closeBtn = document.getElementById('closeBtn');
+    const confirmBtn = document.getElementById('confirmBtn');
+    const catalogScreen = document.getElementById('catalogScreen');
+    const detailScreen = document.getElementById('detailScreen');
+    let flow = 'install';
+    let stage = 'updater';
+    detailsBtn.addEventListener('click', () => { catalogScreen.classList.add('hidden'); detailScreen.classList.add('active'); document.getElementById('backBtn').focus(); });
+    document.getElementById('backBtn').addEventListener('click', () => { detailScreen.classList.remove('active'); catalogScreen.classList.remove('hidden'); detailsBtn.focus(); });
+    function openInstaller(kind) {
+      flow = kind;
+      stage = 'updater';
+      document.querySelector('.install-mark').style.display = 'inline';
+      document.querySelector('.done-mark').style.display = 'none';
+      document.getElementById('dialogTitle').textContent = kind === 'install' ? 'Confirmar instalação' : 'Confirmar atualização';
+      document.getElementById('dialogText').textContent = 'O Treeal Updater vai abrir o instalador do Android. Você poderá revisar e confirmar antes de ' + (kind === 'install' ? 'instalar.' : 'atualizar.');
+      document.querySelector('.dialog-app span:last-child').textContent = kind === 'install' ? 'Versão 1.0.0 · 58 MB' : 'Nova versão 1.1.0 · 60 MB';
+      confirmBtn.textContent = 'Abrir instalador do Android';
+      closeBtn.textContent = 'Agora não';
+      closeBtn.style.display = 'block';
+      scrim.classList.add('open');
+      confirmBtn.focus();
+    }
+    installBtn.addEventListener('click', () => openInstaller('install'));
+    updateBtn.addEventListener('click', () => openInstaller('update'));
+    function closeDialog() { scrim.classList.remove('open'); (flow === 'install' ? installBtn : updateBtn).focus(); }
+    closeBtn.addEventListener('click', closeDialog);
+    scrim.addEventListener('click', event => { if (event.target === scrim) closeDialog(); });
+    confirmBtn.addEventListener('click', () => {
+      if (stage === 'updater') {
+        stage = 'android';
+        document.getElementById('dialogTitle').textContent = flow === 'install' ? 'Instalar este aplicativo?' : 'Atualizar este aplicativo?';
+        document.getElementById('dialogText').textContent = 'Instalador do Android · Treeal Estacionamento';
+        confirmBtn.textContent = flow === 'install' ? 'Instalar' : 'Atualizar';
+        closeBtn.textContent = 'Cancelar';
+        return;
+      }
+      if (stage === 'android') {
+        stage = 'done';
+        document.querySelector('.install-mark').style.display = 'none';
+        document.querySelector('.done-mark').style.display = 'inline';
+        document.getElementById('dialogTitle').textContent = flow === 'install' ? 'Instalação concluída' : 'Aplicativo atualizado';
+        document.getElementById('dialogText').textContent = flow === 'install' ? 'Estacionamento está instalado neste terminal.' : 'Estacionamento está atualizado para a versão 1.1.0.';
+        confirmBtn.textContent = 'Concluir';
+        closeBtn.style.display = 'none';
+        return;
+      }
+      if (flow === 'install') {
+        installBtn.textContent = 'Instalado neste terminal';
+        installBtn.disabled = true;
+        installBtn.style.opacity = '.65';
+        updateBtn.hidden = false;
+        document.getElementById('detailStatus').textContent = 'Instalado · versão 1.0.0';
+      } else {
+        document.getElementById('detailStatus').textContent = 'Instalado · versão 1.1.0';
+        updateBtn.textContent = 'Atualizado';
+        updateBtn.disabled = true;
+      }
+      closeDialog();
+    });
+    document.addEventListener('keydown', event => { if (event.key === 'Escape' && scrim.classList.contains('open')) closeDialog(); });
+  </script>
+</body>
+</html>

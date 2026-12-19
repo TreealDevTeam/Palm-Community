@@ -1,0 +1,46 @@
+plugins {
+    id 'com.android.application'
+}
+
+def treealStoreFile = System.getenv('TREEAL_RELEASE_STORE_FILE')
+def treealStorePassword = System.getenv('TREEAL_RELEASE_STORE_PASSWORD') ?: ''
+def treealKeyAlias = System.getenv('TREEAL_RELEASE_KEY_ALIAS') ?: 'treeal-release'
+def treealKeyPassword = System.getenv('TREEAL_RELEASE_KEY_PASSWORD') ?: ''
+
+android {
+    namespace 'com.treeal.updater'
+    compileSdk 35
+
+    defaultConfig {
+        applicationId 'com.treeal.updater'
+        minSdk 26
+        targetSdk 34
+        versionCode 1
+        versionName '1.0.0'
+    }
+
+    signingConfigs {
+        treealRelease {
+            storeFile rootProject.file(treealStoreFile ?: 'treeal-release.jks')
+            storePassword treealStorePassword
+            keyAlias treealKeyAlias
+            keyPassword treealKeyPassword
+        }
+    }
+
+    buildTypes {
+        release {
+            signingConfig signingConfigs.treealRelease
+            minifyEnabled false
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+dependencies {
+    implementation 'androidx.core:core:1.13.1'
+}

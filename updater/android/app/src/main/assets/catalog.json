@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "apps": [
+    {
+      "id": "estacionamento",
+      "name": "Estacionamento",
+      "description": "Jornada de operação de estacionamento para terminais Treeal.",
+      "packageName": "com.treeal.treeal_palm_estacionamento",
+      "latestVersion": "1.0.0",
+      "versionCode": 1,
+      "apkUrl": "https://github.com/TreealDevTeam/Palm-Community/releases/download/estacionamento-v1.0.0/app-release.apk",
+      "sha256": "0860d705b0595b45ba21502b18164e9298a9589f585a1be3190f02f6e4d89f91",
+      "sizeBytes": 58211283,
+      "releaseNotes": "Versão inicial da jornada de estacionamento."
+    }
+  ]
+}
