@@ -617,7 +617,8 @@ public final class MainActivity extends Activity {
         ImageView image = new ImageView(this);
         image.setImageResource(iconResource(release.iconKey));
         image.setScaleType(ImageView.ScaleType.FIT_CENTER);
-        FrameLayout.LayoutParams imageParams = new FrameLayout.LayoutParams(dp(31), dp(31), Gravity.CENTER);
+        int iconSize = "parking".equals(release.iconKey) ? 40 : 34;
+        FrameLayout.LayoutParams imageParams = new FrameLayout.LayoutParams(dp(iconSize), dp(iconSize), Gravity.CENTER);
         tile.addView(image, imageParams);
         tile.setContentDescription(release.name);
         return tile;
@@ -636,7 +637,7 @@ public final class MainActivity extends Activity {
 
     private int iconBackground(String iconKey) {
         switch (iconKey) {
-            case "parking": return Color.rgb(247, 245, 212);
+            case "parking": return BRAND;
             case "turnstile": return Color.rgb(233, 234, 220);
             case "mobile": return Color.rgb(233, 240, 250);
             case "smartpos": return Color.rgb(239, 238, 242);
