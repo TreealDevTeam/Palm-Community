@@ -1,6 +1,6 @@
 # Treeal · Palm
 
-Exemplos de integração Android com o Treeal Palm POS SDK 1.1.0 para identificar pessoas pela palma, cadastrar biometrias e ler QR Codes em terminais compatíveis.
+SDKs Android, exemplos com código-fonte e jornadas de demonstração da biometria de palma da Treeal. Para navegar pelo projeto, comece pelo [SDK e histórico de versões](sdk/README.md), pelos [exemplos de integração](#escolha-uma-integração) ou pelas [jornadas](#jornadas).
 
 > **Atenção:** esta coleção inclui o SDK binário AAR. Antes de distribuir os arquivos ou usar em produção, confirme que sua organização tem autorização para compartilhar o SDK e obtenha credenciais de homologação com a Treeal.
 
@@ -12,6 +12,7 @@ Exemplos de integração Android com o Treeal Palm POS SDK 1.1.0 para identifica
 - [Jornadas](#jornadas)
 - [Requisitos e credenciais](#requisitos-e-credenciais)
 - [Validação](#validação)
+- [Fórum da comunidade](#fórum-da-comunidade)
 - [Versões e licença](#versões-e-licença)
 
 ## Escolha uma integração
@@ -28,6 +29,8 @@ O exemplo Java é a referência para o uso direto do SDK. Os demais exemplos dem
 ## SDKs e documentação
 
 O Palm POS SDK e o Palm Mobile SDK são produtos distintos. Os AARs são bibliotecas fechadas fornecidas pela Treeal. A coleção inclui os pacotes e suas documentações.
+
+O [índice dos SDKs](sdk/README.md) reúne os pacotes, os guias em PDF e os históricos de versão.
 
 - [Palm POS 1.3.0, guia e erros](code-samples/smartpos/sdk/1.3.0/)
 - [Histórico do Palm POS](code-samples/smartpos/sdk/CHANGELOG.md)
@@ -78,6 +81,10 @@ Configure credenciais de homologação pelo mecanismo indicado no README da plat
 ## Validação
 
 Os testes automatizados de cada projeto verificam partes do aplicativo e de seus adaptadores. A leitura biométrica e os fluxos completos dependem do equipamento, das credenciais e dos serviços disponíveis. Consulte o README individual e valide as operações em um POS de homologação antes de integrar a um produto.
+
+## Fórum da comunidade
+
+Use o [GitHub Discussions do Palm Community](https://github.com/TreealDevTeam/Palm-Community/discussions) para compartilhar dúvidas e experiências de integração. O [guia rápido em PDF](output/pdf/manual-colaborador-palm-community.pdf) indica quais links enviar ao cliente e quando envolver a equipe Treeal.
 
 ## Versões e licença
 
