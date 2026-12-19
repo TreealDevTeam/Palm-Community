@@ -28,7 +28,7 @@ Demonstração Flutter de acesso por identificação palmar, cadastro pelo termi
 
 A tela inicial inicia a identificação automaticamente. Uma palma identificada libera o acesso na interface por cinco segundos. Uma palma sem cadastro mostra acesso não permitido e permite voltar para uma nova leitura. Falhas técnicas têm tratamento próprio. A liberação é visual e não aciona hardware de catraca. Consulte [o fluxo da Catraca](docs/CATRACA.md).
 
-A versão declarada em `pubspec.yaml` é `1.0.0+1`. O app tem interface em português e inglês e usa o AAR Treeal Palm POS SDK 1.1.0 no módulo Android. O pacote Dart `palm_treeal_sdk` identifica o código deste aplicativo Flutter.
+A próxima versão declarada em `pubspec.yaml` é `1.0.1+2`. O app tem interface em português e inglês e usa o AAR Treeal Palm POS SDK 1.1.0 no módulo Android. O pacote Dart `palm_treeal_sdk` identifica o código deste aplicativo Flutter.
 
 ## Arquitetura
 
@@ -134,7 +134,7 @@ flutter test
 flutter build apk --debug -t lib/main_dev.dart
 ```
 
-O APK fica em `build/app/outputs/flutter-apk/app-debug.apk`. Acrescente `--dart-define-from-file=treeal-credentials.dev.json` ao build de homologação quando precisar do leitor. A variante release usa assinatura de debug. Os testes em [`test/`](test/) cobrem contrato, estado, validação e navegação usando um adaptador falso. Use a [matriz de validação em POS](docs/VALIDACAO_POS.md) para o hardware. O checkout não fornece workflow versionado de publicação.
+O APK fica em `build/app/outputs/flutter-apk/app-debug.apk`. Acrescente `--dart-define-from-file=treeal-credentials.dev.json` ao build de homologação quando precisar do leitor. A variante release usa a assinatura Treeal configurada por variáveis de ambiente. Consulte o [guia de assinatura e distribuição](../../../docs/ANDROID-RELEASES.md). Os testes em [`test/`](test/) cobrem contrato, estado, validação e navegação usando um adaptador falso. Use a [matriz de validação em POS](docs/VALIDACAO_POS.md) para o hardware.
 
 ## Segurança e limitações
 
