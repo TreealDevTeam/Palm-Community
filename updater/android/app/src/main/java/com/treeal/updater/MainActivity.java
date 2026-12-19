@@ -1,6 +1,5 @@
 package com.treeal.updater;
 
-import android.Manifest;
 import android.app.Activity;
 import android.app.AlertDialog;
 import android.content.Intent;
@@ -17,7 +16,7 @@ import android.provider.Settings;
 import android.view.Gravity;
 import android.view.View;
 import android.view.ViewGroup;
-import android.widget.Button;
+import android.widget.FrameLayout;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.ProgressBar;
@@ -215,10 +214,7 @@ public final class MainActivity extends Activity {
         card.setOrientation(LinearLayout.VERTICAL);
         LinearLayout row = new LinearLayout(this);
         row.setGravity(Gravity.CENTER_VERTICAL);
-        TextView icon = text("P", 22, BRAND, true);
-        icon.setGravity(Gravity.CENTER);
-        icon.setBackground(round(Color.rgb(239, 244, 233), dp(14), 0, 0));
-        row.addView(icon, new LinearLayout.LayoutParams(dp(46), dp(46)));
+        row.addView(appIcon(release), new LinearLayout.LayoutParams(dp(46), dp(46)));
         LinearLayout copy = new LinearLayout(this);
         copy.setOrientation(LinearLayout.VERTICAL);
         copy.addView(text(release.name, 15, TEXT, true));
@@ -275,10 +271,7 @@ public final class MainActivity extends Activity {
         card.setOrientation(LinearLayout.VERTICAL);
         LinearLayout row = new LinearLayout(this);
         row.setGravity(Gravity.CENTER_VERTICAL);
-        TextView icon = text("P", 22, BRAND, true);
-        icon.setGravity(Gravity.CENTER);
-        icon.setBackground(round(Color.rgb(239, 244, 233), dp(14), 0, 0));
-        row.addView(icon, new LinearLayout.LayoutParams(dp(46), dp(46)));
+        row.addView(appIcon(release), new LinearLayout.LayoutParams(dp(46), dp(46)));
         LinearLayout titleBox = new LinearLayout(this);
         titleBox.setOrientation(LinearLayout.VERTICAL);
         titleBox.addView(text(release.name, 16, TEXT, true));
@@ -549,9 +542,11 @@ public final class MainActivity extends Activity {
             String id = item.getString("id");
             String packageName = item.getString("packageName");
             if (!id.matches("[a-zA-Z0-9._-]{1,80}") || !packageName.matches("[A-Za-z0-9_]+(\\.[A-Za-z0-9_]+)+")) continue;
+            String iconKey = item.optString("iconKey", iconKeyForId(id));
+            if (!isKnownIconKey(iconKey)) iconKey = iconKeyForId(id);
             parsed.add(new AppRelease(id, item.getString("name"), item.optString("description"), packageName,
                     item.optString("latestVersion"), item.optLong("versionCode"), item.optString("apkUrl"),
-                    item.optString("sha256"), item.optLong("sizeBytes"), item.optString("releaseNotes")));
+                    item.optString("sha256"), item.optLong("sizeBytes"), item.optString("releaseNotes"), iconKey));
         }
         return parsed;
     }
@@ -614,6 +609,55 @@ public final class MainActivity extends Activity {
         params.bottomMargin = dp(12);
         row.setLayoutParams(params);
         return row;
+    }
+
+    private View appIcon(AppRelease release) {
+        FrameLayout tile = new FrameLayout(this);
+        tile.setBackground(round(iconBackground(release.iconKey), dp(14), 0, 0));
+        ImageView image = new ImageView(this);
+        image.setImageResource(iconResource(release.iconKey));
+        image.setScaleType(ImageView.ScaleType.FIT_CENTER);
+        FrameLayout.LayoutParams imageParams = new FrameLayout.LayoutParams(dp(31), dp(31), Gravity.CENTER);
+        tile.addView(image, imageParams);
+        tile.setContentDescription(release.name);
+        return tile;
+    }
+
+    private int iconResource(String iconKey) {
+        switch (iconKey) {
+            case "parking": return R.drawable.ic_app_parking;
+            case "turnstile": return R.drawable.ic_app_turnstile;
+            case "mobile": return R.drawable.ic_app_mobile;
+            case "smartpos": return R.drawable.ic_app_smartpos;
+            case "sus": return R.drawable.ic_app_sus;
+            default: return R.drawable.treeal_icon;
+        }
+    }
+
+    private int iconBackground(String iconKey) {
+        switch (iconKey) {
+            case "parking": return Color.rgb(247, 245, 212);
+            case "turnstile": return Color.rgb(233, 234, 220);
+            case "mobile": return Color.rgb(233, 240, 250);
+            case "smartpos": return Color.rgb(239, 238, 242);
+            case "sus": return Color.rgb(228, 241, 231);
+            default: return Color.rgb(239, 244, 233);
+        }
+    }
+
+    private static boolean isKnownIconKey(String iconKey) {
+        return "parking".equals(iconKey) || "turnstile".equals(iconKey) || "mobile".equals(iconKey)
+                || "smartpos".equals(iconKey) || "sus".equals(iconKey);
+    }
+
+    private static String iconKeyForId(String id) {
+        String value = id.toLowerCase(Locale.ROOT);
+        if (value.contains("estacionamento") || value.contains("parking")) return "parking";
+        if (value.contains("catraca") || value.contains("turnstile")) return "turnstile";
+        if (value.contains("mobile") || value.contains("celular")) return "mobile";
+        if (value.contains("smartpos") || value.contains("smart-pos") || value.equals("pos")) return "smartpos";
+        if (value.contains("sus") || value.contains("saude") || value.contains("saúde")) return "sus";
+        return "generic";
     }
 
     private LinearLayout card() {
@@ -703,10 +747,10 @@ public final class MainActivity extends Activity {
     }
 
     private static final class AppRelease {
-        final String id, name, description, packageName, latestVersion, apkUrl, sha256, releaseNotes;
+        final String id, name, description, packageName, latestVersion, apkUrl, sha256, releaseNotes, iconKey;
         final long versionCode, sizeBytes;
         AppRelease(String id, String name, String description, String packageName, String latestVersion,
-                   long versionCode, String apkUrl, String sha256, long sizeBytes, String releaseNotes) {
+                   long versionCode, String apkUrl, String sha256, long sizeBytes, String releaseNotes, String iconKey) {
             this.id = id;
             this.name = name;
             this.description = description;
@@ -717,6 +761,7 @@ public final class MainActivity extends Activity {
             this.sha256 = sha256;
             this.sizeBytes = sizeBytes;
             this.releaseNotes = releaseNotes;
+            this.iconKey = iconKey;
         }
     }
 }

@@ -4,6 +4,7 @@
     {
       "id": "estacionamento",
       "name": "Estacionamento",
+      "iconKey": "parking",
       "description": "Jornada de operação de estacionamento para terminais Treeal.",
       "packageName": "com.treeal.treeal_palm_estacionamento",
       "latestVersion": "1.0.0",

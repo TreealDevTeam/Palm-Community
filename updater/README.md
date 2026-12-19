@@ -12,6 +12,7 @@ Cada entrada tem estes campos:
 | --- | --- |
 | `id` | Identificador estável da jornada |
 | `name` e `description` | Texto mostrado no Updater |
+| `iconKey` | Ícone vetorial próprio: `parking`, `turnstile`, `mobile`, `smartpos` ou `sus` |
 | `packageName` | Identificador Android do aplicativo |
 | `latestVersion` e `versionCode` | Versão oferecida e comparação com a instalada |
 | `apkUrl` | URL HTTPS do APK publicado em um GitHub Release |
