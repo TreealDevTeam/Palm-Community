@@ -209,6 +209,99 @@ class _ParkingScreenState extends State<_ParkingScreen>
     _confirmationTime = timer.elapsed;
   }
 
+  Future<void> _showDiagnostics() async {
+    if (_busy) return;
+    final moduleInfo = _reader.getModuleInfo();
+    await showDialog<void>(
+      context: context,
+      builder: (dialogContext) => AlertDialog(
+        title: const Text('Diagnóstico do leitor'),
+        content: FutureBuilder<Map<String, Object?>>(
+          future: moduleInfo,
+          builder: (context, snapshot) {
+            if (snapshot.connectionState != ConnectionState.done) {
+              return const SizedBox(
+                height: 80,
+                child: Center(child: CircularProgressIndicator()),
+              );
+            }
+            if (snapshot.hasError) {
+              final error = snapshot.error;
+              final details = error is PlatformException &&
+                      error.details is Map
+                  ? error.details as Map
+                  : const <Object?, Object?>{};
+              return _diagnosticDetails([
+                (
+                  'Credenciais',
+                  _reader.isConfigured ? 'Configuradas' : 'Ausentes',
+                ),
+                (
+                  'Resultado',
+                  error is PlatformException
+                      ? error.code
+                      : error.runtimeType.toString(),
+                ),
+                if (details['errorCode'] != null)
+                  ('Código SDK', '${details['errorCode']}'),
+                if (details['vendorCode'] != null)
+                  ('Código do módulo', '${details['vendorCode']}'),
+                if (details['httpStatusCode'] != null)
+                  ('HTTP', '${details['httpStatusCode']}'),
+                if (details['nativeError'] != null)
+                  ('Erro Android', '${details['nativeError']}'),
+              ]);
+            }
+            final info = snapshot.data!;
+            return _diagnosticDetails([
+              (
+                'Credenciais',
+                _reader.isConfigured ? 'Configuradas' : 'Ausentes',
+              ),
+              (
+                'Série do módulo',
+                '${info['serialNumber'] ?? 'Indisponível'}',
+              ),
+              (
+                'Versão ROM',
+                '${info['deviceRomVersion'] ?? 'Indisponível'}',
+              ),
+              (
+                'Versão do módulo',
+                '${info['moduleAppVersion'] ?? 'Indisponível'}',
+              ),
+              (
+                'Versão do Palm SDK',
+                '${info['sdkVersion'] ?? 'Indisponível'}',
+              ),
+            ]);
+          },
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(dialogContext),
+            child: const Text('Fechar'),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _diagnosticDetails(List<(String, String)> entries) =>
+      SingleChildScrollView(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            for (final (label, value) in entries)
+              Padding(
+                padding: const EdgeInsets.only(bottom: 12),
+                child: Text('$label: $value'),
+              ),
+          ],
+        ),
+      );
+
   void _restart() {
     _name.clear();
     _plate.clear();
@@ -346,7 +439,16 @@ class _ParkingScreenState extends State<_ParkingScreen>
   }
 
   List<Widget> _identify() => [
-    _heading('Acesso ao estacionamento'),
+    Row(
+      children: [
+        Expanded(child: _heading('Acesso ao estacionamento')),
+        IconButton(
+          onPressed: _showDiagnostics,
+          tooltip: 'Diagnóstico do leitor',
+          icon: const Icon(Icons.settings_outlined),
+        ),
+      ],
+    ),
     _intro(
       'Use sua palma para se identificar e confirmar a entrada do veículo.',
     ),

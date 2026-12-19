@@ -9,6 +9,18 @@ class PalmReader {
   static const _key = String.fromEnvironment('TREEAL_API_KEY');
   static const _secret = String.fromEnvironment('TREEAL_API_SECRET');
 
+  bool get isConfigured =>
+      _key.trim().isNotEmpty && _secret.trim().isNotEmpty;
+
+  Future<Map<String, Object?>> getModuleInfo() async {
+    final data = await _channel.invokeMapMethod<String, Object?>(
+      'getModuleInfo',
+      {'apiKey': _key, 'apiSecret': _secret},
+    );
+    if (data == null) throw PlatformException(code: 'INVALID_RESPONSE');
+    return data;
+  }
+
   Future<PalmIdentity?> identify() async {
     try {
       return await _readIdentity('readPalm', const {'identified'});

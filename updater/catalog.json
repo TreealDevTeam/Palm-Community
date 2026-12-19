@@ -7,12 +7,12 @@
       "iconKey": "parking",
       "description": "Jornada de opera\u00e7\u00e3o de estacionamento para terminais Treeal.",
       "packageName": "com.treeal.treeal_palm_estacionamento",
-      "latestVersion": "1.0.2",
-      "versionCode": 3,
-      "apkUrl": "https://github.com/TreealDevTeam/Palm-Community/releases/download/estacionamento-v1.0.2/app-release.apk",
-      "sha256": "3d5f030e99a3f9d75a448b2ffa0c130419ecc1814aa773a6b8c4ad37f936bcb7",
-      "sizeBytes": 58211483,
-      "releaseNotes": "Oculta as barras superior e inferior do sistema durante a opera\u00e7\u00e3o de estacionamento."
+      "latestVersion": "1.0.3",
+      "versionCode": 4,
+      "apkUrl": "https://github.com/TreealDevTeam/Palm-Community/releases/download/estacionamento-v1.0.3/app-release.apk",
+      "sha256": "8c2244fd588edcc6b8221b715f7ce2521842ae9b170f45a5ead79cef239f8097",
+      "sizeBytes": 58539547,
+      "releaseNotes": "Adiciona o diagn\u00f3stico do leitor nas configura\u00e7\u00f5es."
     },
     {
       "id": "catraca",
