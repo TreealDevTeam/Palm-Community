@@ -631,6 +631,7 @@ public final class MainActivity extends Activity {
             case "mobile": return R.drawable.ic_app_mobile;
             case "smartpos": return R.drawable.ic_app_smartpos;
             case "sus": return R.drawable.ic_app_sus;
+            case "updater": return R.drawable.ic_updater_foreground;
             default: return R.drawable.treeal_icon;
         }
     }
@@ -642,17 +643,19 @@ public final class MainActivity extends Activity {
             case "mobile": return Color.rgb(233, 240, 250);
             case "smartpos": return Color.rgb(239, 238, 242);
             case "sus": return Color.rgb(228, 241, 231);
+            case "updater": return Color.rgb(233, 244, 233);
             default: return Color.rgb(239, 244, 233);
         }
     }
 
     private static boolean isKnownIconKey(String iconKey) {
         return "parking".equals(iconKey) || "turnstile".equals(iconKey) || "mobile".equals(iconKey)
-                || "smartpos".equals(iconKey) || "sus".equals(iconKey);
+                || "smartpos".equals(iconKey) || "sus".equals(iconKey) || "updater".equals(iconKey);
     }
 
     private static String iconKeyForId(String id) {
         String value = id.toLowerCase(Locale.ROOT);
+        if (value.contains("updater")) return "updater";
         if (value.contains("estacionamento") || value.contains("parking")) return "parking";
         if (value.contains("catraca") || value.contains("turnstile")) return "turnstile";
         if (value.contains("mobile") || value.contains("celular")) return "mobile";
