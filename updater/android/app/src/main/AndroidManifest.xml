@@ -6,6 +6,7 @@
     <queries>
         <package android:name="com.treeal.treeal_palm_estacionamento" />
         <package android:name="com.treeal.palm_catraca_sdk" />
+        <package android:name="com.treeal.palm_treeal_sdk" />
     </queries>
 
     <application

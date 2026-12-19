@@ -26,6 +26,19 @@
       "sha256": "b3716ec8c1f5d51834ffdc32cc69a688d1fc4d5a864afffffb7a6c2f3d927dfa",
       "sizeBytes": 61573300,
       "releaseNotes": "Atualiza a configura\u00e7\u00e3o do leitor Palm."
+    },
+    {
+      "id": "sus",
+      "name": "Atendimento SUS",
+      "iconKey": "sus",
+      "description": "Jornada de atendimento SUS com identifica\u00e7\u00e3o palmar.",
+      "packageName": "com.treeal.palm_treeal_sdk",
+      "latestVersion": "1.0.0",
+      "versionCode": 1,
+      "apkUrl": "https://github.com/TreealDevTeam/Palm-Community/releases/download/sus-v1.0.0/app-release.apk",
+      "sha256": "78c9169badea7a292aacb5dfb515c9ce5af004ee6f7c873e7ebcced72c0d48b1",
+      "sizeBytes": 62456309,
+      "releaseNotes": "Primeira vers\u00e3o do Atendimento SUS no Treeal Updater."
     }
   ]
 }

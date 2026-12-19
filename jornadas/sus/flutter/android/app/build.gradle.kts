@@ -4,10 +4,24 @@ plugins {
     id("dev.flutter.flutter-gradle-plugin")
 }
 
+val releaseStoreFile = System.getenv("TREEAL_RELEASE_STORE_FILE")
+val releaseStorePassword = System.getenv("TREEAL_RELEASE_STORE_PASSWORD") ?: ""
+val releaseKeyAlias = System.getenv("TREEAL_RELEASE_KEY_ALIAS") ?: "treeal-release"
+val releaseKeyPassword = System.getenv("TREEAL_RELEASE_KEY_PASSWORD") ?: ""
+
 android {
     namespace = "com.treeal.palm_treeal_sdk"
     compileSdk = flutter.compileSdkVersion
     ndkVersion = flutter.ndkVersion
+
+    signingConfigs {
+        create("treealRelease") {
+            storeFile = rootProject.file(releaseStoreFile ?: "treeal-release.jks")
+            storePassword = releaseStorePassword
+            keyAlias = releaseKeyAlias
+            keyPassword = releaseKeyPassword
+        }
+    }
 
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
@@ -31,9 +45,7 @@ android {
 
     buildTypes {
         release {
-            // TODO: Add your own signing config for the release build.
-            // Signing with the debug keys for now, so `flutter run --release` works.
-            signingConfig = signingConfigs.getByName("debug")
+            signingConfig = signingConfigs.getByName("treealRelease")
         }
     }
 }
@@ -50,4 +62,5 @@ flutter {
 
 dependencies {
     implementation(files("libs/treeal-palm-pos-sdk-1.1.0.aar"))
+    implementation("com.google.code.findbugs:jsr305:3.0.2")
 }

@@ -35,8 +35,8 @@ Execute o comando na pasta indicada. Os caminhos abaixo são relativos à raiz d
 | Estacionamento · React Native | `jornadas/estacionamento/react-native/android` | `gradlew :app:assembleRelease` | `app/build/outputs/apk/release/app-release.apk` |
 | Catraca · Flutter | Raiz do repositório | `.\scripts\build-turnstile-flutter-release.ps1 -CredentialsFilePath 'CAMINHO_DO_ARQUIVO_JSON'` | `jornadas/catraca/flutter/build/app/outputs/flutter-apk/app-release.apk` |
 | Catraca · React Native | `jornadas/catraca/react-native/android` | `gradlew :app:assembleRelease` | `app/build/outputs/apk/release/app-release.apk` |
-| Atendimento SUS · Flutter | `jornadas/sus/flutter` | `flutter build apk --release -t lib/main_dev.dart --dart-define-from-file=CAMINHO_DO_ARQUIVO_JSON` | `build/app/outputs/flutter-apk/app-release.apk` |
+| Atendimento SUS · Flutter | Raiz do repositório | `.\scripts\build-sus-release.ps1 -CredentialsFilePath 'CAMINHO_DO_ARQUIVO_JSON'` | `jornadas/sus/flutter/build/app/outputs/flutter-apk/app-release.apk` |
 | SmartPOS · Android | `jornadas/smartpos/android` | `gradlew :app:assembleRelease` | `app/build/outputs/apk/release/treeal-palm-demo-v10.0.0-release.apk` |
 | Mobile · Android | `jornadas/mobile/android` | `gradlew :app:assembleRelease` | `app/build/outputs/apk/release/treeal-palm-mobile-demo-v3.0.0-release.apk` |
 
-Nos apps Flutter de Estacionamento e Catraca, os scripts pedem a senha da keystore sem exibi-la e passam o JSON local ao build sem imprimir os valores. Builds Flutter que usam `--dart-define-from-file` incorporam esses valores no APK. Nos demais comandos Gradle, use `.\gradlew.bat` no PowerShell do Windows. A configuração do Updater deve usar somente APKs aprovados para distribuição.
+Nos apps Flutter de Estacionamento, Catraca e SUS, os scripts pedem a senha da keystore sem exibi-la e passam o JSON local ao build sem imprimir os valores. Builds Flutter que usam `--dart-define-from-file` incorporam esses valores no APK. Nos demais comandos Gradle, use `.\gradlew.bat` no PowerShell do Windows. A configuração do Updater deve usar somente APKs aprovados para distribuição.
