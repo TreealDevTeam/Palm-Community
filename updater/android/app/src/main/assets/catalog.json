@@ -5,14 +5,27 @@
       "id": "estacionamento",
       "name": "Estacionamento",
       "iconKey": "parking",
-      "description": "Jornada de operação de estacionamento para terminais Treeal.",
+      "description": "Jornada de opera\u00e7\u00e3o de estacionamento para terminais Treeal.",
       "packageName": "com.treeal.treeal_palm_estacionamento",
       "latestVersion": "1.0.2",
       "versionCode": 3,
       "apkUrl": "https://github.com/TreealDevTeam/Palm-Community/releases/download/estacionamento-v1.0.2/app-release.apk",
       "sha256": "3d5f030e99a3f9d75a448b2ffa0c130419ecc1814aa773a6b8c4ad37f936bcb7",
       "sizeBytes": 58211483,
-      "releaseNotes": "Oculta as barras superior e inferior do sistema durante a operação de estacionamento."
+      "releaseNotes": "Oculta as barras superior e inferior do sistema durante a opera\u00e7\u00e3o de estacionamento."
+    },
+    {
+      "id": "catraca",
+      "name": "Catraca",
+      "iconKey": "turnstile",
+      "description": "Demonstra\u00e7\u00e3o da jornada de acesso por identifica\u00e7\u00e3o palmar.",
+      "packageName": "com.treeal.palm_catraca_sdk",
+      "latestVersion": "1.0.0",
+      "versionCode": 1,
+      "apkUrl": "https://github.com/TreealDevTeam/Palm-Community/releases/download/catraca-v1.0.0/app-release.apk",
+      "sha256": "e8d5b22f724db7eb40907bfb5e0a37dcd1efcbb8bd2b9adf2fac4ad645e64f02",
+      "sizeBytes": 61573296,
+      "releaseNotes": "Primeira vers\u00e3o release da jornada Catraca Flutter."
     }
   ]
 }
