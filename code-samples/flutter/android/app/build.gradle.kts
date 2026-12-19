@@ -31,6 +31,8 @@ android {
 
     buildTypes {
         release {
+            // Preserve classes and callback names resolved by the Palm POS JNI libraries.
+            proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
             // TODO: Add your own signing config for the release build.
             // Signing with the debug keys for now, so `flutter run --release` works.
             signingConfig = signingConfigs.getByName("debug")
@@ -50,4 +52,5 @@ flutter {
 
 dependencies {
     implementation(files("libs/treeal-palm-pos-sdk-1.1.0.aar"))
+    implementation("com.google.code.findbugs:jsr305:3.0.2")
 }

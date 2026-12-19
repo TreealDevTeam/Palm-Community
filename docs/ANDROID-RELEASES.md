@@ -1,5 +1,7 @@
 # Builds Android para o Treeal Updater
 
+Para preservar as classes nativas do leitor Palm em builds release com R8, siga o [guia de regras do Palm POS SDK](PALM-SDK-ANDROID-RELEASE.md).
+
 As jornadas Android podem ser distribuídas diretamente pelo Treeal Updater, sem publicação em uma loja. Builds de distribuição usam uma chave de assinatura controlada pela Treeal. Builds de depuração continuam disponíveis para desenvolvimento.
 
 ## Assinatura
