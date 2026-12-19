@@ -9,8 +9,9 @@
 
     <application
         android:allowBackup="false"
-        android:icon="@drawable/treeal_icon"
+        android:icon="@mipmap/ic_launcher"
         android:label="Treeal Updater"
+        android:roundIcon="@mipmap/ic_launcher_round"
         android:theme="@style/AppTheme"
         android:usesCleartextTraffic="false">
         <activity
