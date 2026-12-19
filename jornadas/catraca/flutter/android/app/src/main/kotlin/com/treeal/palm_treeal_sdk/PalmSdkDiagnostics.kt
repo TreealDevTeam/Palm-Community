@@ -2,6 +2,8 @@ package com.treeal.palm_treeal_sdk
 
 import android.content.Context
 import android.os.Build
+import com.tencent.palm.PalmManager
+import id.treeal.palm.TreealPalmSdk
 import io.flutter.plugin.common.MethodCall
 import io.flutter.plugin.common.MethodChannel
 
@@ -20,8 +22,8 @@ class PalmSdkDiagnostics(private val context: Context) : MethodChannel.MethodCal
                 info.versionCode.toLong()
             }
             result.success(mapOf(
-                "treeal" to libraryStatus("id.treeal.palm.TreealPalmSdk"),
-                "tencent" to libraryStatus("com.tencent.palm.PalmManager"),
+                "treeal" to libraryStatus(TreealPalmSdk::class.java.name),
+                "tencent" to libraryStatus(PalmManager::class.java.name),
                 "applicationVersion" to "${info.versionName}+$code",
             ))
         } catch (error: Exception) {

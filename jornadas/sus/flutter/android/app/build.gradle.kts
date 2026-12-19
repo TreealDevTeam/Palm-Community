@@ -46,6 +46,7 @@ android {
     buildTypes {
         release {
             signingConfig = signingConfigs.getByName("treealRelease")
+            proguardFiles("proguard-rules.pro")
         }
     }
 }
