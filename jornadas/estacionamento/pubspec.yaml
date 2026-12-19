@@ -1,7 +1,7 @@
 name: treeal_palm_estacionamento
 description: 'PoC de acesso ao estacionamento com identificação pela palma.'
 publish_to: none
-version: 1.0.0+1
+version: 1.0.1+2
 
 environment:
   sdk: ^3.13.4
