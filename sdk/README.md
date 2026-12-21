@@ -4,6 +4,7 @@ Encontre o pacote, o guia e o histórico da versão usada na integração. Os ex
 
 | SDK | Pacote Android | Documentação e histórico |
 | --- | --- | --- |
+| Palm POS 1.4.0 · Disponível para integração | [AAR](1.4.0/treeal-palm-pos-sdk-1.4.0.aar) | [Documentação Markdown](1.4.0/treeal-palm-pos-sdk-1.4.0-documentation.md) · [Histórico POS](CHANGELOG.md) |
 | Palm POS 1.3.0 · Demo SmartPOS | [AAR](1.3.0/treeal-palm-pos-sdk-1.3.0.aar) | [Guia em PDF](1.3.0/treeal-palm-pos-sdk-1.3.0-documentation.pdf) · [Documentação Markdown](1.3.0/treeal-palm-pos-sdk-1.3.0-documentation.md) · [Erros](1.3.0/treeal-palm-pos-sdk-1.3.0-error-list.csv) · [Histórico POS](CHANGELOG.md) |
 | Palm POS 1.2.0 | [AAR](1.2.0/treeal-palm-pos-sdk-1.2.0.aar) | [Guia em PDF](1.2.0/treeal-palm-pos-sdk-1.2.0-documentation.pdf) · [Documentação Markdown](1.2.0/treeal-palm-pos-sdk-1.2.0-documentation.md) · [Erros](1.2.0/treeal-palm-pos-sdk-1.2.0-error-list.csv) · [Histórico POS](CHANGELOG.md) |
 | Palm POS 1.1.0 · Exemplos de integração | [AAR](1.1.0/treeal-palm-pos-sdk-1.1.0.aar) | [Guia em PDF](1.1.0/treeal-palm-pos-sdk-1.1.0-documentation.pdf) · [Documentação Markdown](1.1.0/treeal-palm-pos-sdk-1.1.0-documentation.md) · [Erros](1.1.0/treeal-palm-pos-sdk-1.1.0-error-list.csv) · [Histórico POS](CHANGELOG.md) |
