@@ -1,3 +1,5 @@
+﻿param([switch]$SeparateKeyPassword)
+
 $ErrorActionPreference = 'Stop'
 
 $projectRoot = $PSScriptRoot
@@ -20,7 +22,7 @@ if (-not $env:JAVA_HOME -and (Test-Path -LiteralPath (Join-Path $androidStudioJd
 }
 
 $storeSecure = Read-Host 'Senha da keystore Treeal' -AsSecureString
-$keySecure = Read-Host 'Senha da chave treeal-release' -AsSecureString
+$keySecure = if ($SeparateKeyPassword) { Read-Host 'Senha da chave treeal-release' -AsSecureString } else { $storeSecure }
 $storePointer = [Runtime.InteropServices.Marshal]::SecureStringToBSTR($storeSecure)
 $keyPointer = [Runtime.InteropServices.Marshal]::SecureStringToBSTR($keySecure)
 

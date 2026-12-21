@@ -26,6 +26,8 @@ import android.widget.Toast;
 
 import androidx.core.content.FileProvider;
 
+import android.widget.SearchView;
+import java.text.Normalizer;
 import org.json.JSONArray;
 import org.json.JSONObject;
 
@@ -65,7 +67,12 @@ public final class MainActivity extends Activity {
     private TextView detailStatus;
     private ProgressBar progress;
     private AppRelease selected;
-    private boolean downloadInProgress;
+    private AppRelease activeInstall;
+    private boolean installerOpened;
+    private ScrollView scroll;
+    private SearchView search;
+    private int catalogOffset;
+    private String query = "";
     private boolean waitingForInstallPermission;
 
     @Override protected void onCreate(Bundle state) {
@@ -84,8 +91,9 @@ public final class MainActivity extends Activity {
         if (requestCode == UNKNOWN_SOURCES_REQUEST && waitingForInstallPermission) {
             waitingForInstallPermission = false;
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O && getPackageManager().canRequestPackageInstalls()) {
-                beginDownload(selected);
+                beginDownload(activeInstall);
             } else {
+                activeInstall = null;
                 showMessage("A permissão para instalar pelo Treeal Updater não foi habilitada.");
             }
         }
@@ -99,11 +107,24 @@ public final class MainActivity extends Activity {
 
     @Override protected void onResume() {
         super.onResume();
-        if (selected != null && downloadInProgress && !waitingForInstallPermission) {
-            downloadInProgress = false;
-            if (progress != null) progress.setVisibility(View.GONE);
-            updateInstalledStatus(selected);
-        }
+        if (installerOpened) finishInstall();
+        else if (activeInstall == null) refreshActions();
+    }
+
+    private void finishInstall() {
+        installerOpened = false;
+        activeInstall = null;
+        refreshActions();
+    }
+
+    private void refreshActions() {
+        renderCatalog();
+        if (selected != null) updateInstalledStatus(selected);
+    }
+
+    @Override public void onBackPressed() {
+        if (selected != null) showCatalog();
+        else super.onBackPressed();
     }
 
     private View buildScreen() {
@@ -122,34 +143,14 @@ public final class MainActivity extends Activity {
         logo.setImageResource(R.drawable.logo_treeal_white);
         logo.setScaleType(ImageView.ScaleType.FIT_START);
         brandRow.addView(logo, new LinearLayout.LayoutParams(dp(122), dp(34)));
-        TextView terminal = text("Terminal conectado", 10, Color.WHITE, false);
-        terminal.setGravity(Gravity.CENTER);
-        terminal.setPadding(dp(10), dp(7), dp(10), dp(7));
-        terminal.setBackground(round(Color.rgb(57, 75, 60), dp(18), 0, 0));
-        LinearLayout.LayoutParams chip = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, dp(31));
-        chip.gravity = Gravity.RIGHT | Gravity.CENTER_VERTICAL;
-        chip.leftMargin = dp(10);
-        brandRow.addView(terminal, chip);
+        TextView terminal = text("UPDATER", 13, YELLOW, true);
+        terminal.setLetterSpacing(0.12f);
+        terminal.setGravity(Gravity.END);
+        brandRow.addView(terminal, new LinearLayout.LayoutParams(0, -2, 1));
         header.addView(brandRow);
-
-        TextView eyebrow = text("TREEAL UPDATER", 10, YELLOW, true);
-        eyebrow.setLetterSpacing(0.14f);
-        LinearLayout.LayoutParams eyebrowParams = new LinearLayout.LayoutParams(-1, -2);
-        eyebrowParams.topMargin = dp(25);
-        header.addView(eyebrow, eyebrowParams);
-        TextView title = text("Seus aplicativos,\nsempre à mão.", 27, Color.WHITE, true);
-        title.setLetterSpacing(-0.035f);
-        LinearLayout.LayoutParams titleParams = new LinearLayout.LayoutParams(-1, -2);
-        titleParams.topMargin = dp(7);
-        header.addView(title, titleParams);
-        TextView subtitle = text("Instale ou atualize os aplicativos deste terminal em um só lugar.", 13, Color.rgb(237, 241, 237), false);
-        subtitle.setLineSpacing(dp(3), 1f);
-        LinearLayout.LayoutParams subtitleParams = new LinearLayout.LayoutParams(-1, -2);
-        subtitleParams.topMargin = dp(8);
-        header.addView(subtitle, subtitleParams);
         root.addView(header);
 
-        ScrollView scroll = new ScrollView(this);
+        scroll = new ScrollView(this);
         scroll.setFillViewport(true);
         LinearLayout content = new LinearLayout(this);
         content.setOrientation(LinearLayout.VERTICAL);
@@ -158,7 +159,30 @@ public final class MainActivity extends Activity {
 
         catalogScreen = new LinearLayout(this);
         catalogScreen.setOrientation(LinearLayout.VERTICAL);
-        catalogContent = catalogScreen;
+        catalogScreen.setFocusableInTouchMode(true);
+        catalogScreen.addView(sectionHeader("Aplicativos", "Catálogo da Treeal"));
+        search = new SearchView(this);
+        search.setIconifiedByDefault(false);
+        search.setQueryHint("Buscar aplicativos");
+        search.setBackground(round(Color.WHITE, dp(16), BORDER, dp(1)));
+        search.setMinimumHeight(dp(52));
+        search.setOnQueryTextListener(new SearchView.OnQueryTextListener() {
+            @Override public boolean onQueryTextSubmit(String value) {
+                search.clearFocus();
+                return true;
+            }
+
+            @Override public boolean onQueryTextChange(String value) {
+                query = normalize(value);
+                renderCatalog();
+                scroll.scrollTo(0, 0);
+                return true;
+            }
+        });
+        catalogScreen.addView(search, new LinearLayout.LayoutParams(-1, -2));
+        catalogContent = new LinearLayout(this);
+        catalogContent.setOrientation(LinearLayout.VERTICAL);
+        catalogScreen.addView(catalogContent);
         detailScreen = new LinearLayout(this);
         detailScreen.setOrientation(LinearLayout.VERTICAL);
         detailScreen.setVisibility(View.GONE);
@@ -176,7 +200,7 @@ public final class MainActivity extends Activity {
 
     private void renderCatalog() {
         catalogContent.removeAllViews();
-        catalogContent.addView(sectionHeader("Aplicativos", "Catálogo da Treeal"));
+
         if (releases.isEmpty()) {
             TextView empty = text("Não foi possível carregar o catálogo. Verifique a conexão e tente novamente.", 13, MUTED, false);
             empty.setPadding(dp(4), dp(18), dp(4), dp(18));
@@ -186,27 +210,22 @@ public final class MainActivity extends Activity {
             catalogContent.addView(retry);
             return;
         }
-        for (AppRelease release : releases) catalogContent.addView(appCard(release));
-        LinearLayout coming = horizontalCard();
-        TextView plus = text("＋", 22, BRAND, true);
-        plus.setGravity(Gravity.CENTER);
-        plus.setBackground(round(Color.rgb(239, 238, 242), dp(11), 0, 0));
-        coming.addView(plus, new LinearLayout.LayoutParams(dp(36), dp(36)));
-        LinearLayout comingCopy = new LinearLayout(this);
-        comingCopy.setOrientation(LinearLayout.VERTICAL);
-        comingCopy.addView(text("Mais jornadas em breve", 12, TEXT, true));
-        TextView comingDescription = text("Novos aplicativos aparecerão aqui.", 10, MUTED, false);
-        LinearLayout.LayoutParams copyDesc = new LinearLayout.LayoutParams(-1, -2);
-        copyDesc.topMargin = dp(4);
-        comingCopy.addView(comingDescription, copyDesc);
-        LinearLayout.LayoutParams comingCopyParams = new LinearLayout.LayoutParams(0, -2, 1);
-        comingCopyParams.leftMargin = dp(11);
-        coming.addView(comingCopy, comingCopyParams);
-        TextView soon = text("EM BREVE", 9, MUTED, true);
-        coming.addView(soon);
-        LinearLayout.LayoutParams comingParams = new LinearLayout.LayoutParams(-1, -2);
-        comingParams.topMargin = dp(13);
-        catalogContent.addView(coming, comingParams);
+        for (AppRelease release : releases) {
+            if (!query.isEmpty() && !normalize(release.name + " " + release.description).contains(query)) continue;
+            LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(-1, -2);
+            params.topMargin = dp(12);
+            catalogContent.addView(appCard(release), params);
+        }
+        if (catalogContent.getChildCount() == 0) {
+            TextView empty = text("Nenhum aplicativo encontrado. Tente outro nome.", 15, MUTED, false);
+            empty.setPadding(dp(4), dp(20), dp(4), dp(20));
+            catalogContent.addView(empty);
+        }
+    }
+
+    private static String normalize(String value) {
+        return Normalizer.normalize(value.trim().toLowerCase(Locale.ROOT), Normalizer.Form.NFD)
+                .replaceAll("\\p{M}+", "");
     }
 
     private View appCard(AppRelease release) {
@@ -218,54 +237,44 @@ public final class MainActivity extends Activity {
         LinearLayout copy = new LinearLayout(this);
         copy.setOrientation(LinearLayout.VERTICAL);
         copy.addView(text(release.name, 15, TEXT, true));
-        TextView description = text("Jornada Treeal", 11, MUTED, false);
+        String size = release.sizeBytes > 0 ? "  ·  " + formatSize(release.sizeBytes) : "";
+        TextView description = text("Versão " + release.latestVersion + size, 13, MUTED, false);
         LinearLayout.LayoutParams desc = new LinearLayout.LayoutParams(-1, -2);
         desc.topMargin = dp(4);
         copy.addView(description, desc);
         LinearLayout.LayoutParams copyParams = new LinearLayout.LayoutParams(0, -2, 1);
         copyParams.leftMargin = dp(12);
         row.addView(copy, copyParams);
-        TextView state = text(releaseAvailable(release) ? "Disponível" : "Em preparação", 9, MUTED, false);
-        state.setPadding(dp(8), dp(6), dp(8), dp(6));
-        state.setBackground(round(Color.rgb(239, 242, 238), dp(16), 0, 0));
-        row.addView(state);
         card.addView(row);
-
-        TextView descriptionText = text(release.description, 12, MUTED, false);
-        descriptionText.setLineSpacing(dp(2), 1f);
-        LinearLayout.LayoutParams body = new LinearLayout.LayoutParams(-1, -2);
-        body.topMargin = dp(14);
-        card.addView(descriptionText, body);
-
-        LinearLayout stats = new LinearLayout(this);
-        stats.setOrientation(LinearLayout.HORIZONTAL);
-        stats.setPadding(0, dp(12), 0, dp(13));
-        LinearLayout.LayoutParams statsParams = new LinearLayout.LayoutParams(-1, -2);
-        statsParams.topMargin = dp(12);
-        View statsDivider = divider();
-        LinearLayout.LayoutParams statsDividerParams = new LinearLayout.LayoutParams(-1, dp(1));
-        statsDividerParams.topMargin = dp(12);
-        card.addView(statsDivider, statsDividerParams);
-        addStat(stats, "VERSÃO", release.latestVersion, 1f);
-        addStat(stats, "TAMANHO", release.sizeBytes > 0 ? formatSize(release.sizeBytes) : "—", 1f);
-        addStat(stats, "PACOTE", "Android", 1f);
-        card.addView(stats, statsParams);
-
-        TextView details = actionButton("Ver detalhes", true);
+        LinearLayout actions = new LinearLayout(this);
+        actions.setPadding(0, dp(14), 0, 0);
+        TextView details = secondaryButton("Ver detalhes");
         details.setOnClickListener(v -> showDetails(release));
-        card.addView(details);
+        actions.addView(details, new LinearLayout.LayoutParams(0, -1, 1));
+        TextView install = actionButton("", true);
+        configureInstall(install, release);
+        LinearLayout.LayoutParams primary = new LinearLayout.LayoutParams(0, -2, 1);
+        primary.leftMargin = dp(8);
+        actions.addView(install, primary);
+        card.addView(actions);
         return card;
     }
 
     private void showDetails(AppRelease release) {
+        if (selected == null) catalogOffset = scroll.getScrollY();
+        search.clearFocus();
         selected = release;
+        scroll.scrollTo(0, 0);
         catalogScreen.setVisibility(View.GONE);
         detailScreen.setVisibility(View.VISIBLE);
         detailContent.removeAllViews();
-        TextView back = text("‹   Voltar aos aplicativos", 12, BRAND, true);
-        back.setPadding(dp(2), dp(7), dp(2), dp(13));
+        TextView back = secondaryButton("←  Voltar aos aplicativos");
+        back.setTextSize(17);
+        back.setMinHeight(dp(56));
         back.setOnClickListener(v -> showCatalog());
-        detailContent.addView(back);
+        LinearLayout.LayoutParams backParams = new LinearLayout.LayoutParams(-1, -2);
+        backParams.bottomMargin = dp(14);
+        detailContent.addView(back, backParams);
 
         LinearLayout card = card();
         card.setOrientation(LinearLayout.VERTICAL);
@@ -314,9 +323,8 @@ public final class MainActivity extends Activity {
         notesParams.topMargin = dp(4);
         card.addView(notes, notesParams);
 
-        installButton = actionButton(buttonLabel(release), releaseAvailable(release));
-        installButton.setOnClickListener(v -> confirmInstall(release));
-        LinearLayout.LayoutParams installParams = new LinearLayout.LayoutParams(-1, dp(48));
+        installButton = actionButton("", true);
+        LinearLayout.LayoutParams installParams = new LinearLayout.LayoutParams(-1, -2);
         installParams.topMargin = dp(14);
         card.addView(installButton, installParams);
         TextView hint = text(releaseAvailable(release)
@@ -337,9 +345,11 @@ public final class MainActivity extends Activity {
     }
 
     private void showCatalog() {
+        selected = null;
         detailScreen.setVisibility(View.GONE);
         catalogScreen.setVisibility(View.VISIBLE);
         renderCatalog();
+        scroll.post(() -> scroll.scrollTo(0, catalogOffset));
     }
 
     private void confirmInstall(AppRelease release) {
@@ -351,10 +361,11 @@ public final class MainActivity extends Activity {
             showMessage("Este aplicativo já está na versão mais recente.");
             return;
         }
+        search.clearFocus();
         String action = isInstalled(release) ? "atualizar" : "instalar";
         new AlertDialog.Builder(this)
                 .setTitle(capitalize(action) + " " + release.name + "?")
-                .setMessage("O instalador do Android será aberto para você revisar e confirmar a " + action + " do aplicativo.")
+                .setMessage("O Android pedirá sua confirmação para instalar o aplicativo.")
                 .setNegativeButton("Agora não", (d, w) -> d.dismiss())
                 .setPositiveButton("Continuar", (d, w) -> checkInstallPermission(release))
                 .show();
@@ -363,13 +374,14 @@ public final class MainActivity extends Activity {
     private void checkInstallPermission(AppRelease release) {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O && !getPackageManager().canRequestPackageInstalls()) {
             waitingForInstallPermission = true;
-            selected = release;
+            activeInstall = release;
             Intent settings = new Intent(Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES,
                     Uri.parse("package:" + getPackageName()));
             try {
                 startActivityForResult(settings, UNKNOWN_SOURCES_REQUEST);
             } catch (Exception error) {
                 waitingForInstallPermission = false;
+                activeInstall = null;
                 showMessage("Abra as configurações do Android e permita instalações pelo Treeal Updater.");
             }
             return;
@@ -378,14 +390,9 @@ public final class MainActivity extends Activity {
     }
 
     private void beginDownload(AppRelease release) {
-        if (release == null || downloadInProgress) return;
-        downloadInProgress = true;
-        selected = release;
-        installButton.setEnabled(false);
-        installButton.setText("Baixando aplicativo…");
-        installButton.setTextColor(BRAND);
-        installButton.setBackground(round(YELLOW, dp(13), 0, 0));
-        progress.setVisibility(View.VISIBLE);
+        if (release == null || (activeInstall != null && activeInstall != release)) return;
+        activeInstall = release;
+        refreshActions();
         io.execute(() -> {
             File apk = null;
             try {
@@ -396,10 +403,7 @@ public final class MainActivity extends Activity {
                 if (apk != null) //noinspection ResultOfMethodCallIgnored
                     apk.delete();
                 main.post(() -> {
-                    downloadInProgress = false;
-                    installButton.setEnabled(true);
-                    installButton.setText(buttonLabel(release));
-                    progress.setVisibility(View.GONE);
+                    finishInstall();
                     showError("Não foi possível preparar a instalação", error.getMessage());
                 });
             }
@@ -469,13 +473,11 @@ public final class MainActivity extends Activity {
             intent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
             intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
             startActivity(intent);
-            installButton.setText("Aguardando confirmação do Android");
+            installerOpened = true;
+            refreshActions();
             showMessage("Confirme a instalação na janela do Android.");
         } catch (Exception error) {
-            downloadInProgress = false;
-            installButton.setEnabled(true);
-            installButton.setText(buttonLabel(release));
-            progress.setVisibility(View.GONE);
+            finishInstall();
             showError("O instalador do Android não abriu", error.getMessage());
         }
     }
@@ -558,10 +560,8 @@ public final class MainActivity extends Activity {
             detailStatus.setPadding(dp(8), dp(6), dp(8), dp(6));
             detailStatus.setBackground(round(Color.rgb(239, 242, 238), dp(16), 0, 0));
         }
-        if (installButton != null && !downloadInProgress) {
-            installButton.setText(buttonLabel(release));
-            installButton.setEnabled(releaseAvailable(release) && !isInstalledAndCurrent(release));
-        }
+        configureInstall(installButton, release);
+        progress.setVisibility(isActive(release) ? View.VISIBLE : View.GONE);
     }
 
     private boolean isInstalled(AppRelease release) {
@@ -588,10 +588,25 @@ public final class MainActivity extends Activity {
                 && release.apkUrl.startsWith("https://") && release.sha256.matches("(?i)[0-9a-f]{64}");
     }
 
-    private String buttonLabel(AppRelease release) {
-        if (!releaseAvailable(release)) return "Em preparação";
-        if (isInstalledAndCurrent(release)) return "Já está atualizado";
-        return isInstalled(release) ? "Atualizar aplicativo" : "Instalar aplicativo";
+    private boolean isActive(AppRelease release) {
+        return activeInstall != null && activeInstall.id.equals(release.id);
+    }
+
+    private void configureInstall(TextView button, AppRelease release) {
+        long installed = installedVersionCode(release);
+        boolean available = releaseAvailable(release);
+        boolean current = installed > 0 && installed >= release.versionCode;
+        boolean enabled = activeInstall == null && available && !current;
+        String label = installed > 0 ? "Atualizar" : "Instalar";
+        if (!available) label = "Em breve";
+        else if (current) label = "Atualizado";
+        if (isActive(release)) label = installerOpened ? "Aguardando…" : "Baixando…";
+        button.setText(label);
+        button.setTextSize(15);
+        button.setTextColor(enabled ? BRAND : MUTED);
+        button.setBackground(round(enabled ? YELLOW : CLOUD, dp(13), 0, 0));
+        button.setOnClickListener(v -> confirmInstall(release));
+        button.setEnabled(enabled);
     }
 
     private AppRelease findById(String id) {
@@ -671,13 +686,12 @@ public final class MainActivity extends Activity {
         return card;
     }
 
-    private LinearLayout horizontalCard() {
-        LinearLayout card = card();
-        card.setOrientation(LinearLayout.HORIZONTAL);
-        card.setGravity(Gravity.CENTER_VERTICAL);
-        card.setPadding(dp(13), dp(12), dp(13), dp(12));
-        card.setBackground(round(CLOUD, dp(15), BORDER, dp(1)));
-        return card;
+    private TextView secondaryButton(String label) {
+        TextView button = actionButton(label, true);
+        button.setTextSize(14);
+        button.setPadding(dp(6), dp(12), dp(6), dp(12));
+        button.setBackground(round(Color.WHITE, dp(13), BRAND_LIGHT, dp(1)));
+        return button;
     }
 
     private TextView actionButton(String label, boolean enabled) {

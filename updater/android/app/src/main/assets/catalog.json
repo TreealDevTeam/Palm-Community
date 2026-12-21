@@ -29,16 +29,16 @@
     },
     {
       "id": "sus",
-      "name": "Atendimento SUS",
+      "name": "Treeal Sus",
       "iconKey": "sus",
       "description": "Jornada de atendimento SUS com identifica\u00e7\u00e3o palmar.",
       "packageName": "com.treeal.palm_treeal_sdk",
-      "latestVersion": "1.0.2",
-      "versionCode": 3,
-      "apkUrl": "https://github.com/TreealDevTeam/Palm-Community/releases/download/sus-v1.0.2/app-release.apk",
-      "sha256": "2e5303d0629ea767b93c838fdd1bc600a0f6728db9ee0ccf3e193ce26079200a",
-      "sizeBytes": 62484605,
-      "releaseNotes": "Novo \u00edcone do SUS, nome em destaque e transi\u00e7\u00e3o suave ap\u00f3s o reconhecimento da palma."
+      "latestVersion": "1.0.3",
+      "versionCode": 4,
+      "apkUrl": "https://github.com/TreealDevTeam/Palm-Community/releases/download/sus-v1.0.3/app-release.apk",
+      "sha256": "eff280acc42bee5d1f6da1eb0076e4c0645877f53a882b7b6993ee29e7ed9a0a",
+      "sizeBytes": 62484613,
+      "releaseNotes": "O aplicativo agora aparece como Treeal Sus no terminal."
     },
     {
       "id": "treeal-updater",
@@ -46,12 +46,12 @@
       "iconKey": "updater",
       "description": "Instala e atualiza os aplicativos deste terminal Treeal.",
       "packageName": "com.treeal.treeal_updater",
-      "latestVersion": "1.0.2",
-      "versionCode": 1,
-      "apkUrl": "https://github.com/TreealDevTeam/Palm-Community/releases/download/treeal-updater-v1.0.2/app-release.apk",
-      "sha256": "7527f3935a39c069acbc97c735d0a7ea35d4b412037d13e613881d522dc8f598",
-      "sizeBytes": 1745417,
-      "releaseNotes": "Instala em pacote separado para resolver o conflito com a vers\u00e3o anterior e detectar SUS e Catraca."
+      "latestVersion": "1.0.3",
+      "versionCode": 2,
+      "apkUrl": "https://github.com/TreealDevTeam/Palm-Community/releases/download/treeal-updater-v1.0.3/app-release.apk",
+      "sha256": "a04b0d8a1a5b75aafdf7ec66d057050547f5e8f5a03f39e6b86dd0446a4df862",
+      "sizeBytes": 1746525,
+      "releaseNotes": "Busca por nome ou descri\u00e7\u00e3o, instala\u00e7\u00e3o e atualiza\u00e7\u00e3o direto na lista e bot\u00e3o de voltar maior."
     }
   ]
 }
