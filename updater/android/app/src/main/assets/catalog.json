@@ -41,6 +41,19 @@
       "releaseNotes": "SDK Palm POS 1.4.0, prontidão automática e melhorias no fluxo sequencial."
     },
     {
+      "id": "smartpos",
+      "name": "Treeal Palm Demo",
+      "iconKey": "smartpos",
+      "description": "Demonstração de leitura contínua, cadastro e exclusão de palma no SmartPOS.",
+      "packageName": "id.treeal.pos.demo",
+      "latestVersion": "11.0.0",
+      "versionCode": 110000,
+      "apkUrl": "https://github.com/TreealDevTeam/Palm-Community/releases/download/smartpos-v11.0.0/app-release.apk",
+      "sha256": "e339f217fe98df7f3fea1d3f292bf27ed97fa97dad6624251a32235f7ea4f1be",
+      "sizeBytes": 14435061,
+      "releaseNotes": "SDK POS 1.4.0. Use apenas dados de teste."
+    },
+    {
       "id": "treeal-updater",
       "name": "Treeal Updater",
       "iconKey": "updater",
