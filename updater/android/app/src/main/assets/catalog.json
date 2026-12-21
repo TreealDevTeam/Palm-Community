@@ -33,12 +33,12 @@
       "iconKey": "sus",
       "description": "Jornada de atendimento SUS com identifica\u00e7\u00e3o palmar.",
       "packageName": "com.treeal.palm_treeal_sdk",
-      "latestVersion": "1.0.3",
-      "versionCode": 4,
-      "apkUrl": "https://github.com/TreealDevTeam/Palm-Community/releases/download/sus-v1.0.3/app-release.apk",
-      "sha256": "eff280acc42bee5d1f6da1eb0076e4c0645877f53a882b7b6993ee29e7ed9a0a",
-      "sizeBytes": 62484613,
-      "releaseNotes": "O aplicativo agora aparece como Treeal Sus no terminal."
+      "latestVersion": "1.0.4",
+      "versionCode": 5,
+      "apkUrl": "https://github.com/TreealDevTeam/Palm-Community/releases/download/sus-v1.0.4/app-release.apk",
+      "sha256": "5c38b04e9ddbb78e56d1d9afa68ab6bea318f5fca41973fc5962948801831411",
+      "sizeBytes": 62500997,
+      "releaseNotes": "SDK Palm POS 1.4.0, prontidão automática e melhorias no fluxo sequencial."
     },
     {
       "id": "treeal-updater",
