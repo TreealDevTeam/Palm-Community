@@ -219,7 +219,7 @@ class _GovServicesPageState extends ConsumerState<GovServicesPage> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
-                    Text(_name, style: Theme.of(context).textTheme.titleMedium),
+                    Text(_name, style: Theme.of(context).textTheme.titleLarge),
                     if (widget.identification.document.isNotEmpty)
                       Text(widget.identification.document),
                     const SizedBox(height: 12),

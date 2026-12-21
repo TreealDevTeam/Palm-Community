@@ -3,7 +3,7 @@
     <application
         android:label="palm_treeal_sdk"
         android:name="${applicationName}"
-        android:icon="@mipmap/ic_launcher">
+        android:icon="@drawable/ic_sus_launcher">
         <activity
             android:name=".MainActivity"
             android:exported="true"

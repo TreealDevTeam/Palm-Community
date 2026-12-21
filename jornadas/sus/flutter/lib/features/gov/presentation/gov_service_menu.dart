@@ -27,58 +27,57 @@ class GovServiceMenu extends StatelessWidget {
           children: [
             const Text(
               'Ministério da Saúde',
-              style: TextStyle(
-                color: Color(0xFFD4E5FF),
-                fontSize: 14,
-                fontWeight: FontWeight.w600,
-              ),
+              style: TextStyle(color: Color(0xFFD4E5FF), fontSize: 14),
             ),
-            const SizedBox(height: 6),
-            Text(
+            const Text(
               'Serviços do SUS',
-              style: Theme.of(context).textTheme.headlineMedium?.copyWith(
+              style: TextStyle(
                 color: AppColors.white,
+                fontSize: 20,
                 fontWeight: FontWeight.w600,
-                height: 1.1,
               ),
             ),
-            const SizedBox(height: 16),
-            Row(
+            const Divider(color: Color(0x55FFFFFF), height: 28),
+            const Row(
               children: [
-                Container(
-                  width: 38,
-                  height: 38,
-                  decoration: const BoxDecoration(
-                    color: Color(0x285DE3AC),
-                    shape: BoxShape.circle,
-                  ),
-                  child: const Icon(
-                    Icons.verified_user_outlined,
-                    color: Color(0xFFAEF2D4),
-                    size: 20,
-                  ),
+                Icon(
+                  Icons.verified_user_outlined,
+                  color: Color(0xFFAEF2D4),
+                  size: 22,
                 ),
-                const SizedBox(width: 10),
+                SizedBox(width: 8),
                 Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        name,
-                        style: const TextStyle(
-                          color: AppColors.white,
-                          fontSize: 16,
-                          fontWeight: FontWeight.w600,
-                        ),
-                      ),
-                      const Text(
-                        'Palma reconhecida',
-                        style: TextStyle(color: Color(0xFFD4E5FF), fontSize: 13),
-                      ),
-                    ],
+                  child: Text(
+                    'Palma reconhecida',
+                    style: TextStyle(
+                      color: Color(0xFFAEF2D4),
+                      fontSize: 16,
+                      fontWeight: FontWeight.w600,
+                    ),
                   ),
                 ),
               ],
+            ),
+            const SizedBox(height: 6),
+            TweenAnimationBuilder<double>(
+              tween: Tween(begin: 0, end: 1),
+              duration: MediaQuery.disableAnimationsOf(context)
+                  ? Duration.zero
+                  : const Duration(milliseconds: 350),
+              curve: Curves.easeOutCubic,
+              builder: (context, value, child) => Transform.translate(
+                offset: Offset(0, 10 * (1 - value)),
+                child: Opacity(opacity: value, child: child),
+              ),
+              child: Text(
+                name,
+                style: const TextStyle(
+                  color: AppColors.white,
+                  fontSize: 28,
+                  height: 1.15,
+                  fontWeight: FontWeight.w700,
+                ),
+              ),
             ),
           ],
         ),
@@ -128,7 +127,11 @@ class GovServiceMenu extends StatelessWidget {
           if (!useColumns) {
             return Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [medications, const SizedBox(height: gap), exams],
+              children: [
+                medications,
+                const SizedBox(height: gap),
+                exams,
+              ],
             );
           }
           return IntrinsicHeight(
