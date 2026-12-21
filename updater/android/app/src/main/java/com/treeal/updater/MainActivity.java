@@ -143,10 +143,11 @@ public final class MainActivity extends Activity {
         logo.setImageResource(R.drawable.logo_treeal_white);
         logo.setScaleType(ImageView.ScaleType.FIT_START);
         brandRow.addView(logo, new LinearLayout.LayoutParams(dp(122), dp(34)));
-        TextView terminal = text("UPDATER", 13, YELLOW, true);
-        terminal.setLetterSpacing(0.12f);
-        terminal.setGravity(Gravity.END);
-        brandRow.addView(terminal, new LinearLayout.LayoutParams(0, -2, 1));
+        TextView productName = text("Updater", 21, YELLOW, false);
+        productName.setTypeface(getResources().getFont(R.font.clash_display_semibold));
+        productName.setIncludeFontPadding(false);
+        productName.setGravity(Gravity.END | Gravity.CENTER_VERTICAL);
+        brandRow.addView(productName, new LinearLayout.LayoutParams(0, -2, 1));
         header.addView(brandRow);
         root.addView(header);
 

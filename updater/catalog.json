@@ -46,12 +46,12 @@
       "iconKey": "updater",
       "description": "Instala e atualiza os aplicativos deste terminal Treeal.",
       "packageName": "com.treeal.treeal_updater",
-      "latestVersion": "1.0.3",
-      "versionCode": 2,
-      "apkUrl": "https://github.com/TreealDevTeam/Palm-Community/releases/download/treeal-updater-v1.0.3/app-release.apk",
-      "sha256": "a04b0d8a1a5b75aafdf7ec66d057050547f5e8f5a03f39e6b86dd0446a4df862",
-      "sizeBytes": 1746525,
-      "releaseNotes": "Busca por nome ou descri\u00e7\u00e3o, instala\u00e7\u00e3o e atualiza\u00e7\u00e3o direto na lista e bot\u00e3o de voltar maior."
+      "latestVersion": "1.0.4",
+      "versionCode": 3,
+      "apkUrl": "https://github.com/TreealDevTeam/Palm-Community/releases/download/treeal-updater-v1.0.4/app-release.apk",
+      "sha256": "b5284af76e328749ce76997ea7d723de0585029d269d61e0a32da936a4c647d4",
+      "sizeBytes": 1768381,
+      "releaseNotes": "O nome Updater agora usa a fonte Clash Display Semibold ao lado da marca Treeal."
     }
   ]
 }
