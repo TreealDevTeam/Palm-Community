@@ -20,7 +20,7 @@ Cada entrada tem estes campos:
 | `sizeBytes` | Tamanho esperado em bytes |
 | `releaseNotes` | Resumo da versão |
 
-O Estacionamento está cadastrado na versão `1.0.0`. A URL pública do GitHub Release, o SHA-256 e o tamanho precisam acompanhar cada nova publicação. Outros apps ficam disponíveis depois que suas entradas e assets de APK forem adicionados.
+Estacionamento (`1.0.2`) e Catraca (`1.0.1`) estão cadastrados. Atendimento SUS será incluído após gerar e validar seu primeiro APK release assinado. Consulte o [guia de publicação](../docs/TREEAL-UPDATER-RELEASE-GUIDE.md).
 
 Para liberar uma versão, publique o APK como asset de um GitHub Release; preencha `apkUrl`, `sha256`, `sizeBytes`, versão e notas em `catalog.json`. O APK precisa manter o mesmo `applicationId` e ser assinado com a chave Treeal compatível com a instalação anterior. Ao adicionar uma jornada, inclua também o pacote em `<queries>` no `AndroidManifest.xml` para o Updater poder detectar instalações existentes no Android 11 ou posterior. Copie o catálogo atualizado para `android/app/src/main/assets/catalog.json` antes de gerar um novo APK do Updater, para manter uma lista de contingência quando estiver sem conexão.
 
