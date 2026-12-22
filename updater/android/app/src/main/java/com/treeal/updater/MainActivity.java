@@ -83,7 +83,6 @@ public final class MainActivity extends Activity {
         setContentView(buildScreen());
         loadBundledCatalog();
         renderCatalog();
-        refreshCatalog();
     }
 
     @Override protected void onActivityResult(int requestCode, int resultCode, Intent data) {
@@ -107,6 +106,7 @@ public final class MainActivity extends Activity {
 
     @Override protected void onResume() {
         super.onResume();
+        refreshCatalog();
         if (installerOpened) finishInstall();
         else if (activeInstall == null) refreshActions();
     }
@@ -212,7 +212,7 @@ public final class MainActivity extends Activity {
             return;
         }
         for (AppRelease release : releases) {
-            if (!query.isEmpty() && !normalize(release.name + " " + release.description).contains(query)) continue;
+            if (!query.isEmpty() && !normalize(release.id + " " + release.name + " " + release.description).contains(query)) continue;
             LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(-1, -2);
             params.topMargin = dp(12);
             catalogContent.addView(appCard(release), params);
@@ -488,12 +488,13 @@ public final class MainActivity extends Activity {
             HttpURLConnection connection = null;
             try {
                 connection = (HttpURLConnection) new URL(CATALOG_URL).openConnection();
+                connection.setUseCaches(false);
                 connection.setConnectTimeout(8000);
                 connection.setReadTimeout(10000);
                 connection.setRequestProperty("Accept", "application/json");
                 connection.setRequestProperty("User-Agent", "Treeal-Updater/1.0");
                 connection.connect();
-                if (connection.getResponseCode() != HttpURLConnection.HTTP_OK) return;
+                if (connection.getResponseCode() != HttpURLConnection.HTTP_OK) throw new java.io.IOException();
                 byte[] bytes;
                 try (InputStream input = connection.getInputStream(); ByteArrayOutputStream output = new ByteArrayOutputStream()) {
                     byte[] buffer = new byte[4096];
@@ -505,7 +506,9 @@ public final class MainActivity extends Activity {
                     bytes = output.toByteArray();
                 }
                 ArrayList<AppRelease> latest = parseCatalog(new String(bytes, "UTF-8"));
+                if (latest.isEmpty()) throw new java.io.IOException();
                 main.post(() -> {
+                    if (isDestroyed() || isFinishing()) return;
                     releases.clear();
                     releases.addAll(latest);
                     renderCatalog();
@@ -516,7 +519,11 @@ public final class MainActivity extends Activity {
                     }
                 });
             } catch (Exception ignored) {
-                // The bundled catalog stays available when the public repository is offline.
+                main.post(() -> {
+                    if (!isDestroyed() && !isFinishing()) {
+                        showMessage("Falha ao atualizar o catálogo. Verifique a conexão e reabra o aplicativo.");
+                    }
+                });
             } finally {
                 if (connection != null) connection.disconnect();
             }

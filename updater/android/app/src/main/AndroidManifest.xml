@@ -8,6 +8,7 @@
         <package android:name="com.treeal.palm_catraca_sdk" />
         <package android:name="com.treeal.palm_treeal_sdk" />
         <package android:name="id.treeal.pos.demo" />
+        <package android:name="com.palm.pos.demo" />
     </queries>
 
     <application
