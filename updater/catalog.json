@@ -7,12 +7,12 @@
       "iconKey": "parking",
       "description": "Jornada de operação de estacionamento para terminais Treeal.",
       "packageName": "com.treeal.treeal_palm_estacionamento",
-      "latestVersion": "1.0.6",
-      "versionCode": 7,
-      "apkUrl": "https://github.com/TreealDevTeam/Palm-Community/releases/download/estacionamento-v1.0.6/app-release.apk",
-      "sha256": "e10ae9510a79c18cbcd6f08cdb67b5945e950907ea48f4ea3d10a6674a6da5d0",
+      "latestVersion": "1.0.7",
+      "versionCode": 8,
+      "apkUrl": "https://github.com/TreealDevTeam/Palm-Community/releases/download/estacionamento-v1.0.7/app-release.apk",
+      "sha256": "fade2eaa9a9094bca5bb34985ea2febb34b873f442a3882970c3cb4e9727a2b8",
       "sizeBytes": 59440915,
-      "releaseNotes": "Leitura contínua alinhada ao padrão visual com card de identificação e timer de 3 segundos."
+      "releaseNotes": "Feedback de inicialização do sensor na leitura contínua."
     },
     {
       "id": "catraca",
@@ -20,12 +20,12 @@
       "iconKey": "turnstile",
       "description": "Demonstração da jornada de acesso por identificação palmar.",
       "packageName": "com.treeal.palm_catraca_sdk",
-      "latestVersion": "1.0.4",
-      "versionCode": 5,
-      "apkUrl": "https://github.com/TreealDevTeam/Palm-Community/releases/download/catraca-v1.0.4/app-release.apk",
-      "sha256": "8b91b5a0d31f436d58ffeafff0a01009bd3c97fc453c357926c60f449c98dfa3",
-      "sizeBytes": 62605492,
-      "releaseNotes": "Leitura contínua com card destacado de identificação igual ao Treeal Palm Demo."
+      "latestVersion": "1.0.5",
+      "versionCode": 6,
+      "apkUrl": "https://github.com/TreealDevTeam/Palm-Community/releases/download/catraca-v1.0.5/app-release.apk",
+      "sha256": "b36b10a788a0655010b16954d0626bb5ea5206a10db654ec54afa509e132faf1",
+      "sizeBytes": 62638260,
+      "releaseNotes": "Indicador de carregamento (spinner) durante a inicialização do leitor."
     },
     {
       "id": "sus",
@@ -33,12 +33,12 @@
       "iconKey": "sus",
       "description": "Jornada de atendimento SUS com identificação palmar.",
       "packageName": "com.treeal.palm_treeal_sdk",
-      "latestVersion": "1.0.5",
-      "versionCode": 6,
-      "apkUrl": "https://github.com/TreealDevTeam/Palm-Community/releases/download/sus-v1.0.5/app-release.apk",
-      "sha256": "245377f74a04ad3f4771487483d7531f2a1bc6f91ecd5b361f424a14789fd269",
-      "sizeBytes": 63467809,
-      "releaseNotes": "SDK Palm POS 1.4.0 com modos dedicados de leitura contínua e exclusão de palma."
+      "latestVersion": "1.0.6",
+      "versionCode": 7,
+      "apkUrl": "https://github.com/TreealDevTeam/Palm-Community/releases/download/sus-v1.0.6/app-release.apk",
+      "sha256": "0831c51e6c6266c055afae23104d8cdf136462d940ebfe9c12514d49c86541ca",
+      "sizeBytes": 63484193,
+      "releaseNotes": "Indicador de carregamento durante a inicialização do leitor."
     },
     {
       "id": "smartpos",
