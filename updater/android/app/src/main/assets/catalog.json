@@ -7,12 +7,12 @@
       "iconKey": "parking",
       "description": "Jornada de operação de estacionamento para terminais Treeal.",
       "packageName": "com.treeal.treeal_palm_estacionamento",
-      "latestVersion": "1.0.5",
-      "versionCode": 6,
-      "apkUrl": "https://github.com/TreealDevTeam/Palm-Community/releases/download/estacionamento-v1.0.5/app-release.apk",
-      "sha256": "ba0d4f2998ccf4fd6273e0830a3358bb0b7345afb10e465acc1a57bf5a8de2bb",
+      "latestVersion": "1.0.6",
+      "versionCode": 7,
+      "apkUrl": "https://github.com/TreealDevTeam/Palm-Community/releases/download/estacionamento-v1.0.6/app-release.apk",
+      "sha256": "e10ae9510a79c18cbcd6f08cdb67b5945e950907ea48f4ea3d10a6674a6da5d0",
       "sizeBytes": 59440915,
-      "releaseNotes": "SDK Palm POS 1.4.0 com modos dedicados de leitura contínua e exclusão de palma."
+      "releaseNotes": "Leitura contínua alinhada ao padrão visual com card de identificação e timer de 3 segundos."
     },
     {
       "id": "catraca",
@@ -20,12 +20,12 @@
       "iconKey": "turnstile",
       "description": "Demonstração da jornada de acesso por identificação palmar.",
       "packageName": "com.treeal.palm_catraca_sdk",
-      "latestVersion": "1.0.3",
-      "versionCode": 4,
-      "apkUrl": "https://github.com/TreealDevTeam/Palm-Community/releases/download/catraca-v1.0.3/app-release.apk",
-      "sha256": "20a9a951fa2a8c3b0a36d1d966f1f603af547dd8e75ae962da7949d1246f4070",
+      "latestVersion": "1.0.4",
+      "versionCode": 5,
+      "apkUrl": "https://github.com/TreealDevTeam/Palm-Community/releases/download/catraca-v1.0.4/app-release.apk",
+      "sha256": "8b91b5a0d31f436d58ffeafff0a01009bd3c97fc453c357926c60f449c98dfa3",
       "sizeBytes": 62605492,
-      "releaseNotes": "SDK Palm POS 1.4.0 com modos dedicados de leitura contínua e exclusão de palma."
+      "releaseNotes": "Leitura contínua com card destacado de identificação igual ao Treeal Palm Demo."
     },
     {
       "id": "sus",
@@ -59,12 +59,12 @@
       "iconKey": "updater",
       "description": "Instala e atualiza os aplicativos deste terminal Treeal.",
       "packageName": "com.treeal.treeal_updater",
-      "latestVersion": "1.0.4",
-      "versionCode": 3,
-      "apkUrl": "https://github.com/TreealDevTeam/Palm-Community/releases/download/treeal-updater-v1.0.4/app-release.apk",
-      "sha256": "b5284af76e328749ce76997ea7d723de0585029d269d61e0a32da936a4c647d4",
-      "sizeBytes": 1768381,
-      "releaseNotes": "O nome Updater agora usa a fonte Clash Display Semibold ao lado da marca Treeal."
+      "latestVersion": "1.0.5",
+      "versionCode": 4,
+      "apkUrl": "https://github.com/TreealDevTeam/Palm-Community/releases/download/treeal-updater-v1.0.5/app-release.apk",
+      "sha256": "eadf987be2e8ad184c6965b42f46061c972df598fc61800f9f4eb28567ae8304",
+      "sizeBytes": 1768509,
+      "releaseNotes": "Adiciona detecção e consulta do aplicativo Treeal Palm Demo."
     }
   ]
 }
