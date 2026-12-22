@@ -7,12 +7,12 @@
       "iconKey": "parking",
       "description": "Jornada de operação de estacionamento para terminais Treeal.",
       "packageName": "com.treeal.treeal_palm_estacionamento",
-      "latestVersion": "1.0.7",
-      "versionCode": 8,
-      "apkUrl": "https://github.com/TreealDevTeam/Palm-Community/releases/download/estacionamento-v1.0.7/app-release.apk",
-      "sha256": "fade2eaa9a9094bca5bb34985ea2febb34b873f442a3882970c3cb4e9727a2b8",
-      "sizeBytes": 59440915,
-      "releaseNotes": "Feedback de inicialização do sensor na leitura contínua."
+      "latestVersion": "1.0.9",
+      "versionCode": 10,
+      "apkUrl": "https://github.com/TreealDevTeam/Palm-Community/releases/download/estacionamento-v1.0.9/app-release.apk",
+      "sha256": "130fbb7f3372a2c228374e6489f47f8222b06c9da50a7e6eca00191632c74e70",
+      "sizeBytes": 59441067,
+      "releaseNotes": "Card de identificação na leitura contínua padronizado com o design do estacionamento."
     },
     {
       "id": "catraca",
